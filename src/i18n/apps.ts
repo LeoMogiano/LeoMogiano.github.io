@@ -39,10 +39,10 @@ export const appCopy: Record<Lang, Record<string, AppCopy>> = {
       desc: "App de la financiera digital Presto: onboarding con validación de identidad, solicitud de créditos y pagos.",
     },
     '05': {
-      tag: "Android · Offline",
+      tag: "Movilidad · Swift/Kotlin",
       role: "Solo dev",
-      short: "Herramientas PDF 100% offline: comprimir, imágenes ↔ PDF.",
-      desc: "Suite de herramientas PDF que funciona sin internet: comprimir, convertir imágenes a PDF y de vuelta. Proyecto propio en Play Store.",
+      short: "Rutas de micro en Santa Cruz de la Sierra: de A a B con transbordos y caminata.",
+      desc: "App nativa en Swift y Kotlin para moverse en micro por Santa Cruz de la Sierra: rutas de punto a punto, recorrido de cada línea en el mapa y widgets. Proyecto propio en App Store y Play Store, en 8 idiomas.",
     },
   },
   en: {
@@ -71,10 +71,10 @@ export const appCopy: Record<Lang, Record<string, AppCopy>> = {
       desc: "App for the digital lender Presto: onboarding with identity validation, loan requests and payments.",
     },
     '05': {
-      tag: "Android · Offline",
+      tag: "Mobility · Swift/Kotlin",
       role: "Solo dev",
-      short: "100% offline PDF tools: compress, images ↔ PDF.",
-      desc: "A PDF toolkit that works with no internet: compress, convert images to PDF and back. Personal project, live on the Play Store.",
+      short: "Bus routes for Santa Cruz de la Sierra: A to B with transfers and walking.",
+      desc: "Native Swift and Kotlin app for getting around Santa Cruz de la Sierra by bus: point-to-point routes, every line drawn on the map, and widgets. Personal project on the App Store and Play Store, in 8 languages.",
     },
   },
   ja: {
@@ -103,10 +103,10 @@ export const appCopy: Record<Lang, Record<string, AppCopy>> = {
       desc: "デジタル金融サービス Presto のアプリ。本人確認付きオンボーディング、ローン申請、支払い。",
     },
     '05': {
-      tag: "Android · オフライン",
+      tag: "モビリティ · Swift/Kotlin",
       role: "個人開発",
-      short: "完全オフラインのPDFツール：圧縮、画像 ↔ PDF。",
-      desc: "インターネット不要のPDFツール群。圧縮、画像からPDFへの変換とその逆。Play Store で公開中の個人プロジェクト。",
+      short: "サンタクルス・デ・ラ・シエラのバス経路検索：乗り換えと徒歩を含めて A から B へ。",
+      desc: "サンタクルス・デ・ラ・シエラをバスで移動するための Swift と Kotlin のネイティブアプリ。地点間の経路検索、各路線の地図表示、ウィジェット。App Store と Play Store で公開中の個人プロジェクト、8 言語対応。",
     },
   },
 };

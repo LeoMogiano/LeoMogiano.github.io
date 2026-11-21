@@ -18,13 +18,14 @@ import prestoShot1 from '../assets/apps/shots/presto-1.webp';
 import prestoShot2 from '../assets/apps/shots/presto-2.webp';
 import prestoShot3 from '../assets/apps/shots/presto-3.webp';
 import prestoShot4 from '../assets/apps/shots/presto-4.webp';
-import skeletonShot1 from '../assets/apps/shots/skeletonpdf-1.webp';
-import skeletonShot2 from '../assets/apps/shots/skeletonpdf-2.webp';
-import skeletonShot3 from '../assets/apps/shots/skeletonpdf-3.webp';
+import mimicroShot1 from '../assets/apps/shots/mimicro-1.webp';
+import mimicroShot2 from '../assets/apps/shots/mimicro-2.webp';
+import mimicroShot3 from '../assets/apps/shots/mimicro-3.webp';
+import mimicroShot4 from '../assets/apps/shots/mimicro-4.webp';
 import validme from '../assets/apps/validme.webp';
 import egxStaff from '../assets/apps/egx-staff.webp';
 import presto from '../assets/apps/presto.webp';
-import skeletonpdf from '../assets/apps/skeletonpdf.webp';
+import mimicro from '../assets/apps/mimicro.webp';
 
 export interface App {
   num: string;
@@ -74,11 +75,9 @@ export const apps: readonly App[] = [
   },
   {
     num: '05',
-    name: 'SkeletonPDF',
-    year: '2024',
-    icon: skeletonpdf,
-    // Android: la captura es de un Pixel, no de un iPhone, pero el formato
-    // (1440 x 3120) cae a menos de medio punto porcentual del panel de 6,5".
-    shots: [skeletonShot1, skeletonShot2, skeletonShot3],
+    name: 'MiMicro',
+    year: '2026',
+    icon: mimicro,
+    shots: [mimicroShot1, mimicroShot2, mimicroShot3, mimicroShot4],
   },
 ];

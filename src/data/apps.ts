@@ -22,6 +22,7 @@ import mimicroShot1 from '../assets/apps/shots/mimicro-1.webp';
 import mimicroShot2 from '../assets/apps/shots/mimicro-2.webp';
 import mimicroShot3 from '../assets/apps/shots/mimicro-3.webp';
 import mimicroShot4 from '../assets/apps/shots/mimicro-4.webp';
+import mimicroShot5 from '../assets/apps/shots/mimicro-5.webp';
 import validme from '../assets/apps/validme.webp';
 import egxStaff from '../assets/apps/egx-staff.webp';
 import presto from '../assets/apps/presto.webp';
@@ -78,6 +79,6 @@ export const apps: readonly App[] = [
     name: 'MiMicro',
     year: '2026',
     icon: mimicro,
-    shots: [mimicroShot1, mimicroShot2, mimicroShot3, mimicroShot4],
+    shots: [mimicroShot1, mimicroShot2, mimicroShot3, mimicroShot4, mimicroShot5],
   },
 ];

@@ -430,7 +430,17 @@ const ICON = {
     font-size: 14px;
     font-weight: 600;
     text-decoration: none;
+    white-space: nowrap;
+    hyphens: manual;
     transition: color 0.2s ease-out;
+  }
+  /* Tres pestañas en 390 px: sin el ancho mínimo, "Bedingungen" o
+     "Конфиденциальность" no se parten en dos líneas. */
+  @media (max-width: 480px) {
+    .seg a {
+      min-width: 0;
+      padding-inline: 12px;
+    }
   }
   .seg a:hover {
     color: var(--ink);

@@ -1,0 +1,41 @@
+{
+  "effective": "2026-11-27",
+  "intro": "<p>MyMicro zeigt Ihnen, welchen Micro (Stadtbus) Sie nehmen müssen, um an jeden Ort in Santa Cruz de la Sierra, Bolivien, zu gelangen. Hier finden Sie Antworten auf häufige Fragen und die Wege, uns zu erreichen.</p>",
+  "sections": [
+    {
+      "id": "contact",
+      "title": "Kontakt",
+      "html": "<p>Schreiben Sie an Leonardo Mogiano, der MyMicro entwickelt:</p><ul><li>E-Mail: <a href=\"mailto:leomogiano@outlook.com\">leomogiano@outlook.com</a></li><li>WhatsApp: <a href=\"https://wa.me/59175474507\">+591 754 74507</a></li></ul><p>Teilen Sie uns Ihr Gerät, die App-Version (Einstellungen › Über) und mit, was passiert ist.</p>"
+    },
+    {
+      "id": "no-routes",
+      "title": "Die App findet keine Route",
+      "html": "<p>MyMicro deckt nur die Micro-Linien von Santa Cruz de la Sierra ab. Prüfen Sie, ob Start und Ziel innerhalb der Stadt liegen. Wenn die Suche nichts findet, setzen Sie stattdessen einen Pin auf der Karte.</p>"
+    },
+    {
+      "id": "location",
+      "title": "Standort",
+      "html": "<p>Ihr Standort wird nur verwendet, während die App geöffnet ist, um zu wissen, wo Sie losfahren. Sie können das ablehnen und den Start per Suche oder auf der Karte wählen. Um es später zu ändern, öffnen Sie die App Einstellungen › MyMicro › Standort.</p>"
+    },
+    {
+      "id": "notifications",
+      "title": "Mitteilungen",
+      "html": "<p>MyMicro kann Sie warnen, wenn Sie sich Ihrer Haltestelle nähern, und Neuigkeiten zu den Linien senden. Schalten Sie sie in den Einstellungen der App oder unter Einstellungen › MyMicro › Mitteilungen ein oder aus.</p>"
+    },
+    {
+      "id": "offline",
+      "title": "Ohne Internet nutzen",
+      "html": "<p>Der Routenplaner funktioniert offline: Die Routen sind in der App enthalten. Um den Stadtplan ohne Verbindung zu sehen, laden Sie ihn in den Einstellungen der App herunter. Die Suche nach neuen Orten benötigt Internet.</p>"
+    },
+    {
+      "id": "wrong-line",
+      "title": "Eine Linie ist falsch oder fehlt",
+      "html": "<p>Öffnen Sie die Linie und tippen Sie auf Problem melden, oder schreiben Sie uns. Nennen Sie uns die Liniennummer, die Richtung und was sich geändert hat.</p>"
+    },
+    {
+      "id": "your-data",
+      "title": "Ihre Daten",
+      "html": "<p>MyMicro hat keine Konten. Ihr Profil, Ihre gespeicherten Orte und Ihr Fahrtenverlauf bleiben auf Ihrem Telefon; wenn Sie die App löschen, werden sie gelöscht. Mehr dazu in der <a href=\"/mimicro/de/privacy/\">Datenschutzerklärung</a>.</p>"
+    }
+  ]
+}

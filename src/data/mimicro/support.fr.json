@@ -1,0 +1,41 @@
+{
+  "effective": "2026-11-27",
+  "intro": "<p>MyMicro t'indique quel micro (bus urbain) prendre pour aller n'importe où à Santa Cruz de la Sierra, en Bolivie. Voici les réponses aux questions les plus courantes et les moyens de nous joindre.</p>",
+  "sections": [
+    {
+      "id": "contact",
+      "title": "Contacte-nous",
+      "html": "<p>Écris à Leonardo Mogiano, qui développe MyMicro :</p><ul><li>E-mail : <a href=\"mailto:leomogiano@outlook.com\">leomogiano@outlook.com</a></li><li>WhatsApp : <a href=\"https://wa.me/59175474507\">+591 754 74507</a></li></ul><p>Dis-nous ton appareil, la version de l'app (Réglages › À propos) et ce qui s'est passé.</p>"
+    },
+    {
+      "id": "no-routes",
+      "title": "L'app ne trouve aucun itinéraire",
+      "html": "<p>MyMicro couvre uniquement les lignes de micro de Santa Cruz de la Sierra. Vérifie que le départ et la destination sont dans la ville. Si la recherche ne donne rien, place un repère sur la carte à la place.</p>"
+    },
+    {
+      "id": "location",
+      "title": "Localisation",
+      "html": "<p>Ta position n'est utilisée que pendant que l'app est ouverte, pour savoir d'où tu pars. Tu peux refuser et choisir le départ en cherchant ou sur la carte. Pour la modifier plus tard, ouvre l'app Réglages › MyMicro › Localisation.</p>"
+    },
+    {
+      "id": "notifications",
+      "title": "Notifications",
+      "html": "<p>MyMicro peut te prévenir quand tu approches de ton arrêt et t'envoyer les nouveautés des lignes. Active-les ou désactive-les dans les Réglages de l'app, ou dans Réglages › MyMicro › Notifications.</p>"
+    },
+    {
+      "id": "offline",
+      "title": "Utiliser sans internet",
+      "html": "<p>Le planificateur de trajet fonctionne hors ligne : les itinéraires sont dans l'app. Pour voir le plan de la ville sans connexion, télécharge-le dans les Réglages de l'app. La recherche de nouveaux lieux nécessite internet.</p>"
+    },
+    {
+      "id": "wrong-line",
+      "title": "Une ligne est fausse ou manquante",
+      "html": "<p>Ouvre la ligne et touche Signaler un problème, ou écris-nous. Indique-nous le numéro de la ligne, le sens et ce qui a changé.</p>"
+    },
+    {
+      "id": "your-data",
+      "title": "Tes données",
+      "html": "<p>MyMicro n'a pas de comptes. Ton profil, tes lieux enregistrés et ton historique de trajets restent sur ton téléphone ; si tu supprimes l'app, ils sont supprimés. Plus de détails dans la <a href=\"/mimicro/fr/privacy/\">Politique de confidentialité</a>.</p>"
+    }
+  ]
+}

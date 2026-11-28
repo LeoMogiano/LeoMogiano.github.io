@@ -1,0 +1,41 @@
+{
+  "effective": "2026-11-27",
+  "intro": "<p>O MyMicro mostra qual micro (ônibus urbano) você deve pegar para chegar a qualquer lugar de Santa Cruz de la Sierra, Bolívia. Aqui estão as respostas às dúvidas mais comuns e as formas de falar com a gente.</p>",
+  "sections": [
+    {
+      "id": "contact",
+      "title": "Fale conosco",
+      "html": "<p>Escreva para Leonardo Mogiano, que desenvolve o MyMicro:</p><ul><li>E-mail: <a href=\"mailto:leomogiano@outlook.com\">leomogiano@outlook.com</a></li><li>WhatsApp: <a href=\"https://wa.me/59175474507\">+591 754 74507</a></li></ul><p>Conte qual é o seu aparelho, a versão do app (Ajustes › Sobre) e o que aconteceu.</p>"
+    },
+    {
+      "id": "no-routes",
+      "title": "O app não encontra rota",
+      "html": "<p>O MyMicro cobre somente as linhas de micro de Santa Cruz de la Sierra. Confira se a origem e o destino estão dentro da cidade. Se a busca não encontrar nada, marque um ponto no mapa.</p>"
+    },
+    {
+      "id": "location",
+      "title": "Localização",
+      "html": "<p>Sua localização só é usada enquanto o app está aberto, para saber de onde você sai. Você pode recusar e escolher a origem pesquisando ou no mapa. Para mudar depois, abra o app Ajustes › MyMicro › Localização.</p>"
+    },
+    {
+      "id": "notifications",
+      "title": "Notificações",
+      "html": "<p>O MyMicro pode avisar quando você estiver perto da sua parada e enviar novidades sobre as linhas. Ative ou desative nos Ajustes do app, ou em Ajustes › MyMicro › Notificações.</p>"
+    },
+    {
+      "id": "offline",
+      "title": "Usar sem internet",
+      "html": "<p>O planejador de viagem funciona offline: as rotas ficam dentro do app. Para ver o mapa da cidade sem conexão, baixe-o nos Ajustes do app. Buscar lugares novos precisa de internet.</p>"
+    },
+    {
+      "id": "wrong-line",
+      "title": "Uma linha está errada ou falta",
+      "html": "<p>Abra a linha e toque em Relatar problema, ou escreva para a gente. Informe o número da linha, o sentido e o que mudou.</p>"
+    },
+    {
+      "id": "your-data",
+      "title": "Seus dados",
+      "html": "<p>O MyMicro não tem contas. Seu perfil, seus lugares salvos e seu histórico de viagens ficam no seu celular; se você apagar o app, eles são apagados. Mais detalhes na <a href=\"/mimicro/pt/privacy/\">Política de Privacidade</a>.</p>"
+    }
+  ]
+}

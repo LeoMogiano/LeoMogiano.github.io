@@ -1,0 +1,41 @@
+{
+  "effective": "2026-11-27",
+  "intro": "<p>MiMicro te muestra qué micro tomar para llegar a cualquier lugar de Santa Cruz de la Sierra, Bolivia. Aquí están las respuestas a las dudas más comunes y cómo contactarnos.</p>",
+  "sections": [
+    {
+      "id": "contact",
+      "title": "Contáctanos",
+      "html": "<p>Escríbele a Leonardo Mogiano, quien hace MiMicro:</p><ul><li>Correo: <a href=\"mailto:leomogiano@outlook.com\">leomogiano@outlook.com</a></li><li>WhatsApp: <a href=\"https://wa.me/59175474507\">+591 754 74507</a></li></ul><p>Cuéntanos tu teléfono, la versión de la app (Ajustes › Acerca de) y qué pasó.</p>"
+    },
+    {
+      "id": "no-routes",
+      "title": "La app no encuentra ruta",
+      "html": "<p>MiMicro solo cubre las líneas de micro de Santa Cruz de la Sierra. Revisa que el origen y el destino estén dentro de la ciudad. Si la búsqueda no encuentra el lugar, marca un punto en el mapa.</p>"
+    },
+    {
+      "id": "location",
+      "title": "Ubicación",
+      "html": "<p>Tu ubicación solo se usa mientras la app está abierta, para saber desde dónde sales. Puedes decir que no y elegir el origen buscando o en el mapa. Para cambiarlo después, abre Ajustes del teléfono › MiMicro › Ubicación.</p>"
+    },
+    {
+      "id": "notifications",
+      "title": "Notificaciones",
+      "html": "<p>MiMicro puede avisarte cuando te acercas a tu parada y enviarte novedades de las líneas. Actívalas o desactívalas en los Ajustes de la app, o en Ajustes del teléfono › MiMicro › Notificaciones.</p>"
+    },
+    {
+      "id": "offline",
+      "title": "Usarla sin internet",
+      "html": "<p>El planificador funciona sin internet: las rutas están dentro de la app. Para ver el mapa de la ciudad sin conexión, descárgalo en los Ajustes de la app. Buscar lugares nuevos necesita internet.</p>"
+    },
+    {
+      "id": "wrong-line",
+      "title": "Una línea está mal o falta",
+      "html": "<p>Abre la línea y toca Reportar problema, o escríbenos. Dinos el número de la línea, el sentido y qué cambió.</p>"
+    },
+    {
+      "id": "your-data",
+      "title": "Tus datos",
+      "html": "<p>MiMicro no tiene cuentas. Tu perfil, tus lugares guardados y tu historial se quedan en tu teléfono; si borras la app, se borran. Más detalles en la <a href=\"/mimicro/es/privacy/\">Política de privacidad</a>.</p>"
+    }
+  ]
+}

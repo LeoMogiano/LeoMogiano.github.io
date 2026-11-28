@@ -8,7 +8,7 @@
  */
 export const LANGS = ['en', 'es', 'pt', 'fr', 'de', 'it', 'ja', 'ru'] as const;
 export type LegalLang = (typeof LANGS)[number];
-export const DOC_KEYS = ['terms', 'privacy'] as const;
+export const DOC_KEYS = ['terms', 'privacy', 'support'] as const;
 export type DocKey = (typeof DOC_KEYS)[number];
 
 export interface LegalDoc {
@@ -42,14 +42,15 @@ interface UI {
   courtesy: string;
   readEnglish: string;
   description: (title: string, date: string) => string;
+  supportDescription: string;
 }
 
 export const UI: Record<LegalLang, UI> = {
   en: {
     brand: 'MyMicro',
     name: 'English',
-    title: { terms: 'Terms & Conditions', privacy: 'Privacy Policy' },
-    tab: { terms: 'Terms', privacy: 'Privacy' },
+    title: { terms: 'Terms & Conditions', privacy: 'Privacy Policy', support: 'Support' },
+    tab: { terms: 'Terms', privacy: 'Privacy', support: 'Support' },
     nav: 'Legal documents',
     toc: 'On this page',
     effective: 'Effective',
@@ -63,12 +64,13 @@ export const UI: Record<LegalLang, UI> = {
     courtesy: '',
     readEnglish: '',
     description: (t, d) => `${t} for MyMicro, the bus app for Santa Cruz de la Sierra. Effective ${d}.`,
+    supportDescription: 'Help with MyMicro, the bus app for Santa Cruz de la Sierra: common questions and how to contact us.',
   },
   es: {
     brand: 'MiMicro',
     name: 'Español',
-    title: { terms: 'Términos y condiciones', privacy: 'Política de privacidad' },
-    tab: { terms: 'Términos', privacy: 'Privacidad' },
+    title: { terms: 'Términos y condiciones', privacy: 'Política de privacidad', support: 'Soporte' },
+    tab: { terms: 'Términos', privacy: 'Privacidad', support: 'Soporte' },
     nav: 'Documentos legales',
     toc: 'En esta página',
     effective: 'Vigente desde',
@@ -82,12 +84,13 @@ export const UI: Record<LegalLang, UI> = {
     courtesy: 'Traducción de cortesía. Si hay diferencias, prevalece la versión en inglés.',
     readEnglish: 'Ver en inglés',
     description: (t, d) => `${t} de MiMicro, la app de micros de Santa Cruz de la Sierra. Vigente desde el ${d}.`,
+    supportDescription: 'Ayuda con MiMicro, la app de micros de Santa Cruz de la Sierra: dudas comunes y cómo contactarnos.',
   },
   pt: {
     brand: 'MyMicro',
     name: 'Português',
-    title: { terms: 'Termos e Condições', privacy: 'Política de Privacidade' },
-    tab: { terms: 'Termos', privacy: 'Privacidade' },
+    title: { terms: 'Termos e Condições', privacy: 'Política de Privacidade', support: 'Suporte' },
+    tab: { terms: 'Termos', privacy: 'Privacidade', support: 'Suporte' },
     nav: 'Documentos legais',
     toc: 'Nesta página',
     effective: 'Em vigor desde',
@@ -101,12 +104,13 @@ export const UI: Record<LegalLang, UI> = {
     courtesy: 'Tradução de cortesia. Em caso de divergência, prevalece a versão em inglês.',
     readEnglish: 'Ver em inglês',
     description: (t, d) => `${t} do MyMicro, o app de ônibus de Santa Cruz de la Sierra. Em vigor desde ${d}.`,
+    supportDescription: 'Ajuda com o MyMicro, o app de ônibus de Santa Cruz de la Sierra: dúvidas comuns e como falar conosco.',
   },
   fr: {
     brand: 'MyMicro',
     name: 'Français',
-    title: { terms: 'Conditions générales', privacy: 'Politique de confidentialité' },
-    tab: { terms: 'Conditions', privacy: 'Confidentialité' },
+    title: { terms: 'Conditions générales', privacy: 'Politique de confidentialité', support: 'Assistance' },
+    tab: { terms: 'Conditions', privacy: 'Confidentialité', support: 'Assistance' },
     nav: 'Documents juridiques',
     toc: 'Sur cette page',
     effective: 'En vigueur depuis le',
@@ -120,12 +124,13 @@ export const UI: Record<LegalLang, UI> = {
     courtesy: 'Traduction de courtoisie. En cas de divergence, la version anglaise prévaut.',
     readEnglish: 'Voir en anglais',
     description: (t, d) => `${t} de MyMicro, l’application de bus de Santa Cruz de la Sierra. En vigueur depuis le ${d}.`,
+    supportDescription: 'Aide pour MyMicro, l’application de bus de Santa Cruz de la Sierra : questions fréquentes et contact.',
   },
   de: {
     brand: 'MyMicro',
     name: 'Deutsch',
-    title: { terms: 'Nutzungsbedingungen', privacy: 'Datenschutzerklärung' },
-    tab: { terms: 'Bedingungen', privacy: 'Datenschutz' },
+    title: { terms: 'Nutzungsbedingungen', privacy: 'Datenschutzerklärung', support: 'Hilfe' },
+    tab: { terms: 'Bedingungen', privacy: 'Datenschutz', support: 'Hilfe' },
     nav: 'Rechtliche Dokumente',
     toc: 'Auf dieser Seite',
     effective: 'Gültig ab',
@@ -139,12 +144,13 @@ export const UI: Record<LegalLang, UI> = {
     courtesy: 'Unverbindliche Übersetzung. Bei Abweichungen gilt die englische Fassung.',
     readEnglish: 'Englische Fassung',
     description: (t, d) => `${t} von MyMicro, der Bus-App für Santa Cruz de la Sierra. Gültig ab ${d}.`,
+    supportDescription: 'Hilfe zu MyMicro, der Bus-App für Santa Cruz de la Sierra: häufige Fragen und Kontakt.',
   },
   it: {
     brand: 'MyMicro',
     name: 'Italiano',
-    title: { terms: 'Termini e condizioni', privacy: 'Informativa sulla privacy' },
-    tab: { terms: 'Termini', privacy: 'Privacy' },
+    title: { terms: 'Termini e condizioni', privacy: 'Informativa sulla privacy', support: 'Assistenza' },
+    tab: { terms: 'Termini', privacy: 'Privacy', support: 'Assistenza' },
     nav: 'Documenti legali',
     toc: 'In questa pagina',
     effective: 'In vigore dal',
@@ -158,12 +164,13 @@ export const UI: Record<LegalLang, UI> = {
     courtesy: 'Traduzione di cortesia. In caso di discrepanze prevale la versione inglese.',
     readEnglish: 'Vedi in inglese',
     description: (t, d) => `${t} di MyMicro, l’app degli autobus di Santa Cruz de la Sierra. In vigore dal ${d}.`,
+    supportDescription: 'Aiuto per MyMicro, l’app degli autobus di Santa Cruz de la Sierra: domande frequenti e contatti.',
   },
   ja: {
     brand: 'MyMicro',
     name: '日本語',
-    title: { terms: '利用規約', privacy: 'プライバシーポリシー' },
-    tab: { terms: '利用規約', privacy: 'プライバシー' },
+    title: { terms: '利用規約', privacy: 'プライバシーポリシー', support: 'サポート' },
+    tab: { terms: '利用規約', privacy: 'プライバシー', support: 'サポート' },
     nav: '法的文書',
     toc: 'このページの内容',
     effective: '施行日',
@@ -177,12 +184,13 @@ export const UI: Record<LegalLang, UI> = {
     courtesy: '参考訳です。内容に相違がある場合は英語版が優先されます。',
     readEnglish: '英語版を見る',
     description: (t, d) => `MyMicro（サンタクルス・デ・ラ・シエラのバスアプリ）の${t}。施行日：${d}。`,
+    supportDescription: 'MyMicro（サンタクルス・デ・ラ・シエラのバスアプリ）のサポート：よくある質問とお問い合わせ。',
   },
   ru: {
     brand: 'MyMicro',
     name: 'Русский',
-    title: { terms: 'Условия использования', privacy: 'Политика конфиденциальности' },
-    tab: { terms: 'Условия', privacy: 'Конфиденциальность' },
+    title: { terms: 'Условия использования', privacy: 'Политика конфиденциальности', support: 'Поддержка' },
+    tab: { terms: 'Условия', privacy: 'Конфиденциальность', support: 'Поддержка' },
     nav: 'Юридические документы',
     toc: 'На этой странице',
     effective: 'Действует с',
@@ -196,5 +204,6 @@ export const UI: Record<LegalLang, UI> = {
     courtesy: 'Перевод для удобства. При расхождениях преимущественную силу имеет английская версия.',
     readEnglish: 'Английская версия',
     description: (t, d) => `${t} MyMicro — приложения для автобусов Санта-Крус-де-ла-Сьерры. Действует с ${d}.`,
+    supportDescription: 'Помощь по MyMicro — приложению для автобусов Санта-Крус-де-ла-Сьерры: частые вопросы и контакты.',
   },
 };

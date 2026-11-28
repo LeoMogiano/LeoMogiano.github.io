@@ -1,6 +1,6 @@
 ---
 /**
- * Términos y privacidad de MiMicro, servidos desde aquí en vez de Flycricket.
+ * Términos, privacidad y soporte de MiMicro, servidos desde aquí en vez de Flycricket.
  *
  * Página aparte del portafolio a propósito: no usa Base.astro ni sus tokens.
  * Lleva el mundo visual de la app (tokens "Verde monte" / "Grafito" de
@@ -10,6 +10,9 @@
  * El texto legal vive en src/data/mimicro/<doc>.<lang>.json. El inglés es
  * copia tal cual del documento de Flycricket (vigente 2026-10-30); los otros
  * siete son traducciones de cortesía. Se editan ahí, no aquí.
+ *
+ * Soporte (support.<lang>.json) es la URL de soporte de App Store Connect: sin fecha
+ * de vigencia ni aviso de traducción, y el contacto va en su primera sección.
  *
  * Rutas: /mimicro/terms/ (inglés) y /mimicro/<lang>/terms/. Además, ?lang=xx
  * en cualquiera de ellas redirige al idioma pedido (ver el script del head).
@@ -37,7 +40,8 @@ const effective = new Date(`${data.effective}T12:00:00Z`).toLocaleDateString(lan
   day: 'numeric',
   timeZone: 'UTC',
 });
-const description = t.description(title, effective);
+const isSupport = key === 'support';
+const description = isSupport ? t.supportDescription : t.description(title, effective);
 const CONTACT = 'leomogiano@outlook.com';
 
 /* Material Icons (Apache 2.0), los mismos nombres que usa la app. */
@@ -117,12 +121,16 @@ const ICON = {
     <div class="layout">
       <div class="intro">
         <h1>{title}</h1>
-        <p class="chip">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d={ICON.event} /></svg>
-          {t.effective} <time datetime={data.effective}>{effective}</time>
-        </p>
         {
-          t.courtesy && (
+          !isSupport && (
+            <p class="chip">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d={ICON.event} /></svg>
+              {t.effective} <time datetime={data.effective}>{effective}</time>
+            </p>
+          )
+        }
+        {
+          t.courtesy && !isSupport && (
             <p class="courtesy">
               {t.courtesy}{' '}
               <a href={legalPath(key, 'en')} hreflang="en" lang="en">
@@ -164,6 +172,7 @@ const ICON = {
           ))
         }
 
+        {!isSupport && (
         <aside class="ask">
           <span class="ask__icon">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d={ICON.mail} /></svg>
@@ -176,6 +185,7 @@ const ICON = {
             {t.askBtn}
           </a>
         </aside>
+        )}
         <a class="back" href="#toc">{t.toc} ↑</a>
       </main>
     </div>

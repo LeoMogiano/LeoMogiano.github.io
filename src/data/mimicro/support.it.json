@@ -1,0 +1,41 @@
+{
+  "effective": "2026-11-27",
+  "intro": "<p>MyMicro ti mostra quale micro (autobus urbano) prendere per raggiungere qualsiasi luogo di Santa Cruz de la Sierra, in Bolivia. Ecco le risposte alle domande più comuni e i modi per contattarci.</p>",
+  "sections": [
+    {
+      "id": "contact",
+      "title": "Contattaci",
+      "html": "<p>Scrivi a Leonardo Mogiano, che sviluppa MyMicro:</p><ul><li>Email: <a href=\"mailto:leomogiano@outlook.com\">leomogiano@outlook.com</a></li><li>WhatsApp: <a href=\"https://wa.me/59175474507\">+591 754 74507</a></li></ul><p>Dicci il tuo dispositivo, la versione dell'app (Impostazioni › Informazioni su) e cosa è successo.</p>"
+    },
+    {
+      "id": "no-routes",
+      "title": "L'app non trova un percorso",
+      "html": "<p>MyMicro copre solo le linee di micro di Santa Cruz de la Sierra. Controlla che partenza e destinazione siano dentro la città. Se la ricerca non trova nulla, metti un segnaposto sulla mappa.</p>"
+    },
+    {
+      "id": "location",
+      "title": "Posizione",
+      "html": "<p>La tua posizione viene usata solo mentre l'app è aperta, per sapere da dove parti. Puoi rifiutare e scegliere la partenza cercando o sulla mappa. Per cambiarla in seguito, apri l'app Impostazioni › MyMicro › Posizione.</p>"
+    },
+    {
+      "id": "notifications",
+      "title": "Notifiche",
+      "html": "<p>MyMicro può avvisarti quando sei vicino alla tua fermata e inviarti novità sulle linee. Attivale o disattivale nelle Impostazioni dell'app, oppure in Impostazioni › MyMicro › Notifiche.</p>"
+    },
+    {
+      "id": "offline",
+      "title": "Usarla senza internet",
+      "html": "<p>Il pianificatore di viaggio funziona offline: i percorsi sono dentro l'app. Per vedere la mappa della città senza connessione, scaricala nelle Impostazioni dell'app. La ricerca di nuovi luoghi richiede internet.</p>"
+    },
+    {
+      "id": "wrong-line",
+      "title": "Una linea è sbagliata o manca",
+      "html": "<p>Apri la linea e tocca Segnala un problema, oppure scrivici. Dicci il numero della linea, la direzione e cosa è cambiato.</p>"
+    },
+    {
+      "id": "your-data",
+      "title": "I tuoi dati",
+      "html": "<p>MyMicro non ha account. Il tuo profilo, i luoghi salvati e lo storico dei viaggi restano sul tuo telefono; se elimini l'app, vengono cancellati. Maggiori dettagli nell'<a href=\"/mimicro/it/privacy/\">Informativa sulla privacy</a>.</p>"
+    }
+  ]
+}

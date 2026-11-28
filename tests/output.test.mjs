@@ -122,10 +122,10 @@ test('el CSS va inline: cero hojas que bloqueen el primer pintado', () => {
   }
 });
 
-test('páginas legales de MiMicro: 8 idiomas × 2 documentos, con lang y hreflang', () => {
+test('páginas de MiMicro: 8 idiomas × 3 documentos, con lang y hreflang', () => {
   const langs = ['en', 'es', 'pt', 'fr', 'de', 'it', 'ja', 'ru'];
   for (const lang of langs) {
-    for (const doc of ['terms', 'privacy']) {
+    for (const doc of ['terms', 'privacy', 'support']) {
       const html = read(`mimicro/${lang === 'en' ? '' : `${lang}/`}${doc}/index.html`);
       assert.match(html, new RegExp(`<html lang="${lang}"`), `${lang}/${doc} declara su idioma`);
       assert.equal((html.match(/rel="alternate" hreflang=/g) ?? []).length, 9, `${lang}/${doc} enlaza los 8 idiomas + x-default`);
@@ -137,7 +137,8 @@ test('páginas legales de MiMicro: 8 idiomas × 2 documentos, con lang y hreflan
 test('MiMicro solo en español; MyMicro en el resto, como el nombre de la app', () => {
   const es = read('mimicro/es/terms/index.html');
   assert.ok(es.includes('MiMicro') && !es.includes('MyMicro'), 'es usa MiMicro');
-  for (const p of ['mimicro/terms/index.html', 'mimicro/ja/privacy/index.html', 'mimicro/de/terms/index.html']) {
+  assert.ok(!read('mimicro/es/support/index.html').includes('MyMicro'), 'soporte en es usa MiMicro');
+  for (const p of ['mimicro/terms/index.html', 'mimicro/ja/privacy/index.html', 'mimicro/de/terms/index.html', 'mimicro/support/index.html']) {
     const html = read(p);
     assert.ok(html.includes('MyMicro') && !html.includes('MiMicro'), `${p} usa MyMicro`);
   }

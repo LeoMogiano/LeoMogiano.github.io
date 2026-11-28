@@ -1,0 +1,41 @@
+{
+  "effective": "2026-11-27",
+  "intro": "<p>MyMicro shows you which micro (city bus) to take to get anywhere in Santa Cruz de la Sierra, Bolivia. Here are answers to common questions and the ways to reach us.</p>",
+  "sections": [
+    {
+      "id": "contact",
+      "title": "Contact us",
+      "html": "<p>Write to Leonardo Mogiano, who builds MyMicro:</p><ul><li>Email: <a href=\"mailto:leomogiano@outlook.com\">leomogiano@outlook.com</a></li><li>WhatsApp: <a href=\"https://wa.me/59175474507\">+591 754 74507</a></li></ul><p>Tell us your device, your app version (Settings › About) and what happened.</p>"
+    },
+    {
+      "id": "no-routes",
+      "title": "The app finds no route",
+      "html": "<p>MyMicro only covers the micro lines of Santa Cruz de la Sierra. Check that both the start and the destination are inside the city. If a search finds nothing, drop a pin on the map instead.</p>"
+    },
+    {
+      "id": "location",
+      "title": "Location",
+      "html": "<p>Your location is only used while the app is open, to know where you start. You can say no and pick the start by searching or on the map. To change it later, open the Settings app › MyMicro › Location.</p>"
+    },
+    {
+      "id": "notifications",
+      "title": "Notifications",
+      "html": "<p>MyMicro can warn you when you are close to your stop and send news about the lines. Turn them on or off in the app's Settings, or in the Settings app › MyMicro › Notifications.</p>"
+    },
+    {
+      "id": "offline",
+      "title": "Using it without internet",
+      "html": "<p>The trip planner works offline: the routes are inside the app. To see the city map without a connection, download it in the app's Settings. Searching for new places needs internet.</p>"
+    },
+    {
+      "id": "wrong-line",
+      "title": "A line is wrong or missing",
+      "html": "<p>Open the line and tap Report a Problem, or write to us. Tell us the line number, the direction and what changed.</p>"
+    },
+    {
+      "id": "your-data",
+      "title": "Your data",
+      "html": "<p>MyMicro has no accounts. Your profile, saved places and trip history stay on your phone; deleting the app deletes them. See the <a href=\"/mimicro/privacy/\">Privacy Policy</a> for details.</p>"
+    }
+  ]
+}

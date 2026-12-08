@@ -19,3 +19,8 @@ dist/
 npm-debug.log*
 .vscode/
 .idea/
+
+# Biseles de Apple Design Resources: su licencia no permite redistribuirlos sueltos.
+# Se bajan de developer.apple.com/design/resources (ver scripts/mimicro-shots.mjs).
+.vendor-assets/mimicro/bezel*.png
+.vendor-assets/mimicro/bezel-duo-LICENSE.rtf

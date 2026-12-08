@@ -1,0 +1,615 @@
+---
+/**
+ * Landing de descarga de MiMicro: el enlace corto que se comparte
+ * (https://leomogiano.github.io/mimicro/).
+ *
+ * Documento completo con su propio <head>, como las páginas legales (no usa
+ * Base.astro) y con los mismos tokens "Verde monte" / "Grafito".
+ *
+ * En iPhone/iPad y Android el script del head salta directo a la tienda antes
+ * de pintar; esta página es lo que ve el escritorio, o quien llega con ?stay.
+ */
+import { Image } from 'astro:assets';
+import icon from '../../assets/apps/mimicro.webp';
+import bezel from '../../assets/mimicro/bezel.webp';
+import route from '../../assets/mimicro/shots/route.webp';
+import bezelDuo from '../../assets/mimicro/bezel-duo.webp';
+import duoResults from '../../assets/mimicro/shots/duo-results.webp';
+import { DOC_KEYS, LANGS, UI, landingPath, legalPath, type LegalLang } from '../../data/mimicro/i18n';
+
+interface Props {
+  lang: LegalLang;
+}
+const { lang } = Astro.props;
+const t = UI[lang];
+
+const APP_STORE = 'https://apps.apple.com/app/id6840201332';
+const PLAY_STORE = 'https://play.google.com/store/apps/details?id=com.mogiteam.mymicro';
+
+interface Copy {
+  locale: string;
+  description: string;
+  subtitle: string;
+  chips: [string, string, string];
+  appStore: string;
+  googlePlay: string;
+  scan: string;
+}
+const COPY: Record<LegalLang, Copy> = {
+  es: {
+    locale: 'es_BO',
+    description: 'Santa Cruz: qué línea tomar, dónde subir y bajar y cuánto caminar. Sin internet, sin cuenta, sin anuncios.',
+    subtitle: 'Micros y buses de Santa Cruz',
+    chips: ['Sin internet', 'Sin cuenta', 'Sin anuncios'],
+    appStore: 'Descargar en el App Store',
+    googlePlay: 'Disponible en Google Play',
+    scan: 'Escanea con tu teléfono',
+  },
+  en: {
+    locale: 'en_US',
+    description: 'Plan Santa Cruz micro trips offline: which line, where to board and exit, how far to walk. No account, no ads.',
+    subtitle: 'Micro & bus routes, Santa Cruz',
+    chips: ['Works offline', 'No account', 'No ads'],
+    appStore: 'Download on the App Store',
+    googlePlay: 'Get it on Google Play',
+    scan: 'Scan with your phone',
+  },
+  pt: {
+    locale: 'pt_BR',
+    description: 'Planeje seus trajetos de micro em Santa Cruz offline: qual linha pegar, onde embarcar e descer e quanto caminhar. Sem conta, sem anúncios.',
+    subtitle: 'Rotas de micro e ônibus, Santa Cruz',
+    chips: ['Sem internet', 'Sem conta', 'Sem anúncios'],
+    appStore: 'Baixar na App Store',
+    googlePlay: 'Disponível no Google Play',
+    scan: 'Escaneie com seu celular',
+  },
+  fr: {
+    locale: 'fr_FR',
+    description: 'Préparez vos trajets en micro à Santa Cruz hors ligne : quelle ligne prendre, où monter et descendre, combien marcher. Sans compte, sans pub.',
+    subtitle: 'Itinéraires de micros et bus, Santa Cruz',
+    chips: ['Sans internet', 'Sans compte', 'Sans pub'],
+    appStore: "Télécharger dans l'App Store",
+    googlePlay: 'Disponible sur Google Play',
+    scan: 'Scannez avec votre téléphone',
+  },
+  de: {
+    locale: 'de_DE',
+    description: 'Plane deine Micro-Fahrten in Santa Cruz offline: welche Linie, wo du ein- und aussteigst und wie weit du laufen musst. Ohne Konto, ohne Werbung.',
+    subtitle: 'Micro- und Busrouten, Santa Cruz',
+    chips: ['Ohne Internet', 'Ohne Konto', 'Ohne Werbung'],
+    appStore: 'Laden im App Store',
+    googlePlay: 'Jetzt bei Google Play',
+    scan: 'Mit dem Handy scannen',
+  },
+  it: {
+    locale: 'it_IT',
+    description: 'Pianifica i tuoi viaggi in micro a Santa Cruz offline: quale linea prendere, dove salire e scendere e quanto camminare. Senza account, senza pubblicità.',
+    subtitle: 'Percorsi di micro e bus, Santa Cruz',
+    chips: ['Senza internet', 'Senza account', 'Senza pubblicità'],
+    appStore: "Scarica dall'App Store",
+    googlePlay: 'Scarica su Google Play',
+    scan: 'Inquadra con il telefono',
+  },
+  ja: {
+    locale: 'ja_JP',
+    description: 'サンタクルスのミクロ移動をオフラインで計画。どの路線に乗り、どこで乗り降りし、どれだけ歩くかがわかります。アカウント不要、広告なし。',
+    subtitle: 'サンタクルスのミクロ・バス路線',
+    chips: ['オフライン対応', 'アカウント不要', '広告なし'],
+    appStore: 'App Storeからダウンロード',
+    googlePlay: 'Google Playで手に入れよう',
+    scan: 'スマートフォンで読み取り',
+  },
+  ru: {
+    locale: 'ru_RU',
+    description: 'Планируйте поездки на микро по Санта-Крусу офлайн: какую линию выбрать, где сесть и выйти и сколько идти пешком. Без аккаунта и рекламы.',
+    subtitle: 'Маршруты микро и автобусов, Санта-Крус',
+    chips: ['Без интернета', 'Без аккаунта', 'Без рекламы'],
+    appStore: 'Загрузите в App Store',
+    googlePlay: 'Доступно в Google Play',
+    scan: 'Отсканируйте телефоном',
+  },
+};
+const c = COPY[lang];
+
+const title = `${t.brand} · ${c.subtitle}`;
+const abs = (path: string) => new URL(path, Astro.site).href;
+const canonical = abs(landingPath(lang));
+const og = abs('/mimicro/og.jpg');
+
+/* El badge de Google en español mide 646×192 (sin margen); los otros 646×250
+   con el margen propio de Google: se escalan para que la parte visible quede a
+   la misma altura (48 px) que el de Apple y se recorta el margen vertical. */
+const BADGE_H = 48;
+const gpPadded = lang !== 'es';
+const gpH = gpPadded ? Math.round((BADGE_H * 250) / 192 * 10) / 10 : BADGE_H;
+const gpW = Math.round((gpH * 646) / (gpPadded ? 250 : 192));
+const gpTrim = gpPadded ? (gpH - BADGE_H) / 2 : 0;
+
+const BUS =
+  'M4 16c0 .88.39 1.67 1 2.22V20c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h8v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1.78c.61-.55 1-1.34 1-2.22V6c0-3.5-3.58-4-8-4s-8 .5-8 4v10zm3.5 1c-.83 0-1.5-.67-1.5-1.5S6.67 14 7.5 14s1.5.67 1.5 1.5S8.33 17 7.5 17zm9 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm1.5-6H6V6h12v5z';
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    {/*
+      Antes de pintar:
+      1. ?lang=xx → landing de ese idioma (mismo criterio que las páginas legales:
+         "pt-BR", "es_BO" o "ES" valen, un idioma que no está cae a inglés). Se
+         conservan los demás parámetros, p. ej. ?stay.
+      2. Marca la plataforma en <html data-platform> para el CSS.
+      3. iOS y Android saltan a su tienda, salvo con ?stay. iPadOS en modo
+         escritorio se anuncia como MacIntel, de ahí el chequeo de pantalla táctil.
+    */}
+    <script is:inline define:vars={{ langs: LANGS }}>
+      const p = new URLSearchParams(location.search);
+      const q = p.get('lang');
+      let moved = false;
+      if (q) {
+        const base = q.toLowerCase().split(/[-_]/)[0];
+        const l = langs.includes(base) ? base : 'en';
+        const target = `/mimicro/${l === 'es' ? '' : l + '/'}`;
+        if (target !== location.pathname) {
+          p.delete('lang');
+          const rest = p.toString();
+          location.replace(target + (rest ? '?' + rest : '') + location.hash);
+          moved = true;
+        }
+      }
+      if (!moved) {
+        const ua = navigator.userAgent;
+        const ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+        const android = /Android/i.test(ua);
+        document.documentElement.dataset.platform = ios ? 'ios' : android ? 'android' : 'desktop';
+        if (!p.has('stay')) {
+          if (ios) location.replace('https://apps.apple.com/app/id6840201332');
+          else if (android) location.replace('https://play.google.com/store/apps/details?id=com.mogiteam.mymicro');
+        }
+      }
+    </script>
+    <title>{title}</title>
+    <meta name="description" content={c.description} />
+    <link rel="canonical" href={canonical} />
+    {LANGS.map((l) => <link rel="alternate" hreflang={l} href={abs(landingPath(l))} />)}
+    <link rel="alternate" hreflang="x-default" href={abs(landingPath('es'))} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={c.description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={c.locale} />
+    <meta property="og:site_name" content={t.brand} />
+    <meta property="og:image" content={og} />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={title} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="apple-itunes-app" content="app-id=6840201332" />
+    {/* Sin <meta theme-color>: ver páginas legales (Safari iOS muestrea el fondo de <html>). */}
+    <meta name="color-scheme" content="light dark" />
+    <meta name="format-detection" content="telephone=no" />
+    <link rel="preload" href="/fonts/montserrat-var.woff2" as="font" type="font/woff2" crossorigin />
+    <link
+      rel="icon"
+      href={`data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 28 28"><rect width="28" height="28" rx="9" fill="#2F855A"/><svg x="5" y="5" width="18" height="18" viewBox="0 0 24 24"><path fill="#fff" d="${BUS}"/></svg></svg>`)}`}
+    />
+  </head>
+
+  <body>
+    <a class="skip" href="#main">{t.skip}</a>
+
+    <header class="top">
+      <span class="brand">
+        <span class="brand__mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d={BUS} /></svg></span>
+        <span class="brand__word">{t.brand.slice(0, 2)}<b>Micro</b></span>
+      </span>
+    </header>
+
+    <main id="main" class="hero" tabindex="-1">
+      <div class="copy">
+        <Image src={icon} alt="" width={96} height={96} class="app-icon" loading="eager" />
+        <h1>{t.brand.slice(0, 2)}<span class="brand__micro">Micro</span></h1>
+        <p class="sub">{c.subtitle}</p>
+        <ul class="chips">
+          {c.chips.map((chip) => <li>{chip}</li>)}
+        </ul>
+
+        <div class="badges">
+          <a class="badge badge--ios" href={APP_STORE} aria-label={c.appStore}>
+            <img src={`/mimicro/badges/${lang}/app-store.svg`} alt={c.appStore} width="144" height={BADGE_H} />
+          </a>
+          <a class="badge badge--android" href={PLAY_STORE} aria-label={c.googlePlay}>
+            <img
+              src={`/mimicro/badges/${lang}/google-play.png`}
+              alt={c.googlePlay}
+              width={gpW}
+              height={gpH}
+              style={gpTrim ? `margin-block:-${gpTrim}px` : undefined}
+            />
+          </a>
+        </div>
+
+        <figure class="qr">
+          {/* Fondo blanco fijo: en Grafito un QR oscuro sobre oscuro no se lee. */}
+          <img src="/mimicro/qr.svg" alt="" width="132" height="132" />
+          <figcaption>{c.scan}</figcaption>
+        </figure>
+      </div>
+
+      <div class="shots" aria-hidden="true">
+        {/* Marcos reales de Apple Design Resources: pantalla debajo, marco encima, sin rotar. El Duo (plegado) solo en escritorio. */}
+        <div class="device device--duo">
+          <Image src={duoResults} alt="" width={699} height={1017} loading="lazy" decoding="async" class="device__screen" />
+          <Image src={bezelDuo} alt="" width={787} height={1097} loading="lazy" decoding="async" class="device__bezel" />
+        </div>
+        <div class="device device--phone">
+          <Image src={route} alt="" width={603} height={1311} loading="eager" decoding="async" class="device__screen" />
+          <Image src={bezel} alt="" width={675} height={1380} loading="eager" decoding="async" class="device__bezel" />
+        </div>
+      </div>
+    </main>
+
+    <footer class="foot">
+      <nav class="legal" aria-label={t.nav}>
+        {DOC_KEYS.map((k) => <a href={legalPath(k, lang)}>{t.title[k]}</a>)}
+      </nav>
+      <nav class="langs" aria-label={t.language}>
+        {
+          LANGS.map((l) => (
+            <a href={landingPath(l)} hreflang={l} lang={l} aria-current={l === lang ? 'page' : undefined}>
+              {UI[l].name}
+            </a>
+          ))
+        }
+      </nav>
+      <p>{t.brand} · Santa Cruz de la Sierra, Bolivia · {t.madeBy} <a href="/">Leo Mogiano</a></p>
+    </footer>
+  </body>
+</html>
+
+<style is:global>
+  @font-face {
+    font-family: 'Montserrat';
+    src: url('/fonts/montserrat-var.woff2') format('woff2-variations');
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  /* Tokens "Verde monte" (claro) / "Grafito" (oscuro), los mismos de las páginas legales. */
+  :root {
+    --primary: #2f855a;
+    --primary-deep: #23683f;
+    --accent-bg: #e6f2ea;
+    --bg: #f6f8f5;
+    --surface: #ffffff;
+    --ink: #18231d;
+    --ink-2: #5b6660;
+    --ink-3: #3a4540;
+    --line: #e3e8e3;
+    --soft: #eef1ee;
+    --shadow: 24 35 29;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --primary-deep: #94d6af;
+      --accent-bg: #24402f;
+      --bg: #1f2022;
+      --surface: #2a2b2e;
+      --ink: #eceeec;
+      --ink-2: #aeb3b0;
+      --ink-3: #d0d4d1;
+      --line: #3a3c40;
+      --soft: #323437;
+      --shadow: 0 0 0;
+      color-scheme: dark;
+    }
+  }
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+  html {
+    background-color: var(--bg);
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+    accent-color: var(--primary);
+  }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 500 16px/1.6 'Montserrat', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+  }
+  :focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  a {
+    color: var(--primary-deep);
+    text-underline-offset: 0.2em;
+  }
+  svg {
+    fill: currentColor;
+    flex: none;
+  }
+  .skip {
+    position: absolute;
+    left: 16px;
+    top: -60px;
+    z-index: 10;
+    padding: 10px 14px;
+    border-radius: 12px;
+    background: var(--ink);
+    color: var(--bg);
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .skip:focus {
+    top: 12px;
+  }
+
+  .top,
+  .hero,
+  .foot {
+    width: 100%;
+    max-width: 1080px;
+    margin-inline: auto;
+    padding-inline: 20px;
+  }
+  .top {
+    padding-top: max(16px, env(safe-area-inset-top));
+    padding-bottom: 8px;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .brand__mark {
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 9px;
+    background: var(--primary);
+    color: #fff;
+  }
+  .brand__mark svg {
+    width: 18px;
+    height: 18px;
+  }
+  .brand__word {
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .brand__word b,
+  .brand__micro {
+    color: var(--primary);
+  }
+
+  .hero {
+    flex: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 40px;
+    align-content: center;
+    padding-block: 24px 40px;
+  }
+  .hero:focus {
+    outline: none;
+  }
+  .app-icon {
+    width: 96px;
+    height: 96px;
+    border-radius: 22px;
+    box-shadow: 0 10px 28px -10px rgb(var(--shadow) / 0.45);
+  }
+  h1 {
+    margin: 20px 0 4px;
+    font-size: clamp(36px, 8vw, 56px);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+  .sub {
+    margin: 0;
+    font-size: 18px;
+    color: var(--ink-2);
+  }
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 24px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .chips li {
+    padding: 6px 14px;
+    border-radius: 99px;
+    background: var(--accent-bg);
+    color: var(--primary-deep);
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  /* Separación entre badges: 16 px, más del ¼ de su alto (12 px) que piden las guías de las tiendas. */
+  .badges {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+    margin-top: 32px;
+  }
+  .badge {
+    display: block;
+    border-radius: 8px;
+  }
+  .badge img {
+    display: block;
+    height: auto;
+  }
+  .badge--ios img {
+    width: 144px;
+  }
+  /* El que corresponde al aparato va primero cuando no se redirige (?stay). */
+  html[data-platform='android'] .badge--android {
+    order: -1;
+  }
+
+  /* Solo en escritorio: en el teléfono el QR no sirve de nada. */
+  .qr {
+    display: none;
+    margin: 32px 0 0;
+    padding: 14px;
+    width: max-content;
+    border-radius: 18px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    text-align: center;
+  }
+  .qr img {
+    display: block;
+    padding: 8px;
+    border-radius: 10px;
+    background: #fff;
+  }
+  .qr figcaption {
+    margin-top: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink-2);
+  }
+  @media (min-width: 760px) {
+    html:not([data-platform='ios']):not([data-platform='android']) .qr {
+      display: block;
+    }
+  }
+
+  .shots {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+  }
+  /* Pantalla = hueco del marco (px del PNG de Apple) como porcentaje; radio medido sobre el hueco. */
+  .device {
+    position: relative;
+    filter: drop-shadow(0 24px 32px rgb(var(--shadow) / 0.28));
+  }
+  .device__screen {
+    position: absolute;
+    object-fit: cover;
+  }
+  .device__bezel {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+  /* iPhone 18 Pro: 1350x2760, pantalla x72 y69 1206x2622, radio 184. */
+  .device--phone {
+    width: min(78vw, 320px);
+    aspect-ratio: 1350 / 2760;
+  }
+  .device--phone .device__screen {
+    left: 5.3333%;
+    top: 2.5%;
+    width: 89.3333%;
+    height: 95%;
+    border-radius: 15.26% / 7.02%;
+  }
+  /* iPhone Duo plegado: 1574x2194, pantalla x88 y80 1398x2034, radios 24 (lado de la bisagra) y 172. */
+  .device--duo {
+    display: none;
+    aspect-ratio: 1574 / 2194;
+  }
+  .device--duo .device__screen {
+    left: 5.5909%;
+    top: 3.6463%;
+    width: 88.8183%;
+    height: 92.7075%;
+    border-radius: 1.717% 12.303% 12.303% 1.717% / 1.18% 8.456% 8.456% 1.18%;
+  }
+  @media (min-width: 760px) {
+    .hero {
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+    }
+    .shots {
+      justify-content: flex-end;
+      align-items: flex-end;
+    }
+    .device--phone {
+      width: 230px;
+      z-index: 1;
+    }
+    .device--duo {
+      display: block;
+      width: 250px;
+      margin: 0 -40px 0 0;
+    }
+  }
+
+  .foot {
+    padding-bottom: calc(40px + env(safe-area-inset-bottom));
+    font-size: 13px;
+    color: var(--ink-2);
+  }
+  .foot p {
+    margin: 0;
+  }
+  .foot a {
+    color: inherit;
+  }
+  .legal {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 20px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+    margin-bottom: 16px;
+    font-weight: 600;
+  }
+  .legal a {
+    min-height: 32px;
+    display: inline-flex;
+    align-items: center;
+  }
+  .langs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 20px;
+  }
+  .langs a {
+    min-height: 40px;
+    display: inline-flex;
+    align-items: center;
+    padding-inline: 14px;
+    border-radius: 99px;
+    background: var(--soft);
+    color: var(--ink-3);
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .langs a:hover {
+    color: var(--ink);
+  }
+  .langs a[aria-current='page'] {
+    background: var(--accent-bg);
+    color: var(--primary-deep);
+  }
+</style>

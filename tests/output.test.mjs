@@ -8,7 +8,7 @@
  */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, statSync } from 'node:fs';
 
 const read = (p) => readFileSync(new URL(`../dist/${p}`, import.meta.url), 'utf8');
 
@@ -141,5 +141,37 @@ test('MiMicro solo en español; MyMicro en el resto, como el nombre de la app', 
   for (const p of ['mimicro/terms/index.html', 'mimicro/ja/privacy/index.html', 'mimicro/de/terms/index.html', 'mimicro/support/index.html']) {
     const html = read(p);
     assert.ok(html.includes('MyMicro') && !html.includes('MiMicro'), `${p} usa MyMicro`);
+  }
+});
+
+/* --- Landing de descarga de MiMicro --- */
+
+test('landing de MiMicro: 8 idiomas, head, tiendas, redirección y marca', () => {
+  const langs = ['en', 'es', 'pt', 'fr', 'de', 'it', 'ja', 'ru'];
+  assert.ok(statSync(new URL('../public/mimicro/og.jpg', import.meta.url)).size < 300 * 1024, 'og.jpg bajo 300 KB (límite de WhatsApp)');
+  for (const lang of langs) {
+    const path = lang === 'es' ? '' : `${lang}/`;
+    const html = read(`mimicro/${path}index.html`);
+    const url = `https://leomogiano.github.io/mimicro/${path}`;
+    assert.match(html, new RegExp(`<html lang="${lang}"`), `${lang} declara su idioma`);
+    assert.equal((html.match(/rel="alternate" hreflang=/g) ?? []).length, 9, `${lang} enlaza los 8 idiomas + x-default`);
+    assert.ok(html.includes('hreflang="x-default" href="https://leomogiano.github.io/mimicro/"'), `${lang} x-default apunta al español`);
+    assert.ok(html.includes(`<meta property="og:url" content="${url}"`), `${lang} og:url absoluta`);
+    assert.ok(html.includes('<meta property="og:image" content="https://leomogiano.github.io/mimicro/og.jpg"'), `${lang} og:image absoluta`);
+    assert.ok(html.includes('name="twitter:card" content="summary_large_image"'), `${lang} twitter:card`);
+    assert.ok(html.includes('name="apple-itunes-app" content="app-id=6840201332"'), `${lang} meta apple-itunes-app`);
+    assert.ok(html.includes('https://apps.apple.com/app/id6840201332'), `${lang} enlaza el App Store`);
+    assert.ok(html.includes('https://play.google.com/store/apps/details?id=com.mogiteam.mymicro'), `${lang} enlaza Google Play`);
+    assert.ok(html.includes(".has('stay')"), `${lang} respeta ?stay antes de redirigir`);
+    assert.ok(!html.includes('name="theme-color"'), `${lang} sin theme-color`);
+    assert.equal(/MiMicro/.test(html), lang === 'es', `${lang}: MiMicro solo en español`);
+    assert.equal(/MyMicro/.test(html), lang !== 'es', `${lang}: MyMicro en el resto`);
+  }
+});
+
+test('sitemap incluye las 8 landings de MiMicro', () => {
+  const xml = read('sitemap.xml');
+  for (const l of ['', 'en/', 'pt/', 'fr/', 'de/', 'it/', 'ja/', 'ru/']) {
+    assert.ok(xml.includes(`<loc>https://leomogiano.github.io/mimicro/${l}</loc>`), `falta /mimicro/${l}`);
   }
 });

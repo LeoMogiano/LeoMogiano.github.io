@@ -12,9 +12,9 @@
 import { Image } from 'astro:assets';
 import icon from '../../assets/apps/mimicro.webp';
 import bezel from '../../assets/mimicro/bezel.webp';
-import results from '../../assets/mimicro/shots/results.webp';
+import route from '../../assets/mimicro/shots/route.webp';
 import bezelDuo from '../../assets/mimicro/bezel-duo.webp';
-import duoLine from '../../assets/mimicro/shots/duo-line.webp';
+import duoResults from '../../assets/mimicro/shots/duo-results.webp';
 import { DOC_KEYS, LANGS, UI, landingPath, legalPath, type LegalLang } from '../../data/mimicro/i18n';
 
 interface Props {
@@ -241,11 +241,11 @@ const BUS =
       <div class="shots" aria-hidden="true">
         {/* Marcos reales de Apple Design Resources: pantalla debajo, marco encima, sin rotar. El Duo (plegado) solo en escritorio. */}
         <div class="device device--duo">
-          <Image src={duoLine} alt="" width={699} height={1017} loading="lazy" decoding="async" class="device__screen" />
+          <Image src={duoResults} alt="" width={699} height={1017} loading="lazy" decoding="async" class="device__screen" />
           <Image src={bezelDuo} alt="" width={787} height={1097} loading="lazy" decoding="async" class="device__bezel" />
         </div>
         <div class="device device--phone">
-          <Image src={results} alt="" width={603} height={1311} loading="eager" decoding="async" class="device__screen" />
+          <Image src={route} alt="" width={603} height={1311} loading="eager" decoding="async" class="device__screen" />
           <Image src={bezel} alt="" width={675} height={1380} loading="eager" decoding="async" class="device__bezel" />
         </div>
       </div>

@@ -23,6 +23,9 @@ export const getDoc = (doc: DocKey, lang: LegalLang): LegalDoc => files[`./${doc
 /** /mimicro/terms/ para inglés (la URL que ya usan las apps), /mimicro/es/terms/ para el resto. */
 export const legalPath = (doc: DocKey, lang: LegalLang) => `/mimicro/${lang === 'en' ? '' : `${lang}/`}${doc}/`;
 
+/** Landing de descarga: español en /mimicro/ (la URL corta que se comparte), el resto en /mimicro/<lang>/. */
+export const landingPath = (lang: LegalLang) => `/mimicro/${lang === 'es' ? '' : `${lang}/`}`;
+
 interface UI {
   /** Nombre de la app como lo muestra el sistema: MiMicro solo en español (CFBundleDisplayName / app_name). */
   brand: string;

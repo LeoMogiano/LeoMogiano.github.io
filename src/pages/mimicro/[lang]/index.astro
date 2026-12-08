@@ -1,0 +1,13 @@
+---
+import type { GetStaticPaths } from 'astro';
+import Landing from '../../../components/mimicro/Landing.astro';
+import { LANGS, type LegalLang } from '../../../data/mimicro/i18n';
+
+/* El español vive en /mimicro/ (index.astro); aquí los otros siete. */
+export const getStaticPaths = (() =>
+  LANGS.filter((l) => l !== 'es').map((lang) => ({ params: { lang } }))) satisfies GetStaticPaths;
+
+const { lang } = Astro.params as { lang: LegalLang };
+---
+
+<Landing lang={lang} />

@@ -14,7 +14,7 @@ import icon from '../../assets/apps/mimicro.webp';
 import bezel from '../../assets/mimicro/bezel.webp';
 import results from '../../assets/mimicro/shots/results.webp';
 import bezelDuo from '../../assets/mimicro/bezel-duo.webp';
-import duoResults from '../../assets/mimicro/shots/duo-results.webp';
+import duoLine from '../../assets/mimicro/shots/duo-line.webp';
 import { DOC_KEYS, LANGS, UI, landingPath, legalPath, type LegalLang } from '../../data/mimicro/i18n';
 
 interface Props {
@@ -239,10 +239,10 @@ const BUS =
       </div>
 
       <div class="shots" aria-hidden="true">
-        {/* Marcos reales de Apple Design Resources: pantalla debajo, marco encima, sin rotar. El Duo (abierto) solo en escritorio. */}
+        {/* Marcos reales de Apple Design Resources: pantalla debajo, marco encima, sin rotar. El Duo (plegado) solo en escritorio. */}
         <div class="device device--duo">
-          <Image src={duoResults} alt="" width={951} height={669} loading="lazy" decoding="async" class="device__screen" />
-          <Image src={bezelDuo} alt="" width={1031} height={749} loading="lazy" decoding="async" class="device__bezel" />
+          <Image src={duoLine} alt="" width={699} height={1017} loading="lazy" decoding="async" class="device__screen" />
+          <Image src={bezelDuo} alt="" width={787} height={1097} loading="lazy" decoding="async" class="device__bezel" />
         </div>
         <div class="device device--phone">
           <Image src={results} alt="" width={603} height={1311} loading="eager" decoding="async" class="device__screen" />
@@ -531,17 +531,17 @@ const BUS =
     height: 95%;
     border-radius: 15.26% / 7.02%;
   }
-  /* iPhone Duo abierto: 3093x2247, pantalla x120 y120 2853x2007, radio 160. */
+  /* iPhone Duo plegado: 1574x2194, pantalla x88 y80 1398x2034, radios 24 (lado de la bisagra) y 172. */
   .device--duo {
     display: none;
-    aspect-ratio: 3093 / 2247;
+    aspect-ratio: 1574 / 2194;
   }
   .device--duo .device__screen {
-    left: 3.88%;
-    top: 5.34%;
-    width: 92.24%;
-    height: 89.32%;
-    border-radius: 5.61% / 7.97%;
+    left: 5.5909%;
+    top: 3.6463%;
+    width: 88.8183%;
+    height: 92.7075%;
+    border-radius: 1.717% 12.303% 12.303% 1.717% / 1.18% 8.456% 8.456% 1.18%;
   }
   @media (min-width: 760px) {
     .hero {
@@ -558,8 +558,8 @@ const BUS =
     }
     .device--duo {
       display: block;
-      width: 400px;
-      margin: 0 -70px 40px 0;
+      width: 250px;
+      margin: 0 -40px 0 0;
     }
   }
 

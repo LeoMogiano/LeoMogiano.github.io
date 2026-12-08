@@ -8,11 +8,11 @@
  *               pixel a pixel en la pantalla del marco (x=72, y=69). Se reducen
  *               al mismo 50 %: 603x1311.
  *
- *   bezel-duo.png  Marco oficial "iPhone Duo - Night Sky - Inner Open Landscape" de
- *               Apple Design Resources (3093x2247, alfa; pantalla x=120 y=120
- *               2853x2007). Se reduce a 1/3 exacto: 1031x749, pantalla 951x669 en (40,40).
- *   shots/duo-results.png  Captura del simulador iPhone Duo abierto (display
- *               primary-1), 2853x2007 exactos; a 1/3: 951x669.
+ *   bezel-duo.png  Marco oficial "iPhone Duo - Night Sky - Outer Closed Portrait" de
+ *               Apple Design Resources (1574x2194, alfa; pantalla x=88 y=80
+ *               1398x2034). Se reduce a 1/2 exacto: 787x1097, pantalla 699x1017 en (44,40).
+ *   shots/duo-line.png  Captura del simulador iPhone Duo plegado (display primary),
+ *               1398x2034 exactos; a 1/2: 699x1017.
  *
  * Licencia de los marcos: .vendor-assets/mimicro/bezel-duo-LICENSE.rtf.
  *
@@ -30,8 +30,8 @@ mkdirSync(join(OUT, 'shots'), { recursive: true });
 
 const JOBS = [
   { in: 'bezel.png', out: 'bezel.webp', width: 675, opts: { quality: 90, alphaQuality: 100, effort: 6 } },
-  { in: 'bezel-duo.png', out: 'bezel-duo.webp', width: 1031, opts: { quality: 90, alphaQuality: 100, effort: 6 } },
-  { in: 'shots/duo-results.png', out: 'shots/duo-results.webp', width: 951, opts: { quality: 90, effort: 6, smartSubsample: false } },
+  { in: 'bezel-duo.png', out: 'bezel-duo.webp', width: 787, opts: { quality: 90, alphaQuality: 100, effort: 6 } },
+  { in: 'shots/duo-line.png', out: 'shots/duo-line.webp', width: 699, opts: { quality: 90, effort: 6, smartSubsample: false } },
   ...['results'].map((n) => ({
     in: `shots/${n}.png`,
     out: `shots/${n}.webp`,

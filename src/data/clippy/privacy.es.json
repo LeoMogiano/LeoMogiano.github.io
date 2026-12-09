@@ -1,0 +1,41 @@
+{
+  "effective": "2026-12-09",
+  "intro": "<p>Clippy es un gestor de portapapeles para macOS. Clippy no recopila, no guarda en nuestros servidores, no comparte ni vende datos personales. No tenemos cuentas, analíticas ni rastreo.</p>",
+  "sections": [
+    {
+      "id": "on-your-mac",
+      "title": "Qué se queda en tu Mac",
+      "html": "<p>Tu historial del portapapeles, las imágenes, el texto reconocido (OCR en tu equipo) y los ajustes se guardan localmente en tu Mac y nunca salen de él. Al borrar un ítem o la app, se eliminan los datos.</p>"
+    },
+    {
+      "id": "ignored",
+      "title": "Qué ignora Clippy",
+      "html": "<p>No guarda contraseñas ni contenido confidencial o temporal del portapapeles, y puedes excluir apps o pausar la captura cuando quieras.</p>"
+    },
+    {
+      "id": "network",
+      "title": "Uso de red",
+      "html": "<p>El único uso de red es obtener vistas previas de los links que copias. Es opcional y se desactiva en Ajustes &gt; Privacidad. La petición va al sitio web de ese link; nosotros no recibimos nada.</p>"
+    },
+    {
+      "id": "permissions",
+      "title": "Permisos",
+      "html": "<p>Accesibilidad se usa solo para pegar en la app que estás usando.</p>"
+    },
+    {
+      "id": "children",
+      "title": "Menores",
+      "html": "<p>Clippy no recopila conscientemente datos de nadie.</p>"
+    },
+    {
+      "id": "changes",
+      "title": "Cambios",
+      "html": "<p>Si esta política cambia, actualizaremos esta página y la fecha de arriba.</p>"
+    },
+    {
+      "id": "contact",
+      "title": "Contacto",
+      "html": "<p><a href=\\\"mailto:leomogiano@outlook.com\\\">leomogiano@outlook.com</a></p><p>Clippy no está afiliada a Microsoft.</p>"
+    }
+  ]
+}

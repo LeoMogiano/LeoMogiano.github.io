@@ -1,0 +1,31 @@
+{
+  "effective": "2026-12-09",
+  "intro": "<p>Clippy guarda el historial de lo que copias en tu Mac. Aquí tienes respuestas a las dudas comunes y cómo contactarnos.</p>",
+  "sections": [
+    {
+      "id": "contact",
+      "title": "Contáctanos",
+      "html": "<p>Correo: <a href=\\\"mailto:leomogiano@outlook.com\\\">leomogiano@outlook.com</a></p><p>Cuéntanos tu versión de macOS, tu versión de Clippy y qué pasó.</p>"
+    },
+    {
+      "id": "open",
+      "title": "¿Cómo abro Clippy?",
+      "html": "<p>Pulsa <kbd>⇧⌘C</kbd> desde cualquier app. Elige un ítem y presiona Return para pegarlo donde estabas escribiendo.</p>"
+    },
+    {
+      "id": "accessibility",
+      "title": "¿Por qué Clippy necesita Accesibilidad?",
+      "html": "<p>Solo para enviar la pulsación Comando-V y pegar el ítem en la app que usas. Clippy no lee tu pantalla. Para concederlo, abre Ajustes del Sistema &gt; Privacidad y seguridad &gt; Accesibilidad y activa Clippy. Sin el permiso, Clippy igual copia el ítem al portapapeles para que lo pegues tú.</p>"
+    },
+    {
+      "id": "pause",
+      "title": "¿Cómo pauso la captura?",
+      "html": "<p>Pulsa <kbd>⌘T</kbd>. Púlsalo otra vez para reanudar.</p>"
+    },
+    {
+      "id": "delete",
+      "title": "¿Cómo borro ítems o todo el historial?",
+      "html": "<p>Selecciona un ítem y pulsa <kbd>⌘⌫</kbd>; <kbd>⌘Z</kbd> lo deshace. Para borrar todo el historial, abre Ajustes &gt; General y elige «Borrar historial…».</p>"
+    }
+  ]
+}

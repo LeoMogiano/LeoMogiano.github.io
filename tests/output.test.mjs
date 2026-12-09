@@ -175,3 +175,18 @@ test('sitemap incluye las 8 landings de MiMicro', () => {
     assert.ok(xml.includes(`<loc>https://leomogiano.github.io/mimicro/${l}</loc>`), `falta /mimicro/${l}`);
   }
 });
+
+test('páginas de Clippy: 2 idiomas × privacidad y soporte, con enlaces desde /clippy/', () => {
+  for (const lang of ['en', 'es']) {
+    for (const doc of ['privacy', 'support']) {
+      const path = `clippy/${lang === 'en' ? '' : `${lang}/`}${doc}/`;
+      const html = read(`${path}index.html`);
+      assert.match(html, new RegExp(`<html lang="${lang}"`), `${path} declara su idioma`);
+      assert.equal((html.match(/rel="alternate" hreflang=/g) ?? []).length, 3, `${path} enlaza en, es + x-default`);
+      assert.ok(html.includes('leomogiano@outlook.com'), `${path} lleva el correo de contacto`);
+      assert.ok(read('clippy/index.html').includes(`href="/${path}"`), `/clippy/ enlaza ${path}`);
+    }
+  }
+  assert.ok(read('clippy/privacy/index.html').includes('2026-12-09'), 'privacidad lleva la fecha');
+  assert.ok(read('clippy/privacy/index.html').includes('not affiliated with Microsoft'));
+});

@@ -1,0 +1,41 @@
+{
+  "effective": "2026-12-09",
+  "intro": "<p>Clippy is a clipboard manager for macOS. Clippy does not collect, store on our servers, share or sell any personal data. We have no accounts, no analytics and no tracking.</p>",
+  "sections": [
+    {
+      "id": "on-your-mac",
+      "title": "What stays on your Mac",
+      "html": "<p>Your clipboard history, images, recognized text (on-device OCR) and settings are stored locally on your Mac and never leave it. Deleting an item or the app removes the data.</p>"
+    },
+    {
+      "id": "ignored",
+      "title": "What Clippy ignores",
+      "html": "<p>Passwords and concealed or temporary clipboard content are not saved, and you can exclude apps or pause capture at any time.</p>"
+    },
+    {
+      "id": "network",
+      "title": "Network use",
+      "html": "<p>The only network use is fetching link previews for links you copy. It is optional and can be turned off in Settings &gt; Privacy. The request goes to the website of that link; we receive nothing.</p>"
+    },
+    {
+      "id": "permissions",
+      "title": "Permissions",
+      "html": "<p>Accessibility is used only to paste into the app you are using.</p>"
+    },
+    {
+      "id": "children",
+      "title": "Children",
+      "html": "<p>Clippy does not knowingly collect data from anyone.</p>"
+    },
+    {
+      "id": "changes",
+      "title": "Changes",
+      "html": "<p>If this policy changes, we will update this page and the date above.</p>"
+    },
+    {
+      "id": "contact",
+      "title": "Contact",
+      "html": "<p><a href=\\\"mailto:leomogiano@outlook.com\\\">leomogiano@outlook.com</a></p><p>Clippy is not affiliated with Microsoft.</p>"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+---
+/** Página mínima de Clippy: solo enlaza privacidad y soporte (la app aún no está publicada). */
+import { DOC_KEYS, LANGS, UI, legalPath } from '../../data/clippy/i18n';
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Clippy</title>
+    <meta name="description" content="Clippy, the clipboard manager for macOS: privacy policy and support." />
+    <link rel="canonical" href={new URL('/clippy/', Astro.site).href} />
+    <meta name="color-scheme" content="light dark" />
+  </head>
+  <body>
+    <main>
+      <h1>Clippy</h1>
+      <p>Clipboard manager for macOS. Private and offline.</p>
+      <ul>
+        {LANGS.map((l) => DOC_KEYS.map((k) => (
+          <li><a href={legalPath(k, l)} hreflang={l} lang={l}>{UI[l].title[k]} ({UI[l].name})</a></li>
+        )))}
+      </ul>
+    </main>
+  </body>
+</html>
+
+<style>
+  body { font: 500 16px/1.65 system-ui, sans-serif; margin: 0; }
+  main { max-width: 640px; margin: 0 auto; padding: 48px 20px; }
+  h1 { margin: 0 0 8px; }
+  a { color: #2563eb; }
+  @media (prefers-color-scheme: dark) { a { color: #a9c0ff; } }
+</style>

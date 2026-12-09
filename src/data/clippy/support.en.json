@@ -1,0 +1,31 @@
+{
+  "effective": "2026-12-09",
+  "intro": "<p>Clippy keeps a history of what you copy on your Mac. Here are answers to common questions and how to reach us.</p>",
+  "sections": [
+    {
+      "id": "contact",
+      "title": "Contact us",
+      "html": "<p>Email: <a href=\\\"mailto:leomogiano@outlook.com\\\">leomogiano@outlook.com</a></p><p>Tell us your macOS version, your Clippy version and what happened.</p>"
+    },
+    {
+      "id": "open",
+      "title": "How do I open Clippy?",
+      "html": "<p>Press <kbd>⇧⌘C</kbd> from any app. Pick an item and press Return to paste it where you were typing.</p>"
+    },
+    {
+      "id": "accessibility",
+      "title": "Why does Clippy need Accessibility?",
+      "html": "<p>Only to send a Command-V keystroke so the item is pasted into the app you are using. Clippy does not read your screen. To grant it, open System Settings &gt; Privacy &amp; Security &gt; Accessibility and turn Clippy on. Without it, Clippy still copies the item to your clipboard so you can paste it yourself.</p>"
+    },
+    {
+      "id": "pause",
+      "title": "How do I pause capture?",
+      "html": "<p>Press <kbd>⌘T</kbd>. Press it again to resume.</p>"
+    },
+    {
+      "id": "delete",
+      "title": "How do I delete items or erase my history?",
+      "html": "<p>Select an item and press <kbd>⌘⌫</kbd>; <kbd>⌘Z</kbd> undoes it. To erase the whole history, open Settings &gt; General and choose “Erase history…”.</p>"
+    }
+  ]
+}

@@ -1,0 +1,208 @@
+---
+/**
+ * Página de una ruta compartida desde MiMicro (/mimicro/r/?o=&d=&on=&dn=&opt=).
+ *
+ * Con la app instalada, iOS abre la app antes de llegar aquí (universal link
+ * con el AASA de public/.well-known). Esta página es lo que ve quien no la
+ * tiene: el texto de la ruta sale de la URL y se pinta por script; el HTML
+ * estático trae el texto genérico y las etiquetas de los crawlers.
+ *
+ * Las etiquetas vienen de la URL: el script las pone solo con textContent y
+ * las recorta a 80 caracteres sin controles. Las coordenadas nunca se muestran.
+ */
+import { Image } from 'astro:assets';
+import icon from '../../assets/apps/mimicro.webp';
+import '../../styles/mimicro.css';
+import { UI, sharedPath, type LegalLang } from '../../data/mimicro/i18n';
+
+interface Props {
+  lang: LegalLang;
+}
+const { lang } = Astro.props;
+const t = UI[lang];
+const s = t.share;
+
+const APP_STORE = 'https://apps.apple.com/app/id6840201332';
+const PLAY_STORE = 'https://play.google.com/store/apps/details?id=com.mogiteam.mymicro';
+
+const abs = (path: string) => new URL(path, Astro.site).href;
+const canonical = abs(sharedPath(lang));
+const og = abs('/mimicro/og.jpg');
+
+/* Mismo criterio de badges que la landing: el de Google en español ya viene sin margen. */
+const BADGE_H = 48;
+const gpPadded = lang !== 'es';
+const gpH = gpPadded ? Math.round((BADGE_H * 250) / 192 * 10) / 10 : BADGE_H;
+const gpW = Math.round((gpH * 646) / (gpPadded ? 250 : 192));
+const gpTrim = gpPadded ? (gpH - BADGE_H) / 2 : 0;
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{s.ogTitle}</title>
+    <meta name="description" content={s.ogDescription} />
+    <meta name="robots" content="noindex" />
+    <meta name="apple-itunes-app" content={`app-id=6840201332, app-argument=${canonical}`} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={s.ogTitle} />
+    <meta property="og:description" content={s.ogDescription} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:site_name" content={t.brand} />
+    <meta property="og:image" content={og} />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="preload" href="/fonts/montserrat-var.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="icon" href={icon.src} />
+  </head>
+
+  <body>
+    <header class="top">
+      <span class="brand">
+        <Image src={icon} alt="" width={28} height={28} class="share__icon" />
+        <span class="brand__word">{t.brand.slice(0, 2)}<b>Micro</b></span>
+      </span>
+    </header>
+
+    <main id="main" class="share">
+      <section class="share__card">
+        <p class="share__caption">{s.caption}</p>
+        <h1 id="route" class="share__route" data-to={s.to}>{s.fallback}</h1>
+
+        <a id="get-app" class="share__btn" href={APP_STORE}>{s.download}</a>
+
+        <div class="badges share__badges">
+          <a class="badge badge--ios" href={APP_STORE} aria-label={s.download}>
+            <img src={`/mimicro/badges/${lang}/app-store.svg`} alt="App Store" width="144" height={BADGE_H} />
+          </a>
+          <a class="badge badge--android" href={PLAY_STORE} aria-label="Google Play">
+            <img
+              src={`/mimicro/badges/${lang}/google-play.png`}
+              alt="Google Play"
+              width={gpW}
+              height={gpH}
+              style={gpTrim ? `margin-block:-${gpTrim}px` : undefined}
+            />
+          </a>
+        </div>
+
+        <a id="open-link" class="share__open" href={canonical}>{s.open}</a>
+        <p class="share__foot">{s.footer}</p>
+      </section>
+    </main>
+    {/*
+      Al final del body: el script toca elementos de la página. La plataforma marca
+      <html data-platform> para elegir botón y badges; el texto de la ruta sale de la URL.
+      Sin ?dn válido queda el texto genérico del HTML.
+    */}
+    <script is:inline define:vars={{ playStore: PLAY_STORE }}>
+      const p = new URLSearchParams(location.search);
+      const ua = navigator.userAgent;
+      const ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      const android = /Android/i.test(ua);
+      document.documentElement.dataset.platform = ios ? 'ios' : android ? 'android' : 'desktop';
+      if (android) document.getElementById('get-app').href = playStore;
+      document.getElementById('open-link').href = location.href;
+
+      /* Etiqueta de la URL: sin controles, sin espacios sobrantes, máximo 80 caracteres. */
+      const label = (v) => Array.from((v || '').replace(/[\u0000-\u001f\u007f-\u009f]/g, ' ').replace(/\s+/g, ' ').trim()).slice(0, 80).join('');
+      const coord = (v) => {
+        const m = /^(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)$/.exec(v || '');
+        return !!m && Math.abs(+m[1]) <= 90 && Math.abs(+m[2]) <= 180;
+      };
+      const dn = label(p.get('dn'));
+      const on = label(p.get('on'));
+      const route = document.getElementById('route');
+      if (coord(p.get('d')) && dn) {
+        /* textContent, nunca innerHTML: la etiqueta viene de la URL. split/join evita los $& de replace. */
+        route.textContent = on ? `${on} → ${dn}` : route.dataset.to.split('{dn}').join(dn);
+      }
+    </script>
+  </body>
+</html>
+
+<style>
+  .share {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    width: 100%;
+    max-width: 520px;
+    margin-inline: auto;
+    padding: 16px 20px max(32px, env(safe-area-inset-bottom));
+  }
+  .share__icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 9px;
+  }
+  .share__card {
+    padding: 28px 22px 24px;
+    border-radius: 24px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    box-shadow: 0 10px 30px -14px rgb(var(--shadow) / 0.4);
+    text-align: center;
+  }
+  .share__caption {
+    display: inline-block;
+    margin: 0;
+    padding: 6px 14px;
+    border-radius: 99px;
+    background: var(--accent-bg);
+    color: var(--primary-deep);
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .share__route {
+    margin: 18px 0 28px;
+    font-size: clamp(24px, 7vw, 32px);
+    line-height: 1.25;
+    letter-spacing: -0.015em;
+    overflow-wrap: anywhere;
+  }
+  .share__btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 56px;
+    border-radius: 16px;
+    background: var(--primary);
+    color: #fff;
+    font-size: 17px;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .share__badges {
+    display: none;
+    justify-content: center;
+    margin-top: 0;
+  }
+  /* En escritorio no hay una tienda que abrir: se muestran las dos badges oficiales. */
+  html[data-platform='desktop'] .share__badges {
+    display: flex;
+  }
+  html[data-platform='desktop'] #get-app {
+    display: none;
+  }
+  .share__open {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    margin-top: 12px;
+    font-weight: 600;
+    color: var(--primary-deep);
+  }
+  .share__foot {
+    margin: 16px 0 0;
+    font-size: 14px;
+    color: var(--ink-2);
+  }
+</style>

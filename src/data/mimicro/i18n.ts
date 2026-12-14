@@ -26,6 +26,9 @@ export const legalPath = (doc: DocKey, lang: LegalLang) => `/mimicro/${lang === 
 /** Landing de descarga: español en /mimicro/ (la URL corta que se comparte), el resto en /mimicro/<lang>/. */
 export const landingPath = (lang: LegalLang) => `/mimicro/${lang === 'es' ? '' : `${lang}/`}`;
 
+/** Enlace compartido de una ruta: /mimicro/r/ en español (el que comparte la app), /mimicro/<lang>/r/ el resto. */
+export const sharedPath = (lang: LegalLang) => `/mimicro/${lang === 'es' ? '' : `${lang}/`}r/`;
+
 interface UI {
   /** Nombre de la app como lo muestra el sistema: MiMicro solo en español (CFBundleDisplayName / app_name). */
   brand: string;
@@ -46,6 +49,18 @@ interface UI {
   readEnglish: string;
   description: (title: string, date: string) => string;
   supportDescription: string;
+  /** Página de enlace compartido (/mimicro/r/): textos de la tarjeta y de su <head>. */
+  share: {
+    caption: string;
+    /** Texto con el marcador {dn} para el destino. */
+    to: string;
+    fallback: string;
+    download: string;
+    open: string;
+    footer: string;
+    ogTitle: string;
+    ogDescription: string;
+  };
 }
 
 export const UI: Record<LegalLang, UI> = {
@@ -68,6 +83,16 @@ export const UI: Record<LegalLang, UI> = {
     readEnglish: '',
     description: (t, d) => `${t} for MyMicro, the bus app for Santa Cruz de la Sierra. Effective ${d}.`,
     supportDescription: 'Help with MyMicro, the bus app for Santa Cruz de la Sierra: common questions and how to contact us.',
+    share: {
+      caption: 'Someone shared a route with you',
+      to: 'To {dn}',
+      fallback: 'How to get around by micro in Santa Cruz',
+      download: 'Download MyMicro',
+      open: 'Already have it: open in MyMicro',
+      footer: 'Install it and tap the link again to see the route.',
+      ogTitle: 'Someone shared a route with you · MyMicro',
+      ogDescription: 'See which micro to take in Santa Cruz de la Sierra.',
+    },
   },
   es: {
     brand: 'MiMicro',
@@ -88,6 +113,16 @@ export const UI: Record<LegalLang, UI> = {
     readEnglish: 'Ver en inglés',
     description: (t, d) => `${t} de MiMicro, la app de micros de Santa Cruz de la Sierra. Vigente desde el ${d}.`,
     supportDescription: 'Ayuda con MiMicro, la app de micros de Santa Cruz de la Sierra: dudas comunes y cómo contactarnos.',
+    share: {
+      caption: 'Te compartieron una ruta',
+      to: 'Hasta {dn}',
+      fallback: 'Cómo llegar en micro en Santa Cruz',
+      download: 'Descargar MiMicro',
+      open: 'Ya la tengo: abrir en MiMicro',
+      footer: 'Instálala y vuelve a tocar el link para ver la ruta.',
+      ogTitle: 'Te compartieron una ruta · MiMicro',
+      ogDescription: 'Mira qué micro tomar en Santa Cruz de la Sierra.',
+    },
   },
   pt: {
     brand: 'MyMicro',
@@ -108,6 +143,16 @@ export const UI: Record<LegalLang, UI> = {
     readEnglish: 'Ver em inglês',
     description: (t, d) => `${t} do MyMicro, o app de ônibus de Santa Cruz de la Sierra. Em vigor desde ${d}.`,
     supportDescription: 'Ajuda com o MyMicro, o app de ônibus de Santa Cruz de la Sierra: dúvidas comuns e como falar conosco.',
+    share: {
+      caption: 'Alguém compartilhou uma rota com você',
+      to: 'Até {dn}',
+      fallback: 'Como chegar de micro em Santa Cruz',
+      download: 'Baixar o MyMicro',
+      open: 'Já tenho: abrir no MyMicro',
+      footer: 'Instale e toque no link de novo para ver a rota.',
+      ogTitle: 'Alguém compartilhou uma rota com você · MyMicro',
+      ogDescription: 'Veja qual micro pegar em Santa Cruz de la Sierra.',
+    },
   },
   fr: {
     brand: 'MyMicro',
@@ -128,6 +173,16 @@ export const UI: Record<LegalLang, UI> = {
     readEnglish: 'Voir en anglais',
     description: (t, d) => `${t} de MyMicro, l’application de bus de Santa Cruz de la Sierra. En vigueur depuis le ${d}.`,
     supportDescription: 'Aide pour MyMicro, l’application de bus de Santa Cruz de la Sierra : questions fréquentes et contact.',
+    share: {
+      caption: 'On vous a partagé un trajet',
+      to: 'Jusqu’à {dn}',
+      fallback: 'Comment aller en micro à Santa Cruz',
+      download: 'Télécharger MyMicro',
+      open: 'Je l’ai déjà : ouvrir dans MyMicro',
+      footer: 'Installez-la, puis touchez à nouveau le lien pour voir le trajet.',
+      ogTitle: 'On vous a partagé un trajet · MyMicro',
+      ogDescription: 'Découvrez quel micro prendre à Santa Cruz de la Sierra.',
+    },
   },
   de: {
     brand: 'MyMicro',
@@ -148,6 +203,16 @@ export const UI: Record<LegalLang, UI> = {
     readEnglish: 'Englische Fassung',
     description: (t, d) => `${t} von MyMicro, der Bus-App für Santa Cruz de la Sierra. Gültig ab ${d}.`,
     supportDescription: 'Hilfe zu MyMicro, der Bus-App für Santa Cruz de la Sierra: häufige Fragen und Kontakt.',
+    share: {
+      caption: 'Dir wurde eine Route geteilt',
+      to: 'Bis {dn}',
+      fallback: 'So kommst du mit dem Micro durch Santa Cruz',
+      download: 'MyMicro laden',
+      open: 'Ich habe sie schon: In MyMicro öffnen',
+      footer: 'Installiere die App und tippe den Link noch einmal an, um die Route zu sehen.',
+      ogTitle: 'Dir wurde eine Route geteilt · MyMicro',
+      ogDescription: 'Sieh nach, welchen Micro du in Santa Cruz de la Sierra nehmen sollst.',
+    },
   },
   it: {
     brand: 'MyMicro',
@@ -168,6 +233,16 @@ export const UI: Record<LegalLang, UI> = {
     readEnglish: 'Vedi in inglese',
     description: (t, d) => `${t} di MyMicro, l’app degli autobus di Santa Cruz de la Sierra. In vigore dal ${d}.`,
     supportDescription: 'Aiuto per MyMicro, l’app degli autobus di Santa Cruz de la Sierra: domande frequenti e contatti.',
+    share: {
+      caption: 'Ti hanno condiviso un percorso',
+      to: 'Fino a {dn}',
+      fallback: 'Come spostarsi in micro a Santa Cruz',
+      download: 'Scarica MyMicro',
+      open: 'Ce l’ho già: apri in MyMicro',
+      footer: 'Installala e tocca di nuovo il link per vedere il percorso.',
+      ogTitle: 'Ti hanno condiviso un percorso · MyMicro',
+      ogDescription: 'Scopri quale micro prendere a Santa Cruz de la Sierra.',
+    },
   },
   ja: {
     brand: 'MyMicro',
@@ -188,6 +263,16 @@ export const UI: Record<LegalLang, UI> = {
     readEnglish: '英語版を見る',
     description: (t, d) => `MyMicro（サンタクルス・デ・ラ・シエラのバスアプリ）の${t}。施行日：${d}。`,
     supportDescription: 'MyMicro（サンタクルス・デ・ラ・シエラのバスアプリ）のサポート：よくある質問とお問い合わせ。',
+    share: {
+      caption: 'ルートが共有されました',
+      to: '{dn}まで',
+      fallback: 'サンタクルスでミクロを使った行き方',
+      download: 'MyMicroをダウンロード',
+      open: '入手済み：MyMicroで開く',
+      footer: 'アプリをインストールしてから、もう一度リンクをタップするとルートが表示されます。',
+      ogTitle: 'ルートが共有されました · MyMicro',
+      ogDescription: 'サンタクルス・デ・ラ・シエラで乗るミクロを確認。',
+    },
   },
   ru: {
     brand: 'MyMicro',
@@ -208,5 +293,15 @@ export const UI: Record<LegalLang, UI> = {
     readEnglish: 'Английская версия',
     description: (t, d) => `${t} MyMicro — приложения для автобусов Санта-Крус-де-ла-Сьерры. Действует с ${d}.`,
     supportDescription: 'Помощь по MyMicro — приложению для автобусов Санта-Крус-де-ла-Сьерры: частые вопросы и контакты.',
+    share: {
+      caption: 'Вам отправили маршрут',
+      to: 'До {dn}',
+      fallback: 'Как добраться на микро по Санта-Крусу',
+      download: 'Скачать MyMicro',
+      open: 'Уже установлено: открыть в MyMicro',
+      footer: 'Установите приложение и снова нажмите на ссылку, чтобы увидеть маршрут.',
+      ogTitle: 'Вам отправили маршрут · MyMicro',
+      ogDescription: 'Узнайте, на каком микро ехать в Санта-Крус-де-ла-Сьерра.',
+    },
   },
 };

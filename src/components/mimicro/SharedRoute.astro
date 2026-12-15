@@ -8,13 +8,14 @@
  * estático trae el texto genérico y las etiquetas de los crawlers.
  *
  * Las etiquetas vienen de la URL: el script las pone solo con textContent y
- * las recorta a 80 caracteres sin controles. Las coordenadas nunca se muestran.
+ * las recorta a 80 caracteres sin controles (src/scripts/mimicro-share.mjs).
+ * Las coordenadas nunca se muestran.
  */
 import { Image } from 'astro:assets';
 import icon from '../../assets/apps/mimicro.webp';
 import '../../styles/mimicro.css';
 import { UI, sharedPath, type LegalLang } from '../../data/mimicro/i18n';
-import { APP_STORE, PLAY_STORE } from '../../data/mimicro/landing';
+import { APP_STORE } from '../../data/mimicro/landing';
 import Tagline from './Tagline.astro';
 import Shots from './Shots.astro';
 import Badges from './Badges.astro';
@@ -41,7 +42,7 @@ const og = abs('/mimicro/og.jpg');
     <meta name="description" content={s.ogDescription} />
     <meta name="robots" content="noindex" />
     <meta name="apple-itunes-app" content={`app-id=6840201332, app-argument=${canonical}`} />
-    {/* Con JS, el Smart App Banner recibe la URL completa de la ruta; la comas van codificadas porque separan atributos. */}
+    {/* Con JS, el Smart App Banner recibe la URL completa de la ruta; las comas van codificadas porque separan atributos. */}
     <script is:inline>
       document.querySelector('meta[name="apple-itunes-app"]').content = 'app-id=6840201332, app-argument=' + location.href.replace(/,/g, '%2C');
     </script>
@@ -61,14 +62,16 @@ const og = abs('/mimicro/og.jpg');
   </head>
 
   <body>
+    <a class="skip" href="#main">{t.skip}</a>
+
     <header class="top">
       <span class="brand">
-        <Image src={icon} alt="" width={28} height={28} class="share__icon" />
+        <Image src={icon} alt="" width={28} height={28} loading="eager" class="share__icon" />
         <span class="brand__word">{t.brand.slice(0, 2)}<b>Micro</b></span>
       </span>
     </header>
 
-    <main id="main" class="share">
+    <main id="main" class="share" tabindex="-1">
       <section class="share__card">
         <p class="share__caption">{s.caption}</p>
         <h1 id="route" class="share__route">
@@ -90,46 +93,41 @@ const og = abs('/mimicro/og.jpg');
     </main>
 
     <Footer lang={lang} />
-    {/*
-      Al final del body: el script toca elementos de la página. La plataforma marca
-      <html data-platform> para elegir botón y badges; el texto de la ruta sale de la URL.
-      Sin ?dn válido queda el texto genérico del HTML.
-    */}
-    <script is:inline define:vars={{ playStore: PLAY_STORE }}>
-      const p = new URLSearchParams(location.search);
-      const ua = navigator.userAgent;
-      const ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-      const android = /Android/i.test(ua);
-      document.documentElement.dataset.platform = ios ? 'ios' : android ? 'android' : 'desktop';
-      if (android) document.getElementById('get-app').href = playStore;
-
-      /* Etiqueta de la URL: sin controles, sin espacios sobrantes, máximo 80 caracteres. */
-      const label = (v) => Array.from((v || '').replace(/[\u0000-\u001f\u007f-\u009f]/g, ' ').replace(/\s+/g, ' ').trim()).slice(0, 80).join('');
-      const coord = (v) => {
-        const m = /^(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)$/.exec(v || '');
-        return !!m && Math.abs(+m[1]) <= 90 && Math.abs(+m[2]) <= 180;
-      };
-      const dn = label(p.get('dn'));
-      const on = label(p.get('on'));
-      /* textContent, nunca innerHTML: la etiqueta viene de la URL. Sin destino válido queda el texto genérico, sin etiquetas. */
-      if (coord(p.get('d')) && dn) {
-        document.getElementById('dn').textContent = dn;
-        if (on) {
-          document.getElementById('on').textContent = on;
-          document.getElementById('from').hidden = false;
-        }
-      } else {
-        document.getElementById('route').classList.add('share__route--plain');
-      }
-      /* Mismo esquema que la app: mymicro:// abre la ruta aunque el universal link no dispare desde este dominio. */
-      if (coord(p.get('d'))) {
-        const open = document.getElementById('open-link');
-        open.href = 'mymicro://r' + location.search;
-        open.hidden = false;
-      }
-    </script>
   </body>
 </html>
+
+<script>
+  import { PLAY_STORE } from '../../data/mimicro/landing';
+  import { coord, label } from '../../scripts/mimicro-share.mjs';
+
+  const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
+  const p = new URLSearchParams(location.search);
+  const ua = navigator.userAgent;
+  const ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const android = /Android/i.test(ua);
+  document.documentElement.dataset.platform = ios ? 'ios' : android ? 'android' : 'desktop';
+  if (android) $<HTMLAnchorElement>('get-app').href = PLAY_STORE;
+
+  const valid = coord(p.get('d'));
+  const dn = label(p.get('dn'));
+  const on = label(p.get('on'));
+  /* textContent, nunca innerHTML: la etiqueta viene de la URL. Sin destino válido queda el texto genérico, sin etiquetas. */
+  if (valid && dn) {
+    $('dn').textContent = dn;
+    if (on) {
+      $('on').textContent = on;
+      $('from').hidden = false;
+    }
+  } else {
+    $('route').classList.add('share__route--plain');
+  }
+  /* Mismo esquema que la app: el universal link no dispara desde este dominio. */
+  if (valid) {
+    const open = $<HTMLAnchorElement>('open-link');
+    open.href = 'mymicro://r' + location.search;
+    open.hidden = false;
+  }
+</script>
 
 <style>
   .share {
@@ -141,6 +139,9 @@ const og = abs('/mimicro/og.jpg');
     max-width: 520px;
     margin-inline: auto;
     padding: 16px 20px max(32px, env(safe-area-inset-bottom));
+  }
+  .share:focus {
+    outline: none;
   }
   .share__icon {
     width: 28px;

@@ -66,6 +66,15 @@ test('AASA parsea como JSON, declara el appID y cada ruta empieza con /', () => 
   assert.deepEqual(detail.components.map((c) => c['/']), ['/mimicro/r/*', '/mimicro/l/*']);
 });
 
+test('assetlinks delega handle_all_urls en el paquete de la app con huella SHA-256', () => {
+  const links = JSON.parse(read('.well-known/assetlinks.json'));
+  assert.equal(links.length, 1);
+  assert.deepEqual(links[0].relation, ['delegate_permission/common.handle_all_urls']);
+  assert.equal(links[0].target.namespace, 'android_app');
+  assert.equal(links[0].target.package_name, 'com.mogiteam.mymicro');
+  for (const fp of links[0].target.sha256_cert_fingerprints) assert.match(fp, /^([0-9A-F]{2}:){31}[0-9A-F]{2}$/);
+});
+
 test('og de /r/ es una imagen 1200x630 que el build copia a public', async () => {
   const meta = await sharp(fileURLToPath(new URL('../dist/mimicro/r/og.jpg', import.meta.url))).metadata();
   assert.equal(meta.format, 'jpeg');

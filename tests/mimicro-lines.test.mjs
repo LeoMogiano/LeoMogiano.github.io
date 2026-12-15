@@ -6,7 +6,7 @@
  */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, existsSync, statSync } from 'node:fs';
+import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs';
 import sharp from 'sharp';
 import { fileURLToPath } from 'node:url';
 import lines from '../src/data/mimicro/lines.json' with { type: 'json' };
@@ -79,6 +79,11 @@ test('página de "139 Satélite Norte" (con acento): nombre codificado en la app
   assert.ok(html.includes('app-argument=https://leomogiano.github.io/mimicro/l/139-satelite-norte/?n=139%20Sat%C3%A9lite%20Norte"'));
   assert.ok(html.includes('href="mymicro://line/139%20Sat%C3%A9lite%20Norte"'));
   assert.ok(html.includes('class="line__suffix" data-astro-cid-yoejlrto>Satélite Norte</span>'));
+});
+
+test('public/mimicro/l tiene una imagen por slug de lines.json y ninguna sobrante', () => {
+  const files = readdirSync(new URL('../public/mimicro/l/', import.meta.url)).sort();
+  assert.deepEqual(files, lines.map((l) => `${l.slug}.jpg`).sort());
 });
 
 test('ninguna página de línea va al sitemap', () => {

@@ -25,7 +25,8 @@ const s = t.share;
 
 const abs = (path: string) => new URL(path, Astro.site).href;
 const canonical = abs(sharedPath(lang));
-const og = abs('/mimicro/r/og.jpg');
+/* La imagen de /mimicro/r/ va en español; los otros idiomas usan la genérica de la marca. */
+const og = abs(lang === 'es' ? '/mimicro/r/og.jpg' : '/mimicro/og.jpg');
 ---
 
 <SharedShell

@@ -45,16 +45,37 @@ sirven como un solo archivo; los ejes que el sitio no usa (`opsz`, `wdth`) se
 fijan, pero `wght` se conserva variable. El japonés se subsetea al texto real de
 `src/i18n/ja.ts` (23 MB de Noto → 324 KB) y **solo lo carga `/ja/`**.
 
-## Líneas compartidas (/mimicro/l/)
+## MiMicro: páginas compartidas
 
-Cada línea tiene su página y su miniatura. Si la app agrega, renombra o recolorea una línea, corre con el repo de la app al lado (o pasa su ruta):
+Lo que comparte la app (ADR 038) cae en dos rutas. Las dos son `noindex` y están fuera del sitemap; son enlaces, no páginas para buscar.
+
+- **`/mimicro/r/`** (viaje). Parámetros de la consulta, todos opcionales salvo `d`:
+  - `d`: destino, `lat,lon` con punto decimal. Obligatorio; sin él la página muestra el texto genérico.
+  - `o`: origen, `lat,lon`. Sin él, el enlace es solo de destino.
+  - `on`, `dn`: etiquetas de origen y destino (texto, máx. 80 caracteres; se pintan con `textContent`).
+  - `opt`: opción del viaje: `r` recomendada, `f` más rápida, `a<n>` alternativa.
+  - Las coordenadas nunca se muestran. Otros idiomas: `/mimicro/<lang>/r/`. Lógica de lectura en `src/scripts/mimicro-share.mjs`.
+- **`/mimicro/l/<slug>/?n=<nombre>`** (línea). Muestra la insignia con los colores de la línea. Las líneas viven en `src/data/mimicro/lines.json`; el slug sale de la misma regla que la app.
+
+### Miniaturas de vista previa
+
+Cada script genera un JPEG 1200x630 con Chrome headless (macOS, en `/Applications/Google Chrome.app`). Las salidas se commitean.
 
 ```bash
-node scripts/mimicro-lines.mjs ../MyMicro/MyMicro-iOS   # -> src/data/mimicro/lines.json
-node scripts/mimicro-lines-og.mjs                       # -> public/mimicro/l/<slug>.jpg (usa Chrome)
+node scripts/mimicro-og.mjs          # -> public/mimicro/og.jpg (marca; también la de /mimicro/<lang>/r/)
+node scripts/mimicro-route-og.mjs    # -> public/mimicro/r/og.jpg (solo /mimicro/r/, en español)
+node scripts/mimicro-lines-og.mjs    # -> public/mimicro/l/<slug>.jpg (una por línea)
 ```
 
-Commitea ambas salidas. Las páginas salen solas en el build; el slug y el nombre salen de `lines.json`.
+Plantillas en `.vendor-assets/mimicro/` (`og.html`, `route-og.html`, `line-og.html`, con `og-base.css`). Todas fallan si pasan de 300 KB: WhatsApp corta por encima.
+
+**Cuándo correrlos:** después de cada release de la app con líneas nuevas, renombradas o con otro color. Primero `node scripts/mimicro-lines.mjs ../MyMicro/MyMicro-iOS` (actualiza `lines.json`), luego `mimicro-lines-og.mjs`, y revisa `git diff --stat`: solo deben cambiar las líneas afectadas. Un cambio grande ahí indica un problema en los datos, no una actualización normal.
+
+### Enlaces de app (AASA y assetlinks)
+
+- `public/.well-known/apple-app-site-association`: App ID `9CGU88JW7M.com.mogiteam.mymicro`, rutas `/mimicro/r/*` y `/mimicro/l/*`. Debe coincidir con `applinks:leomogiano.github.io` en `MyMicro.entitlements`.
+- `public/.well-known/assetlinks.json`: paquete `com.mogiteam.mymicro`. Debe coincidir con los `pathPrefix` de `AndroidManifest.xml` (`/mimicro/r`, `/mimicro/l/`).
+- La huella SHA-256 es la del certificado de **Play App Signing**, no la de la clave de subida. Se leyó de la Play Developer API el 2026-12-14. Si cambia la firma de la app, vuelve a leerla de ahí.
 
 ## Deploy
 

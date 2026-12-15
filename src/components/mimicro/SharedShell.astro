@@ -37,10 +37,9 @@ interface Props {
   /** Enlace de cada idioma: con él aparece el selector; sin él (líneas, solo español) no hay selector. */
   langPath?: (l: LegalLang) => string;
 }
-const { lang, canonical, ogImage, appArgument, openHref, langPath } = Astro.props;
+const { lang, title, description, ogTitle, ogDescription, canonical, appArgument, ogImage, caption, download, footer, footerDesktop, openLabel, openHref, langPath } = Astro.props;
 const chips = COPY[lang].chips;
 const t = UI[lang];
-const s = Astro.props;
 ---
 
 <!doctype html>
@@ -49,14 +48,14 @@ const s = Astro.props;
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <script is:inline set:html={PLATFORM_JS}></script>
-    <title>{s.title}</title>
-    <meta name="description" content={s.description} />
+    <title>{title}</title>
+    <meta name="description" content={description} />
     <meta name="robots" content="noindex" />
     <meta name="apple-itunes-app" content={`app-id=6840201332, app-argument=${appArgument}`} />
     <slot name="head" />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content={s.ogTitle} />
-    <meta property="og:description" content={s.ogDescription} />
+    <meta property="og:title" content={ogTitle} />
+    <meta property="og:description" content={ogDescription} />
     <meta property="og:url" content={canonical} />
     <meta property="og:site_name" content={t.brand} />
     <meta property="og:image" content={ogImage} />
@@ -67,6 +66,7 @@ const s = Astro.props;
     <meta name="twitter:image" content={ogImage} />
     <meta name="color-scheme" content="light dark" />
     <link rel="preload" href="/fonts/montserrat-var.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="canonical" href={canonical} />
     <link rel="icon" href={icon.src} />
   </head>
 
@@ -82,13 +82,13 @@ const s = Astro.props;
 
     <main id="main" class="share" tabindex="-1">
       <section class="share__card">
-        <p class="share__caption">{s.caption}</p>
+        <p class="share__caption">{caption}</p>
         <slot />
 
-        <a id="get-app" class="share__btn" href={APP_STORE}>{s.download}</a>
-        <p class="share__foot share__foot--app">{s.footer}</p>
-        <p class="share__foot share__foot--desktop">{s.footerDesktop}</p>
-        <a id="open-link" class="share__open" href={openHref} hidden={!openHref}>{s.openLabel}</a>
+        <a id="get-app" class="share__btn" href={APP_STORE}>{download}</a>
+        <p class="share__foot share__foot--app">{footer}</p>
+        <p class="share__foot share__foot--desktop">{footerDesktop}</p>
+        <a id="open-link" class="share__open" href={openHref} hidden={!openHref}>{openLabel}</a>
       </section>
 
       <section class="share__promo">

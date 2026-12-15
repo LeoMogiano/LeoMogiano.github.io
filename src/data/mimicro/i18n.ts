@@ -59,6 +59,8 @@ interface UI {
     download: string;
     open: string;
     footer: string;
+    /** Pie en escritorio: el link se abre en el celular, así que el texto de la app no sirve. */
+    footerDesktop: string;
     ogTitle: string;
     ogDescription: string;
   };
@@ -92,6 +94,7 @@ export const UI: Record<LegalLang, UI> = {
       download: 'Download MyMicro',
       open: 'Already have it: open in MyMicro',
       footer: 'Install it and tap the link again to see the route.',
+      footerDesktop: 'Open this link on your phone to see the route.',
       ogTitle: 'Someone shared a route with you · MyMicro',
       ogDescription: 'See which micro to take in Santa Cruz de la Sierra.',
     },
@@ -123,6 +126,7 @@ export const UI: Record<LegalLang, UI> = {
       download: 'Descargar MiMicro',
       open: 'Ya la tengo: abrir en MiMicro',
       footer: 'Instálala y vuelve a tocar el link para ver la ruta.',
+      footerDesktop: 'Abre este link en tu celular para ver la ruta.',
       ogTitle: 'Te compartieron una ruta · MiMicro',
       ogDescription: 'Mira qué micro tomar en Santa Cruz de la Sierra.',
     },
@@ -154,6 +158,7 @@ export const UI: Record<LegalLang, UI> = {
       download: 'Baixar o MyMicro',
       open: 'Já tenho: abrir no MyMicro',
       footer: 'Instale e toque no link de novo para ver a rota.',
+      footerDesktop: 'Abra este link no seu celular para ver a rota.',
       ogTitle: 'Alguém compartilhou uma rota com você · MyMicro',
       ogDescription: 'Veja qual micro pegar em Santa Cruz de la Sierra.',
     },
@@ -185,6 +190,7 @@ export const UI: Record<LegalLang, UI> = {
       download: 'Télécharger MyMicro',
       open: 'Je l’ai déjà : ouvrir dans MyMicro',
       footer: 'Installez-la, puis touchez à nouveau le lien pour voir le trajet.',
+      footerDesktop: 'Ouvrez ce lien sur votre téléphone pour voir le trajet.',
       ogTitle: 'On vous a partagé un trajet · MyMicro',
       ogDescription: 'Découvrez quel micro prendre à Santa Cruz de la Sierra.',
     },
@@ -216,6 +222,7 @@ export const UI: Record<LegalLang, UI> = {
       download: 'MyMicro laden',
       open: 'Ich habe sie schon: In MyMicro öffnen',
       footer: 'Installiere die App und tippe den Link noch einmal an, um die Route zu sehen.',
+      footerDesktop: 'Öffne diesen Link auf deinem Handy, um die Route zu sehen.',
       ogTitle: 'Dir wurde eine Route geteilt · MyMicro',
       ogDescription: 'Sieh nach, welchen Micro du in Santa Cruz de la Sierra nehmen sollst.',
     },
@@ -247,6 +254,7 @@ export const UI: Record<LegalLang, UI> = {
       download: 'Scarica MyMicro',
       open: 'Ce l’ho già: apri in MyMicro',
       footer: 'Installala e tocca di nuovo il link per vedere il percorso.',
+      footerDesktop: 'Apri questo link sul telefono per vedere il percorso.',
       ogTitle: 'Ti hanno condiviso un percorso · MyMicro',
       ogDescription: 'Scopri quale micro prendere a Santa Cruz de la Sierra.',
     },
@@ -278,6 +286,7 @@ export const UI: Record<LegalLang, UI> = {
       download: 'MyMicroをダウンロード',
       open: '入手済み：MyMicroで開く',
       footer: 'アプリをインストールしてから、もう一度リンクをタップするとルートが表示されます。',
+      footerDesktop: 'ルートを見るには、このリンクをスマートフォンで開いてください。',
       ogTitle: 'ルートが共有されました · MyMicro',
       ogDescription: 'サンタクルス・デ・ラ・シエラで乗るミクロを確認。',
     },
@@ -309,6 +318,7 @@ export const UI: Record<LegalLang, UI> = {
       download: 'Скачать MyMicro',
       open: 'Уже установлено: открыть в MyMicro',
       footer: 'Установите приложение и снова нажмите на ссылку, чтобы увидеть маршрут.',
+      footerDesktop: 'Откройте эту ссылку на телефоне, чтобы увидеть маршрут.',
       ogTitle: 'Вам отправили маршрут · MyMicro',
       ogDescription: 'Узнайте, на каком микро ехать в Санта-Крус-де-ла-Сьерра.',
     },

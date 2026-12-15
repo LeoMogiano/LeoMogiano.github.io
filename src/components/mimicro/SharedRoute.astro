@@ -41,6 +41,10 @@ const og = abs('/mimicro/og.jpg');
     <meta name="description" content={s.ogDescription} />
     <meta name="robots" content="noindex" />
     <meta name="apple-itunes-app" content={`app-id=6840201332, app-argument=${canonical}`} />
+    {/* Con JS, el Smart App Banner recibe la URL completa de la ruta; la comas van codificadas porque separan atributos. */}
+    <script is:inline>
+      document.querySelector('meta[name="apple-itunes-app"]').content = 'app-id=6840201332, app-argument=' + location.href.replace(/,/g, '%2C');
+    </script>
     <meta property="og:type" content="website" />
     <meta property="og:title" content={s.ogTitle} />
     <meta property="og:description" content={s.ogDescription} />
@@ -73,8 +77,9 @@ const og = abs('/mimicro/og.jpg');
         </h1>
 
         <a id="get-app" class="share__btn" href={APP_STORE}>{s.download}</a>
-        <p class="share__foot">{s.footer}</p>
-        <a id="open-link" class="share__open" href={canonical}>{s.open}</a>
+        <p class="share__foot share__foot--app">{s.footer}</p>
+        <p class="share__foot share__foot--desktop">{s.footerDesktop}</p>
+        <a id="open-link" class="share__open" hidden>{s.open}</a>
       </section>
 
       <section class="share__promo">
@@ -97,7 +102,6 @@ const og = abs('/mimicro/og.jpg');
       const android = /Android/i.test(ua);
       document.documentElement.dataset.platform = ios ? 'ios' : android ? 'android' : 'desktop';
       if (android) document.getElementById('get-app').href = playStore;
-      document.getElementById('open-link').href = location.href;
 
       /* Etiqueta de la URL: sin controles, sin espacios sobrantes, máximo 80 caracteres. */
       const label = (v) => Array.from((v || '').replace(/[\u0000-\u001f\u007f-\u009f]/g, ' ').replace(/\s+/g, ' ').trim()).slice(0, 80).join('');
@@ -116,6 +120,12 @@ const og = abs('/mimicro/og.jpg');
         }
       } else {
         document.getElementById('route').classList.add('share__route--plain');
+      }
+      /* Mismo esquema que la app: mymicro:// abre la ruta aunque el universal link no dispare desde este dominio. */
+      if (coord(p.get('d'))) {
+        const open = document.getElementById('open-link');
+        open.href = 'mymicro://r' + location.search;
+        open.hidden = false;
       }
     </script>
   </body>
@@ -240,8 +250,16 @@ const og = abs('/mimicro/og.jpg');
   }
   /* En escritorio no hay una tienda que abrir: el download va directo bajo la tarjeta, con las badges. */
   html[data-platform='desktop'] #get-app,
-  html[data-platform='desktop'] .share__open {
+  html[data-platform='desktop'] .share__open,
+  html[data-platform='desktop'] .share__foot--app {
     display: none;
+  }
+  .share__open[hidden],
+  .share__foot--desktop {
+    display: none;
+  }
+  html[data-platform='desktop'] .share__foot--desktop {
+    display: block;
   }
   html[data-platform='desktop'] .share__route {
     margin-bottom: 12px;

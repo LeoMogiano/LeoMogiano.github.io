@@ -7,6 +7,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import sharp from 'sharp';
 import { label, coord } from '../src/scripts/mimicro-share.mjs';
 
 const LANGS = ['es', 'en', 'pt', 'fr', 'de', 'it', 'ja', 'ru'];
@@ -62,6 +64,17 @@ test('AASA parsea como JSON, declara el appID y cada ruta empieza con /', () => 
   assert.deepEqual(detail.appIDs, ['9CGU88JW7M.com.mogiteam.mymicro']);
   for (const c of detail.components) assert.ok(c['/'].startsWith('/'), c['/']);
   assert.deepEqual(detail.components.map((c) => c['/']), ['/mimicro/r/*', '/mimicro/l/*']);
+});
+
+test('og de /r/ es una imagen 1200x630 que el build copia a public', async () => {
+  const meta = await sharp(fileURLToPath(new URL('../dist/mimicro/r/og.jpg', import.meta.url))).metadata();
+  assert.equal(meta.format, 'jpeg');
+  assert.deepEqual([meta.width, meta.height], [1200, 630]);
+});
+
+test('/r/ en es tiene selector de idioma con la ruta; las líneas no lo tienen', () => {
+  assert.ok(read('mimicro/r/index.html').includes('value="/mimicro/en/r/"'));
+  assert.ok(!read('mimicro/l/16-azul/index.html').includes('id="lang"'));
 });
 
 for (const lang of LANGS) {

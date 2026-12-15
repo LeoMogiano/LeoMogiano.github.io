@@ -1,13 +1,11 @@
 ---
-/** Pie de la landing de MiMicro: documentos legales, idiomas y autor. Lo usan la landing y /mimicro/r/. */
+/** Pie de la landing de MiMicro: documentos legales, idiomas y autor. Las páginas compartidas tienen su propio pie compacto (SharedShell). */
 import { DOC_KEYS, LANGS, UI, landingPath, legalPath, type LegalLang } from '../../data/mimicro/i18n';
 
 interface Props {
   lang: LegalLang;
-  /** Enlace de cada idioma en el selector; por defecto la landing. */
-  langPath?: (l: LegalLang) => string;
 }
-const { lang, langPath = landingPath } = Astro.props;
+const { lang } = Astro.props;
 const t = UI[lang];
 ---
 
@@ -18,7 +16,7 @@ const t = UI[lang];
       <nav class="langs" aria-label={t.language}>
         {
           LANGS.map((l) => (
-            <a href={langPath(l)} hreflang={l} lang={l} aria-current={l === lang ? 'page' : undefined}>
+            <a href={landingPath(l)} hreflang={l} lang={l} aria-current={l === lang ? 'page' : undefined}>
               {UI[l].name}
             </a>
           ))

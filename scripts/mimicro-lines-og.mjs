@@ -1,8 +1,7 @@
 /**
  * Genera public/mimicro/l/<slug>.jpg, la miniatura de cada página de línea
- * (/mimicro/l/<slug>/). Misma composición que og.html (fondo, Montserrat, icono) con
- * la insignia de la línea, sus colores y su sufijo; la plantilla es
- * .vendor-assets/mimicro/line-og.html.
+ * (/mimicro/l/<slug>/). Mismo fondo y tipografía que og.html, con la insignia de la línea,
+ * sus colores y su sufijo al lado; la plantilla es .vendor-assets/mimicro/line-og.html.
  *
  * Chrome pinta cada lote de BATCH líneas como franjas de 1200x630 apiladas en un
  * solo PNG, y sharp corta cada franja: un lanzamiento de Chrome por lote, no por imagen.
@@ -31,9 +30,9 @@ const lines = JSON.parse(readFileSync(LINES, 'utf8'));
 const template = readFileSync(join(VENDOR, 'line-og.html'), 'utf8');
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const card = (l) =>
-  `<section class="card"><div class="badge" style="background:${l.color};color:${l.ink}">${esc(l.number)}</div>` +
+  `<section class="card"><div class="row"><div class="badge" style="background:${l.color};color:${l.ink}">${esc(l.number)}</div>` +
   (l.suffix ? `<p class="suffix">${esc(l.suffix)}</p>` : '') +
-  `<p class="brand"><img src="icon-1024.png" alt=""><span>Mi<b>Micro</b></span></p></section>`;
+  `</div><p class="brand"><img src="icon-1024.png" alt=""><span>Mi<b>Micro</b></span></p></section>`;
 
 mkdirSync(OUTDIR, { recursive: true });
 const tmp = mkdtempSync(join(tmpdir(), 'mimicro-lines-og-'));

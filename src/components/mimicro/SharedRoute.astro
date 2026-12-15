@@ -25,7 +25,7 @@ const s = t.share;
 
 const abs = (path: string) => new URL(path, Astro.site).href;
 const canonical = abs(sharedPath(lang));
-const og = abs('/mimicro/og.jpg');
+const og = abs('/mimicro/r/og.jpg');
 ---
 
 <SharedShell
@@ -81,23 +81,10 @@ const og = abs('/mimicro/og.jpg');
     open.href = 'mymicro://r' + location.search;
     open.hidden = false;
   }
-  /* El selector de idioma conserva la ruta: /mimicro/<lang>/r/?o=… */
-  document.querySelectorAll<HTMLAnchorElement>('.langs a').forEach((a) => a.setAttribute('href', a.getAttribute('href') + location.search));
 </script>
 
 <style>
-  /* Panel Desde/Hasta como en la app. Las filas se ocultan con el atributo hidden: display:block no debe pisarlo. */
-  .share__route {
-    margin: 18px 0 24px;
-    padding: 14px 16px;
-    border-radius: 16px;
-    background: var(--soft);
-    text-align: left;
-    font-size: 20px;
-    line-height: 1.25;
-    letter-spacing: -0.01em;
-    overflow-wrap: anywhere;
-  }
+  /* Panel Desde/Hasta como en la app (el marco del panel va en SharedShell). Las filas se ocultan con el atributo hidden: display:block no debe pisarlo. */
   .share__stop {
     position: relative;
     display: block;
@@ -156,8 +143,5 @@ const og = abs('/mimicro/og.jpg');
   .share__route--plain small,
   .share__route--plain .share__stop::before {
     display: none;
-  }
-  html[data-platform='desktop'] .share__route {
-    margin-bottom: 12px;
   }
 </style>

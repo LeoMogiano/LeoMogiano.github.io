@@ -19,6 +19,7 @@ test('slugOf sigue la regla de la app: sin diacríticos, [a-z0-9] con "-", "micr
   assert.equal(slugOf('16 azul'), '16-azul');
   assert.equal(slugOf('139 Satélite Norte'), '139-satelite-norte');
   assert.equal(slugOf('5 D'), '5-d');
+  assert.equal(slugOf('Ñandú/2'), 'nandu-2');
   assert.equal(slugOf('  --  '), 'micro');
   assert.equal(slugOf(''), 'micro');
 });

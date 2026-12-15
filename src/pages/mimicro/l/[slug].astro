@@ -5,6 +5,7 @@
  * las líneas de src/data/mimicro/lines.json (scripts/mimicro-lines.mjs).
  *
  * Sin mapa ni recorrido: ni coordenadas ni fotos, solo el nombre y los colores de la línea.
+ * Sin selector de idioma: las líneas existen solo en español.
  * Noindex y fuera del sitemap: es un enlace para compartir, no una página para buscar.
  */
 import type { GetStaticPaths } from 'astro';
@@ -35,54 +36,40 @@ const open = `mymicro://line/${encodeURIComponent(line.name)}`;
   ogImage={abs(`/mimicro/l/${line.slug}.jpg`)}
   caption={LINE_PAGE.caption}
   download={t.download}
-  footer={LINE_PAGE.footer}
-  footerDesktop={LINE_PAGE.footerDesktop}
+  footer={t.footer}
+  footerDesktop={t.footerDesktop}
   openLabel={t.open}
   openHref={open}
 >
-  <h1 class="line">
+  <h1 class="share__route line">
     <span class="line__badge" style={`background:${line.color};color:${line.ink}`}>{line.number}</span>
     {line.suffix && <span class="line__suffix">{line.suffix}</span>}
   </h1>
-  <p class="line__sub">{LINE_PAGE.sub}</p>
 </SharedShell>
 
 <style>
-  /* Insignia de la app (ADR 037): número grande con el color de la línea; el sufijo va al lado. */
+  /* Panel gris de la ruta (SharedShell) con la insignia de la línea: número con su color, sufijo a la izquierda. */
   .line {
     display: flex;
-    flex-wrap: wrap;
     align-items: center;
-    justify-content: center;
-    gap: 12px 14px;
-    margin: 22px 0 10px;
-    font-size: inherit;
-    font-weight: inherit;
+    gap: 12px;
   }
   .line__badge {
-    padding: 8px 22px;
-    border-radius: 22px;
-    font-size: 64px;
-    font-weight: 800;
-    line-height: 1.1;
-    letter-spacing: -0.02em;
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    min-height: 40px;
+    padding: 0 12px;
+    border-radius: 12px;
+    font-size: 21px;
+    font-weight: 700;
+    line-height: 1;
     white-space: nowrap;
-    /* Un color pálido (140 G, #F2F2F2) se confunde con la tarjeta: el borde le da contorno. */
+    /* Un color pálido (140 G, #F2F2F2) se confunde con el panel: el borde le da contorno. */
     box-shadow: inset 0 0 0 1px rgb(24 35 29 / 0.2);
   }
   .line__suffix {
-    font-size: 30px;
     font-weight: 700;
-    line-height: 1.1;
-    color: var(--ink);
     overflow-wrap: anywhere;
-  }
-  .line__sub {
-    margin: 0 0 24px;
-    font-size: 16px;
-    color: var(--ink-2);
-  }
-  html[data-platform='desktop'] .line__sub {
-    margin-bottom: 12px;
   }
 </style>

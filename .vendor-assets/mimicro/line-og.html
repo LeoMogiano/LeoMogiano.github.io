@@ -15,17 +15,19 @@
   .card {
     position: relative; width: 1200px; height: 630px;
     display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 0 60px;
     background: radial-gradient(circle farthest-corner at 50% 50%, #F6F8F5 0%, #F6F8F5 55%, #E6F2EA 100%);
   }
-  /* Insignia de la app (ADR 037): color de fondo y tinta vienen de lines.json. */
+  /* Insignia de la app (ADR 037): color de fondo y tinta vienen de lines.json. El sufijo va al lado; si no cabe, baja a otra línea. */
+  .row { display: flex; align-items: center; justify-content: center; gap: 36px; max-width: 1080px; }
   .badge {
-    height: 280px; padding: 0 56px; border-radius: 64px;
-    font-size: 210px; font-weight: 800; line-height: 280px; letter-spacing: -0.03em; white-space: nowrap;
+    flex-shrink: 0; height: 150px; padding: 0 40px; border-radius: 40px;
+    font-size: 110px; font-weight: 800; line-height: 150px; letter-spacing: -0.03em; white-space: nowrap;
     box-shadow: inset 0 0 0 3px rgba(24, 35, 29, 0.18);
   }
-  .suffix { margin-top: 36px; font-size: 76px; font-weight: 700; line-height: 1; letter-spacing: -0.02em; white-space: nowrap; }
+  .suffix { min-width: 0; font-size: 72px; font-weight: 700; line-height: 1.05; letter-spacing: -0.02em; text-align: left; overflow-wrap: anywhere; }
   .brand {
-    position: absolute; bottom: 44px; left: 0; right: 0;
+    margin-top: 72px;
     display: flex; align-items: center; justify-content: center; gap: 14px;
     font-size: 40px; font-weight: 800; letter-spacing: -0.03em; line-height: 56px;
   }

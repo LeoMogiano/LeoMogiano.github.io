@@ -35,7 +35,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      # Los tests hacen `astro build`: Node se fija como en el job de build, no se toma del runner.
       - uses: actions/setup-node@v4
         with:
           node-version: 24
@@ -44,11 +43,23 @@ jobs:
           bun-version: 1.4.0
       - run: bun install --frozen-lockfile
       - run: bun run check
-      # Los tests van después de `check` y hacen su propio build: el artefacto que prueban es el del sitio.
+
+  # Los tests sí bloquean: un test roto no debe publicar el sitio.
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.0
+      - run: bun install --frozen-lockfile
       - run: bun run test
 
   deploy:
-    needs: build
+    needs: [build, test]
     runs-on: ubuntu-latest
     environment:
       name: github-pages

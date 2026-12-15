@@ -90,3 +90,14 @@ export const COPY: Record<LegalLang, Copy> = {
     scan: 'Отсканируйте телефоном',
   },
 };
+
+/**
+ * Marca la plataforma en <html data-platform> (ios | android | desktop). Va inline en el
+ * head de la landing y de /mimicro/r/: el CSS la necesita antes de pintar.
+ */
+export const PLATFORM_JS = `{
+  const ua = navigator.userAgent;
+  const ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const android = /Android/i.test(ua);
+  document.documentElement.dataset.platform = ios ? 'ios' : android ? 'android' : 'desktop';
+}`;

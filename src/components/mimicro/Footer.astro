@@ -4,8 +4,10 @@ import { DOC_KEYS, LANGS, UI, landingPath, legalPath, type LegalLang } from '../
 
 interface Props {
   lang: LegalLang;
+  /** Enlace de cada idioma en el selector; por defecto la landing. */
+  langPath?: (l: LegalLang) => string;
 }
-const { lang } = Astro.props;
+const { lang, langPath = landingPath } = Astro.props;
 const t = UI[lang];
 ---
 
@@ -16,7 +18,7 @@ const t = UI[lang];
       <nav class="langs" aria-label={t.language}>
         {
           LANGS.map((l) => (
-            <a href={landingPath(l)} hreflang={l} lang={l} aria-current={l === lang ? 'page' : undefined}>
+            <a href={langPath(l)} hreflang={l} lang={l} aria-current={l === lang ? 'page' : undefined}>
               {UI[l].name}
             </a>
           ))

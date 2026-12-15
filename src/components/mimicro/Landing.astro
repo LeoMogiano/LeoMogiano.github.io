@@ -12,12 +12,13 @@
 import { Image } from 'astro:assets';
 import icon from '../../assets/apps/mimicro.webp';
 import { LANGS, UI, landingPath, type LegalLang } from '../../data/mimicro/i18n';
-import { COPY } from '../../data/mimicro/landing';
+import { COPY, PLATFORM_JS } from '../../data/mimicro/landing';
 import Badges from './Badges.astro';
 import Tagline from './Tagline.astro';
 import Shots from './Shots.astro';
 import Footer from './Footer.astro';
 import '../../styles/mimicro.css';
+import '../../styles/landing.css';
 
 interface Props {
   lang: LegalLang;
@@ -47,10 +48,10 @@ const BUS =
       1. ?lang=xx → landing de ese idioma (mismo criterio que las páginas legales:
          "pt-BR", "es_BO" o "ES" valen, un idioma que no está cae a inglés). Se
          conservan los demás parámetros, p. ej. ?stay.
-      2. Marca la plataforma en <html data-platform> para el CSS.
-      3. iOS y Android saltan a su tienda, salvo con ?stay. iPadOS en modo
-         escritorio se anuncia como MacIntel, de ahí el chequeo de pantalla táctil.
+      2. Marca la plataforma en <html data-platform> (PLATFORM_JS, script aparte).
+      3. iOS y Android saltan a su tienda, salvo con ?stay.
     */}
+    <script is:inline set:html={PLATFORM_JS}></script>
     <script is:inline define:vars={{ langs: LANGS }}>
       const p = new URLSearchParams(location.search);
       const q = p.get('lang');
@@ -66,15 +67,10 @@ const BUS =
           moved = true;
         }
       }
-      if (!moved) {
-        const ua = navigator.userAgent;
-        const ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-        const android = /Android/i.test(ua);
-        document.documentElement.dataset.platform = ios ? 'ios' : android ? 'android' : 'desktop';
-        if (!p.has('stay')) {
-          if (ios) location.replace('https://apps.apple.com/app/id6840201332');
-          else if (android) location.replace('https://play.google.com/store/apps/details?id=com.mogiteam.mymicro');
-        }
+      if (!moved && !p.has('stay')) {
+        const platform = document.documentElement.dataset.platform;
+        if (platform === 'ios') location.replace('https://apps.apple.com/app/id6840201332');
+        else if (platform === 'android') location.replace('https://play.google.com/store/apps/details?id=com.mogiteam.mymicro');
       }
     </script>
     <title>{title}</title>

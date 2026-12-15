@@ -15,7 +15,7 @@ import { Image } from 'astro:assets';
 import icon from '../../assets/apps/mimicro.webp';
 import '../../styles/mimicro.css';
 import { UI, sharedPath, type LegalLang } from '../../data/mimicro/i18n';
-import { APP_STORE } from '../../data/mimicro/landing';
+import { APP_STORE, PLATFORM_JS } from '../../data/mimicro/landing';
 import Tagline from './Tagline.astro';
 import Shots from './Shots.astro';
 import Badges from './Badges.astro';
@@ -38,6 +38,7 @@ const og = abs('/mimicro/og.jpg');
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <script is:inline set:html={PLATFORM_JS}></script>
     <title>{s.ogTitle}</title>
     <meta name="description" content={s.ogDescription} />
     <meta name="robots" content="noindex" />
@@ -92,7 +93,7 @@ const og = abs('/mimicro/og.jpg');
       </section>
     </main>
 
-    <Footer lang={lang} />
+    <Footer lang={lang} langPath={sharedPath} />
   </body>
 </html>
 
@@ -102,11 +103,7 @@ const og = abs('/mimicro/og.jpg');
 
   const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
   const p = new URLSearchParams(location.search);
-  const ua = navigator.userAgent;
-  const ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-  const android = /Android/i.test(ua);
-  document.documentElement.dataset.platform = ios ? 'ios' : android ? 'android' : 'desktop';
-  if (android) $<HTMLAnchorElement>('get-app').href = PLAY_STORE;
+  if (document.documentElement.dataset.platform === 'android') $<HTMLAnchorElement>('get-app').href = PLAY_STORE;
 
   const valid = coord(p.get('d'));
   const dn = label(p.get('dn'));
@@ -127,6 +124,8 @@ const og = abs('/mimicro/og.jpg');
     open.href = 'mymicro://r' + location.search;
     open.hidden = false;
   }
+  /* El selector de idioma conserva la ruta: /mimicro/<lang>/r/?o=… */
+  document.querySelectorAll<HTMLAnchorElement>('.langs a').forEach((a) => a.setAttribute('href', a.getAttribute('href') + location.search));
 </script>
 
 <style>
@@ -248,6 +247,10 @@ const og = abs('/mimicro/og.jpg');
     font-size: 16px;
     font-weight: 600;
     text-decoration: none;
+  }
+  /* Sin JS no se sabe la plataforma: quedan las dos badges, no el botón. */
+  html:not([data-platform]) #get-app {
+    display: none;
   }
   /* En escritorio no hay una tienda que abrir: el download va directo bajo la tarjeta, con las badges. */
   html[data-platform='desktop'] #get-app,

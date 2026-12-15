@@ -222,7 +222,7 @@ export const UI: Record<LegalLang, UI> = {
       download: 'MyMicro laden',
       open: 'Ich habe sie schon',
       footer: 'Tippe danach den Link erneut an.',
-      footerDesktop: 'Öffne es auf deinem Handy.',
+      footerDesktop: 'Öffne den Link auf deinem Handy.',
       ogTitle: 'Dir wurde eine Route geteilt · MyMicro',
       ogDescription: 'Sieh nach, welchen Micro du in Santa Cruz de la Sierra nehmen sollst.',
     },
@@ -285,7 +285,7 @@ export const UI: Record<LegalLang, UI> = {
       fallback: 'サンタクルスでミクロを使った行き方',
       download: 'MyMicroをダウンロード',
       open: '入手済み',
-      footer: 'あとで、もう一度リンクをタップしてください。',
+      footer: 'インストール後、もう一度リンクをタップしてください。',
       footerDesktop: 'スマホで開いてください。',
       ogTitle: 'ルートが共有されました · MyMicro',
       ogDescription: 'サンタクルス・デ・ラ・シエラで乗るミクロを確認。',
@@ -328,7 +328,7 @@ export const UI: Record<LegalLang, UI> = {
 /** Página de una línea (/mimicro/l/<slug>/): solo español, por eso no entra en UI (que pide los 8 idiomas). */
 export const LINE_PAGE = {
   caption: 'Te compartieron un micro',
-  ogDescription: 'Mira por dónde pasa este micro en Santa Cruz de la Sierra.',
+  ogDescription: 'Ábrelo en MiMicro para ver por dónde pasa.',
   /** `name` ya trae el sufijo con mayúscula inicial ("16 Azul"). */
   title: (name: string) => `Línea ${name} · MiMicro`,
 };

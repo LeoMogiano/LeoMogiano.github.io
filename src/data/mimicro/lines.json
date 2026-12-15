@@ -1,0 +1,1282 @@
+[
+  {
+    "name": "1",
+    "slug": "1",
+    "number": "1",
+    "suffix": null,
+    "color": "#B8283A",
+    "ink": "#FFFFFF"
+  },
+  {
+    "name": "2",
+    "slug": "2",
+    "number": "2",
+    "suffix": null,
+    "color": "#A3262F",
+    "ink": "#FFFFFF"
+  },
+  {
+    "name": "3",
+    "slug": "3",
+    "number": "3",
+    "suffix": null,
+    "color": "#D9383A",
+    "ink": "#FFFFFF"
+  },
+  {
+    "name": "4",
+    "slug": "4",
+    "number": "4",
+    "suffix": null,
+    "color": "#C8383C",
+    "ink": "#FFFFFF"
+  },
+  {
+    "name": "5",
+    "slug": "5",
+    "number": "5",
+    "suffix": null,
+    "color": "#2E7CC4",
+    "ink": "#FFFFFF"
+  },
+  {
+    "name": "5 D",
+    "slug": "5-d",
+    "number": "5 D",
+    "suffix": null,
+    "color": "#DE510E",
+    "ink": "#FFFFFF"
+  },
+  {
+    "name": "6",
+    "slug": "6",
+    "number": "6",
+    "suffix": null,
+    "color": "#2B4C9C",
+    "ink": "#FFFFFF"
+  },
+  {
+    "name": "7",
+    "slug": "7",
+    "number": "7",
+    "suffix": null,
+    "color": "#2F7A4A",
+    "ink": "#FFFFFF"
+  },
+  {
+    "name": "8",
+    "slug": "8",
+    "number": "8",
+    "suffix": null,
+    "color": "#1F3A6E",
+    "ink": "#FFFFFF"
+  },
+  {
+    "name": "9",
+    "slug": "9",
+    "number": "9",
+    "suffix": null,
+    "color": "#2F7F55",
+    "ink": "#FFFFFF"
+  },
+  {
+    "name": "10",
+    "slug": "10",
+    "number": "10",
+    "suffix": null,
+    "color": "#2A78D0",
+    "ink": "#FFFFFF"
+  },
+  {
+    "name": "11",
+    "slug": "11",
+    "number": "11",
+    "suffix": null,
+    "color": "#1E3A7A",
+    "ink": "#FFFFFF"
+  },
+  {
+    "name": "12",
+    "slug": "12",
+    "number": "12",
+    "suffix": null,
+    "color": "#8E3A44",
+    "ink": "#FFFFFF"
+  },
+  {
+    "name": "13",
+    "slug": "13",
+    "number": "13",
+    "suffix": null,
+    "color": "#8E3A44",
+    "ink": "#FFFFFF"
+  },
+  {
+    "name": "14 azul",
+    "slug": "14-azul",
+    "number": "14",
+    "suffix": "Azul",
+    "color": "#8FC4E0",
+    "ink": "#18231D"
+  },
+  {
+    "name": "14 rojo",
+    "slug": "14-rojo",
+    "number": "14",
+    "suffix": "Rojo",
+    "color": "#9CC3E6",
+    "ink": "#18231D"
+  },
+  {
+    "name": "15",
+    "slug": "15",
+    "number": "15",
+    "suffix": null,
+    "color": "#6FA0D0",
+    "ink": "#18231D"
+  },
+  {
+    "name": "16 azul",
+    "slug": "16-azul",
+    "number": "16",
+    "suffix": "Azul",
+    "color": "#5FB5D0",
+    "ink": "#18231D"
+  },
+  {
+    "name": "16 rojo",
+    "slug": "16-rojo",
+    "number": "16",
+    "suffix": "Rojo",
+    "color": "#29B6D6",
+    "ink": "#18231D"
+  },
+  {
+    "name": "17",
+    "slug": "17",
+    "number": "17",
+    "suffix": null,
+    "color": "#6B4A3A",
+    "ink": "#FFFFFF"
+  },
+  {
+    "name": "18",
+    "slug": "18",
+    "number": "18",
+    "suffix": null,
+    "color": "#6B4A3A",
+    "ink": "#FFFFFF"
+  },
+  {
+    "name": "19",
+    "slug": "19",
+    "number": "19",
+    "suffix": null,
+    "color": "#E0A030",
+    "ink": "#18231D"
+  },
+  {
+    "name": "20",
+    "slug": "20",
+    "number": "20",
+    "suffix": null,
+    "color": "#E8A820",
+    "ink": "#18231D"
+  },
+  {
+    "name": "21",
+    "slug": "21",
+    "number": "21",
+    "suffix": null,
+    "color": "#2F6B4F",
+    "ink": "#FFFFFF"
+  },
+  {
+    "name": "22 amarillo",
+    "slug": "22-amarillo",
+    "number": "22",
+    "suffix": "Amarillo",
+    "color": "#1E7A4A",
+    "ink": "#FFFFFF"
+  },
+  {
+    "name": "22 rojo",
+    "slug": "22-rojo",
+    "number": "22",
+    "suffix": "Rojo",
+    "color": "#2F8F5A",
+    "ink": "#FFFFFF"
+  },
+  {
+    "name": "23",
+    "slug": "23",
+    "number": "23",
+    "suffix": null,
+    "color": "#7A4E36",
+    "ink": "#FFFFFF"
+  },
+  {
+    "name": "24",
+    "slug": "24",
+    "number": "24",
+    "suffix": null,
+    "color": "#D8A830",
+    "ink": "#18231D"
+  },
+  {
+    "name": "25",
+    "slug": "25",
+    "number": "25",
+    "suffix": null,
+    "color": "#2F7F55",
+    "ink": "#FFFFFF"
+  },
+  {
+    "name": "26",
+    "slug": "26",
+    "number": "26",
+    "suffix": null,
+    "color": "#2F8A5A",
+    "ink": "#FFFFFF"
+  },
+  {
+    "name": "27 azul",
+    "slug": "27-azul",
+    "number": "27",
+    "suffix": "Azul",
+    "color": "#E3B52A",
+    "ink": "#18231D"
+  },
+  {
+    "name": "27 rojo",
+    "slug": "27-rojo",
+    "number": "27",
+    "suffix": "Rojo",
+    "color": "#C8283A",
+    "ink": "#FFFFFF"
+  },
+  {
+    "name": "28 amarillo",
+    "slug": "28-amarillo",
+    "number": "28",
+    "suffix": "Amarillo",
+    "color": "#E0B030",
+    "ink": "#18231D"
+  },
+  {
+    "name": "28 verde",
+    "slug": "28-verde",
+    "number": "28",
+    "suffix": "Verde",
+    "color": "#E3B52A",
+    "ink": "#18231D"
+  },
+  {
+    "name": "29",
+    "slug": "29",
+    "number": "29",
+    "suffix": null,
+    "color": "#E3B02A",
+    "ink": "#18231D"
+  },
+  {
+    "name": "30",
+    "slug": "30",
+    "number": "30",
+    "suffix": null,
+    "color": "#C0383C",
+    "ink": "#FFFFFF"
+  },
+  {
+    "name": "31",
+    "slug": "31",
+    "number": "31",
+    "suffix": null,
+    "color": "#A8383A",
+    "ink": "#FFFFFF"
+  },
+  {
+    "name": "32 rojo",
+    "slug": "32-rojo",
+    "number": "32",
+    "suffix": "Rojo",
+    "color": "#D32F2F",
+    "ink": "#FFFFFF"
+  },
+  {
+    "name": "32 verde",
+    "slug": "32-verde",
+    "number": "32",
+    "suffix": "Verde",
+    "color": "#66707C",
+    "ink": "#FFFFFF"
+  },
+  {
+    "name": "33",
+    "slug": "33",
+    "number": "33",
+    "suffix": null,
+    "color": "#C86E1A",
+    "ink": "#FFFFFF"
+  },
+  {
+    "name": "34",
+    "slug": "34",
+    "number": "34",
+    "suffix": null,
+    "color": "#C0383C",
+    "ink": "#FFFFFF"
+  },
+  {
+    "name": "35",
+    "slug": "35",
+    "number": "35",
+    "suffix": null,
+    "color": "#B8383A",
+    "ink": "#FFFFFF"
+  },
+  {
+    "name": "36 amarillo",
+    "slug": "36-amarillo",
+    "number": "36",
+    "suffix": "Amarillo",
+    "color": "#E8B820",
+    "ink": "#18231D"
+  },
+  {
+    "name": "36 verde",
+    "slug": "36-verde",
+    "number": "36",
+    "suffix": "Verde",
+    "color": "#66707C",
+    "ink": "#FFFFFF"
+  },
+  {
+    "name": "37",
+    "slug": "37",
+    "number": "37",
+    "suffix": null,
+    "color": "#E0B030",
+    "ink": "#18231D"
+  },
+  {
+    "name": "38",
+    "slug": "38",
+    "number": "38",
+    "suffix": null,
+    "color": "#2B4A8C",
+    "ink": "#FFFFFF"
+  },
+  {
+    "name": "39",
+    "slug": "39",
+    "number": "39",
+    "suffix": null,
+    "color": "#2F7A5A",
+    "ink": "#FFFFFF"
+  },
+  {
+    "name": "40",
+    "slug": "40",
+    "number": "40",
+    "suffix": null,
+    "color": "#2F7F80",
+    "ink": "#FFFFFF"
+  },
+  {
+    "name": "41 rojo",
+    "slug": "41-rojo",
+    "number": "41",
+    "suffix": "Rojo",
+    "color": "#66707C",
+    "ink": "#FFFFFF"
+  },
+  {
+    "name": "41 verde",
+    "slug": "41-verde",
+    "number": "41",
+    "suffix": "Verde",
+    "color": "#1A7A80",
+    "ink": "#FFFFFF"
+  },
+  {
+    "name": "42",
+    "slug": "42",
+    "number": "42",
+    "suffix": null,
+    "color": "#1F7F8A",
+    "ink": "#FFFFFF"
+  },
+  {
+    "name": "43",
+    "slug": "43",
+    "number": "43",
+    "suffix": null,
+    "color": "#2F9A5A",
+    "ink": "#FFFFFF"
+  },
+  {
+    "name": "44 azul",
+    "slug": "44-azul",
+    "number": "44",
+    "suffix": "Azul",
+    "color": "#2F6F4A",
+    "ink": "#FFFFFF"
+  },
+  {
+    "name": "44 rojo",
+    "slug": "44-rojo",
+    "number": "44",
+    "suffix": "Rojo",
+    "color": "#2F6F4A",
+    "ink": "#FFFFFF"
+  },
+  {
+    "name": "45",
+    "slug": "45",
+    "number": "45",
+    "suffix": null,
+    "color": "#2F8A3A",
+    "ink": "#FFFFFF"
+  },
+  {
+    "name": "46",
+    "slug": "46",
+    "number": "46",
+    "suffix": null,
+    "color": "#2F7A3F",
+    "ink": "#FFFFFF"
+  },
+  {
+    "name": "47",
+    "slug": "47",
+    "number": "47",
+    "suffix": null,
+    "color": "#2F7A45",
+    "ink": "#FFFFFF"
+  },
+  {
+    "name": "48",
+    "slug": "48",
+    "number": "48",
+    "suffix": null,
+    "color": "#E0A030",
+    "ink": "#18231D"
+  },
+  {
+    "name": "49",
+    "slug": "49",
+    "number": "49",
+    "suffix": null,
+    "color": "#E8C030",
+    "ink": "#18231D"
+  },
+  {
+    "name": "50",
+    "slug": "50",
+    "number": "50",
+    "suffix": null,
+    "color": "#E8B030",
+    "ink": "#18231D"
+  },
+  {
+    "name": "51",
+    "slug": "51",
+    "number": "51",
+    "suffix": null,
+    "color": "#3F6A55",
+    "ink": "#FFFFFF"
+  },
+  {
+    "name": "52",
+    "slug": "52",
+    "number": "52",
+    "suffix": null,
+    "color": "#B8383A",
+    "ink": "#FFFFFF"
+  },
+  {
+    "name": "53",
+    "slug": "53",
+    "number": "53",
+    "suffix": null,
+    "color": "#2F8AD8",
+    "ink": "#FFFFFF"
+  },
+  {
+    "name": "54",
+    "slug": "54",
+    "number": "54",
+    "suffix": null,
+    "color": "#E8B030",
+    "ink": "#18231D"
+  },
+  {
+    "name": "55",
+    "slug": "55",
+    "number": "55",
+    "suffix": null,
+    "color": "#F07A24",
+    "ink": "#18231D"
+  },
+  {
+    "name": "56",
+    "slug": "56",
+    "number": "56",
+    "suffix": null,
+    "color": "#E07A2A",
+    "ink": "#18231D"
+  },
+  {
+    "name": "57",
+    "slug": "57",
+    "number": "57",
+    "suffix": null,
+    "color": "#E07A2A",
+    "ink": "#18231D"
+  },
+  {
+    "name": "58",
+    "slug": "58",
+    "number": "58",
+    "suffix": null,
+    "color": "#E07A2A",
+    "ink": "#18231D"
+  },
+  {
+    "name": "59",
+    "slug": "59",
+    "number": "59",
+    "suffix": null,
+    "color": "#A8383F",
+    "ink": "#FFFFFF"
+  },
+  {
+    "name": "60 rojo",
+    "slug": "60-rojo",
+    "number": "60",
+    "suffix": "Rojo",
+    "color": "#B04A8A",
+    "ink": "#FFFFFF"
+  },
+  {
+    "name": "60 verde",
+    "slug": "60-verde",
+    "number": "60",
+    "suffix": "Verde",
+    "color": "#B04A8A",
+    "ink": "#FFFFFF"
+  },
+  {
+    "name": "61 azul",
+    "slug": "61-azul",
+    "number": "61",
+    "suffix": "Azul",
+    "color": "#B8383A",
+    "ink": "#FFFFFF"
+  },
+  {
+    "name": "61 rojo",
+    "slug": "61-rojo",
+    "number": "61",
+    "suffix": "Rojo",
+    "color": "#5A3A3A",
+    "ink": "#FFFFFF"
+  },
+  {
+    "name": "62",
+    "slug": "62",
+    "number": "62",
+    "suffix": null,
+    "color": "#2F6A4A",
+    "ink": "#FFFFFF"
+  },
+  {
+    "name": "62 naranja",
+    "slug": "62-naranja",
+    "number": "62",
+    "suffix": "Naranja",
+    "color": "#66707C",
+    "ink": "#FFFFFF"
+  },
+  {
+    "name": "63",
+    "slug": "63",
+    "number": "63",
+    "suffix": null,
+    "color": "#2F4A8A",
+    "ink": "#FFFFFF"
+  },
+  {
+    "name": "64 amarillo",
+    "slug": "64-amarillo",
+    "number": "64",
+    "suffix": "Amarillo",
+    "color": "#E3A81F",
+    "ink": "#18231D"
+  },
+  {
+    "name": "64 rojo",
+    "slug": "64-rojo",
+    "number": "64",
+    "suffix": "Rojo",
+    "color": "#E8B030",
+    "ink": "#18231D"
+  },
+  {
+    "name": "65",
+    "slug": "65",
+    "number": "65",
+    "suffix": null,
+    "color": "#E8B030",
+    "ink": "#18231D"
+  },
+  {
+    "name": "66 azul",
+    "slug": "66-azul",
+    "number": "66",
+    "suffix": "Azul",
+    "color": "#66707C",
+    "ink": "#FFFFFF"
+  },
+  {
+    "name": "66 rojo",
+    "slug": "66-rojo",
+    "number": "66",
+    "suffix": "Rojo",
+    "color": "#C0383A",
+    "ink": "#FFFFFF"
+  },
+  {
+    "name": "67",
+    "slug": "67",
+    "number": "67",
+    "suffix": null,
+    "color": "#C0383A",
+    "ink": "#FFFFFF"
+  },
+  {
+    "name": "68 rojo",
+    "slug": "68-rojo",
+    "number": "68",
+    "suffix": "Rojo",
+    "color": "#B8283A",
+    "ink": "#FFFFFF"
+  },
+  {
+    "name": "68 verde",
+    "slug": "68-verde",
+    "number": "68",
+    "suffix": "Verde",
+    "color": "#B8283A",
+    "ink": "#FFFFFF"
+  },
+  {
+    "name": "69",
+    "slug": "69",
+    "number": "69",
+    "suffix": null,
+    "color": "#6CC070",
+    "ink": "#18231D"
+  },
+  {
+    "name": "70",
+    "slug": "70",
+    "number": "70",
+    "suffix": null,
+    "color": "#6CC070",
+    "ink": "#18231D"
+  },
+  {
+    "name": "71",
+    "slug": "71",
+    "number": "71",
+    "suffix": null,
+    "color": "#2F4A8A",
+    "ink": "#FFFFFF"
+  },
+  {
+    "name": "72",
+    "slug": "72",
+    "number": "72",
+    "suffix": null,
+    "color": "#4A7AC0",
+    "ink": "#FFFFFF"
+  },
+  {
+    "name": "73",
+    "slug": "73",
+    "number": "73",
+    "suffix": null,
+    "color": "#3A8AD8",
+    "ink": "#FFFFFF"
+  },
+  {
+    "name": "74",
+    "slug": "74",
+    "number": "74",
+    "suffix": null,
+    "color": "#C0383A",
+    "ink": "#FFFFFF"
+  },
+  {
+    "name": "75",
+    "slug": "75",
+    "number": "75",
+    "suffix": null,
+    "color": "#B8283A",
+    "ink": "#FFFFFF"
+  },
+  {
+    "name": "76",
+    "slug": "76",
+    "number": "76",
+    "suffix": null,
+    "color": "#B8383A",
+    "ink": "#FFFFFF"
+  },
+  {
+    "name": "77",
+    "slug": "77",
+    "number": "77",
+    "suffix": null,
+    "color": "#2F6AB0",
+    "ink": "#FFFFFF"
+  },
+  {
+    "name": "78",
+    "slug": "78",
+    "number": "78",
+    "suffix": null,
+    "color": "#2F5AA8",
+    "ink": "#FFFFFF"
+  },
+  {
+    "name": "79",
+    "slug": "79",
+    "number": "79",
+    "suffix": null,
+    "color": "#E0C84A",
+    "ink": "#18231D"
+  },
+  {
+    "name": "80",
+    "slug": "80",
+    "number": "80",
+    "suffix": null,
+    "color": "#E0C84A",
+    "ink": "#18231D"
+  },
+  {
+    "name": "81",
+    "slug": "81",
+    "number": "81",
+    "suffix": null,
+    "color": "#D8A030",
+    "ink": "#18231D"
+  },
+  {
+    "name": "82",
+    "slug": "82",
+    "number": "82",
+    "suffix": null,
+    "color": "#2F8A4A",
+    "ink": "#FFFFFF"
+  },
+  {
+    "name": "83",
+    "slug": "83",
+    "number": "83",
+    "suffix": null,
+    "color": "#2F7A3F",
+    "ink": "#FFFFFF"
+  },
+  {
+    "name": "84",
+    "slug": "84",
+    "number": "84",
+    "suffix": null,
+    "color": "#2F5A9A",
+    "ink": "#FFFFFF"
+  },
+  {
+    "name": "85 azul",
+    "slug": "85-azul",
+    "number": "85",
+    "suffix": "Azul",
+    "color": "#2B3F7A",
+    "ink": "#FFFFFF"
+  },
+  {
+    "name": "85 rojo",
+    "slug": "85-rojo",
+    "number": "85",
+    "suffix": "Rojo",
+    "color": "#902C2E",
+    "ink": "#FFFFFF"
+  },
+  {
+    "name": "86",
+    "slug": "86",
+    "number": "86",
+    "suffix": null,
+    "color": "#E8B030",
+    "ink": "#18231D"
+  },
+  {
+    "name": "87",
+    "slug": "87",
+    "number": "87",
+    "suffix": null,
+    "color": "#2F7A4A",
+    "ink": "#FFFFFF"
+  },
+  {
+    "name": "88 amarillo",
+    "slug": "88-amarillo",
+    "number": "88",
+    "suffix": "Amarillo",
+    "color": "#2F7A4A",
+    "ink": "#FFFFFF"
+  },
+  {
+    "name": "88 azul",
+    "slug": "88-azul",
+    "number": "88",
+    "suffix": "Azul",
+    "color": "#2F7A4A",
+    "ink": "#FFFFFF"
+  },
+  {
+    "name": "89",
+    "slug": "89",
+    "number": "89",
+    "suffix": null,
+    "color": "#E0A830",
+    "ink": "#18231D"
+  },
+  {
+    "name": "90",
+    "slug": "90",
+    "number": "90",
+    "suffix": null,
+    "color": "#2B4FA8",
+    "ink": "#FFFFFF"
+  },
+  {
+    "name": "92",
+    "slug": "92",
+    "number": "92",
+    "suffix": null,
+    "color": "#2B3F7A",
+    "ink": "#FFFFFF"
+  },
+  {
+    "name": "93",
+    "slug": "93",
+    "number": "93",
+    "suffix": null,
+    "color": "#C8202C",
+    "ink": "#FFFFFF"
+  },
+  {
+    "name": "94",
+    "slug": "94",
+    "number": "94",
+    "suffix": null,
+    "color": "#4A6A5A",
+    "ink": "#FFFFFF"
+  },
+  {
+    "name": "96",
+    "slug": "96",
+    "number": "96",
+    "suffix": null,
+    "color": "#30678F",
+    "ink": "#FFFFFF"
+  },
+  {
+    "name": "96 rojo",
+    "slug": "96-rojo",
+    "number": "96",
+    "suffix": "Rojo",
+    "color": "#2E8FD8",
+    "ink": "#18231D"
+  },
+  {
+    "name": "97",
+    "slug": "97",
+    "number": "97",
+    "suffix": null,
+    "color": "#B8383A",
+    "ink": "#FFFFFF"
+  },
+  {
+    "name": "98",
+    "slug": "98",
+    "number": "98",
+    "suffix": null,
+    "color": "#2F5A45",
+    "ink": "#FFFFFF"
+  },
+  {
+    "name": "99",
+    "slug": "99",
+    "number": "99",
+    "suffix": null,
+    "color": "#B8383A",
+    "ink": "#FFFFFF"
+  },
+  {
+    "name": "100",
+    "slug": "100",
+    "number": "100",
+    "suffix": null,
+    "color": "#B8383A",
+    "ink": "#FFFFFF"
+  },
+  {
+    "name": "101",
+    "slug": "101",
+    "number": "101",
+    "suffix": null,
+    "color": "#C8283A",
+    "ink": "#FFFFFF"
+  },
+  {
+    "name": "102 Cotoca",
+    "slug": "102-cotoca",
+    "number": "102",
+    "suffix": "Cotoca",
+    "color": "#66707C",
+    "ink": "#FFFFFF"
+  },
+  {
+    "name": "103",
+    "slug": "103",
+    "number": "103",
+    "suffix": null,
+    "color": "#2F6A4A",
+    "ink": "#FFFFFF"
+  },
+  {
+    "name": "104",
+    "slug": "104",
+    "number": "104",
+    "suffix": null,
+    "color": "#C8283A",
+    "ink": "#FFFFFF"
+  },
+  {
+    "name": "104 C",
+    "slug": "104-c",
+    "number": "104 C",
+    "suffix": null,
+    "color": "#2F9A3F",
+    "ink": "#FFFFFF"
+  },
+  {
+    "name": "105 rojo",
+    "slug": "105-rojo",
+    "number": "105",
+    "suffix": "Rojo",
+    "color": "#66707C",
+    "ink": "#FFFFFF"
+  },
+  {
+    "name": "105 verde",
+    "slug": "105-verde",
+    "number": "105",
+    "suffix": "Verde",
+    "color": "#2F7A3F",
+    "ink": "#FFFFFF"
+  },
+  {
+    "name": "106",
+    "slug": "106",
+    "number": "106",
+    "suffix": null,
+    "color": "#E8B030",
+    "ink": "#18231D"
+  },
+  {
+    "name": "107",
+    "slug": "107",
+    "number": "107",
+    "suffix": null,
+    "color": "#3A4A3A",
+    "ink": "#FFFFFF"
+  },
+  {
+    "name": "108",
+    "slug": "108",
+    "number": "108",
+    "suffix": null,
+    "color": "#2F5A45",
+    "ink": "#FFFFFF"
+  },
+  {
+    "name": "109",
+    "slug": "109",
+    "number": "109",
+    "suffix": null,
+    "color": "#C0383A",
+    "ink": "#FFFFFF"
+  },
+  {
+    "name": "110",
+    "slug": "110",
+    "number": "110",
+    "suffix": null,
+    "color": "#2B3F7A",
+    "ink": "#FFFFFF"
+  },
+  {
+    "name": "111",
+    "slug": "111",
+    "number": "111",
+    "suffix": null,
+    "color": "#2B3F7A",
+    "ink": "#FFFFFF"
+  },
+  {
+    "name": "112",
+    "slug": "112",
+    "number": "112",
+    "suffix": null,
+    "color": "#2F8F6A",
+    "ink": "#FFFFFF"
+  },
+  {
+    "name": "113",
+    "slug": "113",
+    "number": "113",
+    "suffix": null,
+    "color": "#2F7A3F",
+    "ink": "#FFFFFF"
+  },
+  {
+    "name": "114",
+    "slug": "114",
+    "number": "114",
+    "suffix": null,
+    "color": "#2F7A55",
+    "ink": "#FFFFFF"
+  },
+  {
+    "name": "115",
+    "slug": "115",
+    "number": "115",
+    "suffix": null,
+    "color": "#B8383A",
+    "ink": "#FFFFFF"
+  },
+  {
+    "name": "119",
+    "slug": "119",
+    "number": "119",
+    "suffix": null,
+    "color": "#2F9A4A",
+    "ink": "#FFFFFF"
+  },
+  {
+    "name": "120",
+    "slug": "120",
+    "number": "120",
+    "suffix": null,
+    "color": "#2F7A55",
+    "ink": "#FFFFFF"
+  },
+  {
+    "name": "121",
+    "slug": "121",
+    "number": "121",
+    "suffix": null,
+    "color": "#C8282F",
+    "ink": "#FFFFFF"
+  },
+  {
+    "name": "122",
+    "slug": "122",
+    "number": "122",
+    "suffix": null,
+    "color": "#E0A830",
+    "ink": "#18231D"
+  },
+  {
+    "name": "123",
+    "slug": "123",
+    "number": "123",
+    "suffix": null,
+    "color": "#2F8A3F",
+    "ink": "#FFFFFF"
+  },
+  {
+    "name": "124",
+    "slug": "124",
+    "number": "124",
+    "suffix": null,
+    "color": "#2F8A3F",
+    "ink": "#FFFFFF"
+  },
+  {
+    "name": "125",
+    "slug": "125",
+    "number": "125",
+    "suffix": null,
+    "color": "#1A4A9A",
+    "ink": "#FFFFFF"
+  },
+  {
+    "name": "126",
+    "slug": "126",
+    "number": "126",
+    "suffix": null,
+    "color": "#F2F2F2",
+    "ink": "#18231D"
+  },
+  {
+    "name": "127",
+    "slug": "127",
+    "number": "127",
+    "suffix": null,
+    "color": "#2F5A45",
+    "ink": "#FFFFFF"
+  },
+  {
+    "name": "129",
+    "slug": "129",
+    "number": "129",
+    "suffix": null,
+    "color": "#2F8A6F",
+    "ink": "#FFFFFF"
+  },
+  {
+    "name": "130",
+    "slug": "130",
+    "number": "130",
+    "suffix": null,
+    "color": "#3E9A2E",
+    "ink": "#FFFFFF"
+  },
+  {
+    "name": "132",
+    "slug": "132",
+    "number": "132",
+    "suffix": null,
+    "color": "#48B03C",
+    "ink": "#18231D"
+  },
+  {
+    "name": "132 Montero",
+    "slug": "132-montero",
+    "number": "132",
+    "suffix": "Montero",
+    "color": "#2F7A3F",
+    "ink": "#FFFFFF"
+  },
+  {
+    "name": "133 San Jorge",
+    "slug": "133-san-jorge",
+    "number": "133",
+    "suffix": "San Jorge",
+    "color": "#66707C",
+    "ink": "#FFFFFF"
+  },
+  {
+    "name": "133 Victoria",
+    "slug": "133-victoria",
+    "number": "133",
+    "suffix": "Victoria",
+    "color": "#66707C",
+    "ink": "#FFFFFF"
+  },
+  {
+    "name": "135 Viru Viru",
+    "slug": "135-viru-viru",
+    "number": "135",
+    "suffix": "Viru Viru",
+    "color": "#2F7F7A",
+    "ink": "#FFFFFF"
+  },
+  {
+    "name": "136 Norte",
+    "slug": "136-norte",
+    "number": "136",
+    "suffix": "Norte",
+    "color": "#C8283A",
+    "ink": "#FFFFFF"
+  },
+  {
+    "name": "136 Recreo",
+    "slug": "136-recreo",
+    "number": "136",
+    "suffix": "Recreo",
+    "color": "#E0A21C",
+    "ink": "#18231D"
+  },
+  {
+    "name": "138 Mapaizo",
+    "slug": "138-mapaizo",
+    "number": "138",
+    "suffix": "Mapaizo",
+    "color": "#C8283A",
+    "ink": "#FFFFFF"
+  },
+  {
+    "name": "139 Satélite Norte",
+    "slug": "139-satelite-norte",
+    "number": "139",
+    "suffix": "Satélite Norte",
+    "color": "#C8283A",
+    "ink": "#FFFFFF"
+  },
+  {
+    "name": "140 G Pascana",
+    "slug": "140-g-pascana",
+    "number": "140 G",
+    "suffix": "Pascana",
+    "color": "#F2F2F2",
+    "ink": "#18231D"
+  },
+  {
+    "name": "140 P Pascana",
+    "slug": "140-p-pascana",
+    "number": "140 P",
+    "suffix": "Pascana",
+    "color": "#F2F2F2",
+    "ink": "#18231D"
+  },
+  {
+    "name": "141",
+    "slug": "141",
+    "number": "141",
+    "suffix": null,
+    "color": "#C8283A",
+    "ink": "#FFFFFF"
+  },
+  {
+    "name": "142 verde",
+    "slug": "142-verde",
+    "number": "142",
+    "suffix": "Verde",
+    "color": "#C8282C",
+    "ink": "#FFFFFF"
+  },
+  {
+    "name": "151",
+    "slug": "151",
+    "number": "151",
+    "suffix": null,
+    "color": "#84898E",
+    "ink": "#18231D"
+  },
+  {
+    "name": "155",
+    "slug": "155",
+    "number": "155",
+    "suffix": null,
+    "color": "#E3B52A",
+    "ink": "#18231D"
+  }
+]

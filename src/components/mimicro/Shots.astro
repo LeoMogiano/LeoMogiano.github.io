@@ -1,0 +1,23 @@
+---
+/**
+ * Mockups de iPhone y Duo con la captura de la app. Los usan la landing y la promo de /mimicro/r/.
+ * Marcos reales de Apple Design Resources: pantalla debajo, marco encima, sin rotar.
+ */
+import { Image } from 'astro:assets';
+import bezel from '../../assets/mimicro/bezel.webp';
+import route from '../../assets/mimicro/shots/route.webp';
+import bezelDuo from '../../assets/mimicro/bezel-duo.webp';
+import duoResults from '../../assets/mimicro/shots/duo-results.webp';
+---
+
+<div class="shots" aria-hidden="true">
+        {/* Marcos reales de Apple Design Resources: pantalla debajo, marco encima, sin rotar. El Duo (plegado) solo en escritorio. */}
+        <div class="device device--duo">
+          <Image src={duoResults} alt="" width={699} height={1017} loading="lazy" decoding="async" class="device__screen" />
+          <Image src={bezelDuo} alt="" width={787} height={1097} loading="lazy" decoding="async" class="device__bezel" />
+        </div>
+        <div class="device device--phone">
+          <Image src={route} alt="" width={603} height={1311} loading="eager" decoding="async" class="device__screen" />
+          <Image src={bezel} alt="" width={675} height={1380} loading="eager" decoding="async" class="device__bezel" />
+        </div>
+      </div>

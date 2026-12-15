@@ -1,0 +1,13 @@
+---
+import type { GetStaticPaths } from 'astro';
+import SharedRoute from '../../../../components/mimicro/SharedRoute.astro';
+import { LANGS, type LegalLang } from '../../../../data/mimicro/i18n';
+
+/* El español vive en /mimicro/r/ (la URL que comparte la app); aquí los otros siete. */
+export const getStaticPaths = (() =>
+  LANGS.filter((l) => l !== 'es').map((lang) => ({ params: { lang } }))) satisfies GetStaticPaths;
+
+const { lang } = Astro.params as { lang: LegalLang };
+---
+
+<SharedRoute lang={lang} />

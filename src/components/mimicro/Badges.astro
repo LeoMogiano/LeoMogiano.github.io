@@ -1,0 +1,38 @@
+---
+/**
+ * Botones de tienda de MiMicro (App Store y Google Play) con sus badges oficiales de
+ * public/mimicro/badges/<lang>/. Los usan la landing y la promo de /mimicro/r/.
+ */
+import { COPY, APP_STORE, PLAY_STORE } from '../../data/mimicro/landing';
+import type { LegalLang } from '../../data/mimicro/i18n';
+
+interface Props {
+  lang: LegalLang;
+}
+const { lang } = Astro.props;
+const c = COPY[lang];
+
+/* El badge de Google en español mide 646×192 (sin margen); los otros 646×250
+   con el margen propio de Google: se escalan para que la parte visible quede a
+   la misma altura (48 px) que el de Apple y se recorta el margen vertical. */
+const BADGE_H = 48;
+const gpPadded = lang !== 'es';
+const gpH = gpPadded ? Math.round((BADGE_H * 250) / 192 * 10) / 10 : BADGE_H;
+const gpW = Math.round((gpH * 646) / (gpPadded ? 250 : 192));
+const gpTrim = gpPadded ? (gpH - BADGE_H) / 2 : 0;
+---
+
+<div class="badges">
+          <a class="badge badge--ios" href={APP_STORE} aria-label={c.appStore}>
+            <img src={`/mimicro/badges/${lang}/app-store.svg`} alt={c.appStore} width="144" height={BADGE_H} />
+          </a>
+          <a class="badge badge--android" href={PLAY_STORE} aria-label={c.googlePlay}>
+            <img
+              src={`/mimicro/badges/${lang}/google-play.png`}
+              alt={c.googlePlay}
+              width={gpW}
+              height={gpH}
+              style={gpTrim ? `margin-block:-${gpTrim}px` : undefined}
+            />
+          </a>
+        </div>

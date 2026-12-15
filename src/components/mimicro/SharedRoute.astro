@@ -1,0 +1,148 @@
+---
+/**
+ * Página de una ruta compartida desde MiMicro (/mimicro/r/?o=&d=&on=&dn=&opt=).
+ *
+ * Con la app instalada, iOS abre la app antes de llegar aquí (universal link
+ * con el AASA de public/.well-known). Esta página es lo que ve quien no la
+ * tiene: el texto de la ruta sale de la URL y se pinta por script; el HTML
+ * estático trae el texto genérico y las etiquetas de los crawlers.
+ *
+ * Las etiquetas vienen de la URL: el script las pone solo con textContent y
+ * las recorta a 80 caracteres sin controles (src/scripts/mimicro-share.mjs).
+ * Las coordenadas nunca se muestran.
+ *
+ * El esqueleto (head, tienda, promo, footer) es SharedShell; aquí va el panel Desde/Hasta.
+ */
+import SharedShell from './SharedShell.astro';
+import { UI, sharedPath, type LegalLang } from '../../data/mimicro/i18n';
+
+interface Props {
+  lang: LegalLang;
+}
+const { lang } = Astro.props;
+const t = UI[lang];
+const s = t.share;
+
+const abs = (path: string) => new URL(path, Astro.site).href;
+const canonical = abs(sharedPath(lang));
+/* La imagen de /mimicro/r/ va en español; los otros idiomas usan la genérica de la marca. */
+const og = abs(lang === 'es' ? '/mimicro/r/og.jpg' : '/mimicro/og.jpg');
+---
+
+<SharedShell
+  lang={lang}
+  title={s.ogTitle}
+  description={s.ogDescription}
+  ogTitle={s.ogTitle}
+  ogDescription={s.ogDescription}
+  canonical={canonical}
+  appArgument={canonical}
+  ogImage={og}
+  caption={s.caption}
+  download={s.download}
+  footer={s.footer}
+  footerDesktop={s.footerDesktop}
+  openLabel={s.open}
+  langPath={sharedPath}
+>
+  <Fragment slot="head">
+    {/* Con JS, el Smart App Banner recibe la URL completa de la ruta; las comas van codificadas porque separan atributos. */}
+    <script is:inline>
+      document.querySelector('meta[name="apple-itunes-app"]').content = 'app-id=6840201332, app-argument=' + location.href.replace(/,/g, '%2C');
+    </script>
+  </Fragment>
+  <h1 id="route" class="share__route">
+    <span class="share__stop share__stop--from" id="from" hidden><small>{s.from}</small><b id="on"></b></span>
+    <span class="share__stop share__stop--to"><small>{s.toLabel}</small><b id="dn">{s.fallback}</b></span>
+  </h1>
+</SharedShell>
+
+<script>
+  import { coord, label } from '../../scripts/mimicro-share.mjs';
+
+  const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
+  const p = new URLSearchParams(location.search);
+
+  const valid = coord(p.get('d'));
+  const dn = label(p.get('dn'));
+  const on = label(p.get('on'));
+  /* textContent, nunca innerHTML: la etiqueta viene de la URL. Sin destino válido queda el texto genérico, sin etiquetas. */
+  if (valid && dn) {
+    $('dn').textContent = dn;
+    if (on) {
+      $('on').textContent = on;
+      $('from').hidden = false;
+    }
+  } else {
+    $('route').classList.add('share__route--plain');
+  }
+  /* Mismo esquema que la app: el universal link no dispara desde este dominio. */
+  if (valid) {
+    const open = $<HTMLAnchorElement>('open-link');
+    open.href = 'mymicro://r' + location.search;
+    open.hidden = false;
+  }
+</script>
+
+<style>
+  /* Panel Desde/Hasta como en la app (el marco del panel va en SharedShell). Las filas se ocultan con el atributo hidden: display:block no debe pisarlo. */
+  .share__stop {
+    position: relative;
+    display: block;
+    padding-left: 28px;
+  }
+  .share__stop[hidden] {
+    display: none;
+  }
+  .share__stop small {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink-2);
+    letter-spacing: 0;
+  }
+  .share__stop b {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+    font-weight: 700;
+    text-wrap: balance;
+  }
+  .share__stop::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 22px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    box-sizing: border-box;
+    border: 3px solid var(--primary);
+  }
+  .share__stop--to::before {
+    background: var(--primary);
+  }
+  .share__stop--from {
+    padding-bottom: 14px;
+  }
+  .share__stop--from::after {
+    content: '';
+    position: absolute;
+    left: 6px;
+    top: 40px;
+    bottom: -18px;
+    width: 2px;
+    background: var(--primary);
+    opacity: 0.35;
+  }
+  /* Sin destino válido: el texto genérico en una línea, sin etiquetas ni puntos. */
+  .share__route--plain .share__stop {
+    padding-left: 0;
+  }
+  .share__route--plain small,
+  .share__route--plain .share__stop::before {
+    display: none;
+  }
+</style>

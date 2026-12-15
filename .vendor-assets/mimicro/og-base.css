@@ -1,0 +1,12 @@
+/* Base de las plantillas OG: fuente, reset y el fondo plano con tinte menta de la marca. Lo cargan og.html, route-og.html y line-og.html. */
+@font-face {
+  font-family: 'Montserrat';
+  src: url('../../public/fonts/montserrat-var.woff2') format('woff2-variations');
+  font-weight: 100 900;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Montserrat', sans-serif; color: #18231D; }
+/* Plano #F6F8F5, con un leve tinte menta solo en los bordes. Se aplica al bloque de 1200x630 (body o tarjeta). */
+.og-bg {
+  background: radial-gradient(circle farthest-corner at 50% 50%, #F6F8F5 0%, #F6F8F5 55%, #E6F2EA 100%);
+}

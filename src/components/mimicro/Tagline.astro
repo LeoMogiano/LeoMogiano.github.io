@@ -1,0 +1,15 @@
+---
+/** Subtítulo y chips de la landing de MiMicro. Solo los usa la landing. */
+import { COPY } from '../../data/mimicro/landing';
+import type { LegalLang } from '../../data/mimicro/i18n';
+
+interface Props {
+  lang: LegalLang;
+}
+const c = COPY[Astro.props.lang];
+---
+
+<p class="sub">{c.subtitle}</p>
+        <ul class="chips">
+          {c.chips.map((chip) => <li>{chip}</li>)}
+        </ul>

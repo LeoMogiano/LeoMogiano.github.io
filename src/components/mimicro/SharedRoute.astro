@@ -67,12 +67,14 @@ const og = abs('/mimicro/og.jpg');
     <main id="main" class="share">
       <section class="share__card">
         <p class="share__caption">{s.caption}</p>
-        <h1 id="route" class="share__route" data-to={s.to}>{s.fallback}</h1>
+        <h1 id="route" class="share__route">
+          <span class="share__stop share__stop--from" id="from" hidden><small>{s.from}</small><b id="on"></b></span>
+          <span class="share__stop share__stop--to"><small>{s.toLabel}</small><b id="dn">{s.fallback}</b></span>
+        </h1>
 
         <a id="get-app" class="share__btn" href={APP_STORE}>{s.download}</a>
-
-        <a id="open-link" class="share__open" href={canonical}>{s.open}</a>
         <p class="share__foot">{s.footer}</p>
+        <a id="open-link" class="share__open" href={canonical}>{s.open}</a>
       </section>
 
       <section class="share__promo">
@@ -105,10 +107,15 @@ const og = abs('/mimicro/og.jpg');
       };
       const dn = label(p.get('dn'));
       const on = label(p.get('on'));
-      const route = document.getElementById('route');
+      /* textContent, nunca innerHTML: la etiqueta viene de la URL. Sin destino válido queda el texto genérico, sin etiquetas. */
       if (coord(p.get('d')) && dn) {
-        /* textContent, nunca innerHTML: la etiqueta viene de la URL. split/join evita los $& de replace. */
-        route.textContent = on ? `${on} → ${dn}` : route.dataset.to.split('{dn}').join(dn);
+        document.getElementById('dn').textContent = dn;
+        if (on) {
+          document.getElementById('on').textContent = on;
+          document.getElementById('from').hidden = false;
+        }
+      } else {
+        document.getElementById('route').classList.add('share__route--plain');
       }
     </script>
   </body>
@@ -131,8 +138,8 @@ const og = abs('/mimicro/og.jpg');
     border-radius: 9px;
   }
   .share__card {
-    padding: 28px 22px 24px;
-    border-radius: 24px;
+    padding: 24px 20px 20px;
+    border-radius: 22px;
     background: var(--surface);
     border: 1px solid var(--line);
     box-shadow: 0 10px 30px -14px rgb(var(--shadow) / 0.4);
@@ -148,32 +155,116 @@ const og = abs('/mimicro/og.jpg');
     font-size: 14px;
     font-weight: 600;
   }
+  /* Panel Desde/Hasta como en la app. Las filas se ocultan con el atributo hidden: display:block no debe pisarlo. */
   .share__route {
-    margin: 18px 0 28px;
-    font-size: clamp(24px, 7vw, 32px);
+    margin: 18px 0 24px;
+    padding: 14px 16px;
+    border-radius: 16px;
+    background: var(--soft);
+    text-align: left;
+    font-size: 20px;
     line-height: 1.25;
-    letter-spacing: -0.015em;
+    letter-spacing: -0.01em;
     overflow-wrap: anywhere;
+  }
+  .share__stop {
+    position: relative;
+    display: block;
+    padding-left: 28px;
+  }
+  .share__stop[hidden] {
+    display: none;
+  }
+  .share__stop small {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink-2);
+    letter-spacing: 0;
+  }
+  .share__stop b {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+    font-weight: 700;
+    text-wrap: balance;
+  }
+  .share__stop::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 22px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    box-sizing: border-box;
+    border: 3px solid var(--primary);
+  }
+  .share__stop--to::before {
+    background: var(--primary);
+  }
+  .share__stop--from {
+    padding-bottom: 14px;
+  }
+  .share__stop--from::after {
+    content: '';
+    position: absolute;
+    left: 6px;
+    top: 40px;
+    bottom: -18px;
+    width: 2px;
+    background: var(--primary);
+    opacity: 0.35;
+  }
+  /* Sin destino válido: el texto genérico en una línea, sin etiquetas ni puntos. */
+  .share__route--plain .share__stop {
+    padding-left: 0;
+  }
+  .share__route--plain small,
+  .share__route--plain .share__stop::before {
+    display: none;
   }
   .share__btn {
     display: flex;
     align-items: center;
     justify-content: center;
     min-height: 56px;
-    border-radius: 16px;
+    border-radius: 18px;
     background: var(--primary);
     color: #fff;
-    font-size: 17px;
-    font-weight: 700;
+    font-size: 16px;
+    font-weight: 600;
     text-decoration: none;
   }
-  /* En escritorio no hay una tienda que abrir: la promo de abajo muestra las dos badges. */
-  html[data-platform='desktop'] #get-app {
+  /* En escritorio no hay una tienda que abrir: el download va directo bajo la tarjeta, con las badges. */
+  html[data-platform='desktop'] #get-app,
+  html[data-platform='desktop'] .share__open {
     display: none;
   }
+  html[data-platform='desktop'] .share__route {
+    margin-bottom: 12px;
+  }
   .share__promo {
-    margin-top: 40px;
+    margin-top: 32px;
     text-align: center;
+  }
+  html[data-platform='desktop'] .share__promo {
+    display: flex;
+    flex-direction: column;
+    margin-top: 24px;
+  }
+  html[data-platform='desktop'] .share__promo :global(.badges) {
+    order: -1;
+    margin: 0 0 24px;
+  }
+  .share__promo :global(.sub) {
+    font-size: 16px;
+  }
+  .share__promo :global(.chips),
+  .share__promo :global(.badges) {
+    justify-content: center;
   }
   /* La promo lleva un solo teléfono: el Duo de la landing no cabe en esta columna. */
   .share__promo :global(.shots) {
@@ -184,21 +275,19 @@ const og = abs('/mimicro/og.jpg');
   .share__promo :global(.device--duo) {
     display: none;
   }
-  html[data-platform='desktop'] .share__route {
-    margin-bottom: 12px;
-  }
   .share__open {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     min-height: 44px;
-    margin-top: 12px;
+    margin-top: 4px;
     font-weight: 600;
     color: var(--primary-deep);
   }
   .share__foot {
-    margin: 16px 0 0;
+    margin: 12px 0 0;
     font-size: 14px;
     color: var(--ink-2);
+    text-wrap: balance;
   }
 </style>

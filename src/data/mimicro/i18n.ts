@@ -52,8 +52,9 @@ interface UI {
   /** Página de enlace compartido (/mimicro/r/): textos de la tarjeta y de su <head>. */
   share: {
     caption: string;
-    /** Texto con el marcador {dn} para el destino. */
-    to: string;
+    /** Etiquetas de las filas Desde/Hasta de la ruta. */
+    from: string;
+    toLabel: string;
     fallback: string;
     download: string;
     open: string;
@@ -85,7 +86,8 @@ export const UI: Record<LegalLang, UI> = {
     supportDescription: 'Help with MyMicro, the bus app for Santa Cruz de la Sierra: common questions and how to contact us.',
     share: {
       caption: 'Someone shared a route with you',
-      to: 'To {dn}',
+      from: 'From',
+      toLabel: 'To',
       fallback: 'How to get around by micro in Santa Cruz',
       download: 'Download MyMicro',
       open: 'Already have it: open in MyMicro',
@@ -115,7 +117,8 @@ export const UI: Record<LegalLang, UI> = {
     supportDescription: 'Ayuda con MiMicro, la app de micros de Santa Cruz de la Sierra: dudas comunes y cómo contactarnos.',
     share: {
       caption: 'Te compartieron una ruta',
-      to: 'Hasta {dn}',
+      from: 'Desde',
+      toLabel: 'Hasta',
       fallback: 'Cómo llegar en micro en Santa Cruz',
       download: 'Descargar MiMicro',
       open: 'Ya la tengo: abrir en MiMicro',
@@ -145,7 +148,8 @@ export const UI: Record<LegalLang, UI> = {
     supportDescription: 'Ajuda com o MyMicro, o app de ônibus de Santa Cruz de la Sierra: dúvidas comuns e como falar conosco.',
     share: {
       caption: 'Alguém compartilhou uma rota com você',
-      to: 'Até {dn}',
+      from: 'De',
+      toLabel: 'Para',
       fallback: 'Como chegar de micro em Santa Cruz',
       download: 'Baixar o MyMicro',
       open: 'Já tenho: abrir no MyMicro',
@@ -175,7 +179,8 @@ export const UI: Record<LegalLang, UI> = {
     supportDescription: 'Aide pour MyMicro, l’application de bus de Santa Cruz de la Sierra : questions fréquentes et contact.',
     share: {
       caption: 'On vous a partagé un trajet',
-      to: 'Jusqu’à {dn}',
+      from: 'De',
+      toLabel: 'À',
       fallback: 'Comment aller en micro à Santa Cruz',
       download: 'Télécharger MyMicro',
       open: 'Je l’ai déjà : ouvrir dans MyMicro',
@@ -205,7 +210,8 @@ export const UI: Record<LegalLang, UI> = {
     supportDescription: 'Hilfe zu MyMicro, der Bus-App für Santa Cruz de la Sierra: häufige Fragen und Kontakt.',
     share: {
       caption: 'Dir wurde eine Route geteilt',
-      to: 'Bis {dn}',
+      from: 'Von',
+      toLabel: 'Nach',
       fallback: 'So kommst du mit dem Micro durch Santa Cruz',
       download: 'MyMicro laden',
       open: 'Ich habe sie schon: In MyMicro öffnen',
@@ -235,7 +241,8 @@ export const UI: Record<LegalLang, UI> = {
     supportDescription: 'Aiuto per MyMicro, l’app degli autobus di Santa Cruz de la Sierra: domande frequenti e contatti.',
     share: {
       caption: 'Ti hanno condiviso un percorso',
-      to: 'Fino a {dn}',
+      from: 'Da',
+      toLabel: 'A',
       fallback: 'Come spostarsi in micro a Santa Cruz',
       download: 'Scarica MyMicro',
       open: 'Ce l’ho già: apri in MyMicro',
@@ -265,7 +272,8 @@ export const UI: Record<LegalLang, UI> = {
     supportDescription: 'MyMicro（サンタクルス・デ・ラ・シエラのバスアプリ）のサポート：よくある質問とお問い合わせ。',
     share: {
       caption: 'ルートが共有されました',
-      to: '{dn}まで',
+      from: '出発',
+      toLabel: '到着',
       fallback: 'サンタクルスでミクロを使った行き方',
       download: 'MyMicroをダウンロード',
       open: '入手済み：MyMicroで開く',
@@ -295,7 +303,8 @@ export const UI: Record<LegalLang, UI> = {
     supportDescription: 'Помощь по MyMicro — приложению для автобусов Санта-Крус-де-ла-Сьерры: частые вопросы и контакты.',
     share: {
       caption: 'Вам отправили маршрут',
-      to: 'До {dn}',
+      from: 'От',
+      toLabel: 'До',
       fallback: 'Как добраться на микро по Санта-Крусу',
       download: 'Скачать MyMicro',
       open: 'Уже установлено: открыть в MyMicro',

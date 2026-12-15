@@ -329,6 +329,7 @@ export const UI: Record<LegalLang, UI> = {
 export const LINE_PAGE = {
   caption: 'Te compartieron un micro',
   ogDescription: 'Ábrelo en MiMicro para ver por dónde pasa.',
+  label: 'Línea de micro',
   /** `name` ya trae el sufijo con mayúscula inicial ("16 Azul"). */
   title: (name: string) => `Línea ${name} · MiMicro`,
 };

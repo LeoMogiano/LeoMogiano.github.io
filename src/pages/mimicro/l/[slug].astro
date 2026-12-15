@@ -42,17 +42,40 @@ const open = `mymicro://line/${encodeURIComponent(line.name)}`;
   openHref={open}
 >
   <h1 class="share__route line">
-    <span class="line__badge" style={`background:${line.color};color:${line.ink}`}>{line.number}</span>
-    {line.suffix && <span class="line__suffix">{line.suffix}</span>}
+    <span class="line__badge" style={`background:${line.color};color:${line.ink}`}>{line.number}</span>{' '}
+    <span class="line__text">
+      {line.suffix && <small>{LINE_PAGE.label}</small>}{' '}
+      <b>{line.suffix || LINE_PAGE.label}</b>
+    </span>
   </h1>
 </SharedShell>
 
 <style>
-  /* Panel gris de la ruta (SharedShell) con la insignia de la línea: número con su color, sufijo a la izquierda. */
+  /* Panel gris de la línea (SharedShell) con insignia y texto alineados como las filas de ruta. */
   .line {
     display: flex;
     align-items: center;
     gap: 12px;
+  }
+  .line__text {
+    display: block;
+    min-width: 0;
+  }
+  .line__text small {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink-2);
+    letter-spacing: 0;
+  }
+  .line__text b {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+    font-weight: 700;
+    text-wrap: balance;
   }
   .line__badge {
     display: inline-flex;
@@ -67,9 +90,5 @@ const open = `mymicro://line/${encodeURIComponent(line.name)}`;
     white-space: nowrap;
     /* Un color pálido (140 G, #F2F2F2) se confunde con el panel: el borde le da contorno. */
     box-shadow: inset 0 0 0 1px rgb(24 35 29 / 0.2);
-  }
-  .line__suffix {
-    font-weight: 700;
-    overflow-wrap: anywhere;
   }
 </style>

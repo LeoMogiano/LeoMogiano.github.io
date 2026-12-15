@@ -78,7 +78,14 @@ test('página de "139 Satélite Norte" (con acento): nombre codificado en la app
   assert.ok(html.includes('<title>Línea 139 Satélite Norte · MiMicro</title>'));
   assert.ok(html.includes('app-argument=https://leomogiano.github.io/mimicro/l/139-satelite-norte/?n=139%20Sat%C3%A9lite%20Norte"'));
   assert.ok(html.includes('href="mymicro://line/139%20Sat%C3%A9lite%20Norte"'));
-  assert.ok(html.includes('class="line__suffix" data-astro-cid-yoejlrto>Satélite Norte</span>'));
+  const h1 = html.match(/<h1[^>]*class="share__route line"[^>]*>([\s\S]*?)<\/h1>/)?.[1];
+  assert.equal(h1?.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim(), '139 Línea de micro Satélite Norte');
+});
+
+test('página de línea solo con número: número y etiqueta en el h1', () => {
+  const html = page('1');
+  const h1 = html.match(/<h1[^>]*class="share__route line"[^>]*>([\s\S]*?)<\/h1>/)?.[1];
+  assert.equal(h1?.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim(), '1 Línea de micro');
 });
 
 test('public/mimicro/l tiene una imagen por slug de lines.json y ninguna sobrante', () => {

@@ -324,3 +324,14 @@ export const UI: Record<LegalLang, UI> = {
     },
   },
 };
+
+/** Página de una línea (/mimicro/l/<slug>/): solo español, por eso no entra en UI (que pide los 8 idiomas). */
+export const LINE_PAGE = {
+  caption: 'Te compartieron un micro',
+  sub: 'Recorrido de ida y vuelta',
+  footer: 'Instálala y vuelve a tocar el link para ver el recorrido.',
+  footerDesktop: 'Abre este link en tu celular para ver el recorrido.',
+  ogDescription: 'Mira por dónde pasa este micro en Santa Cruz de la Sierra.',
+  /** `name` ya trae el sufijo con mayúscula inicial ("16 Azul"). */
+  title: (name: string) => `Línea ${name} · MiMicro`,
+};

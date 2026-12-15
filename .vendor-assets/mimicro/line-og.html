@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<style>
+  @font-face {
+    font-family: 'Montserrat';
+    src: url('../../public/fonts/montserrat-var.woff2') format('woff2-variations');
+    font-weight: 100 900;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1200px; overflow: hidden; }
+  body { font-family: 'Montserrat', sans-serif; color: #18231D; }
+  /* Mismo fondo que og.html. Una franja de 1200x630 por línea: mimicro-lines-og.mjs las corta. */
+  .card {
+    position: relative; width: 1200px; height: 630px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    background: radial-gradient(circle farthest-corner at 50% 50%, #F6F8F5 0%, #F6F8F5 55%, #E6F2EA 100%);
+  }
+  /* Insignia de la app (ADR 037): color de fondo y tinta vienen de lines.json. */
+  .badge {
+    height: 280px; padding: 0 56px; border-radius: 64px;
+    font-size: 210px; font-weight: 800; line-height: 280px; letter-spacing: -0.03em; white-space: nowrap;
+    box-shadow: inset 0 0 0 3px rgba(24, 35, 29, 0.18);
+  }
+  .suffix { margin-top: 36px; font-size: 76px; font-weight: 700; line-height: 1; letter-spacing: -0.02em; white-space: nowrap; }
+  .brand {
+    position: absolute; bottom: 44px; left: 0; right: 0;
+    display: flex; align-items: center; justify-content: center; gap: 14px;
+    font-size: 40px; font-weight: 800; letter-spacing: -0.03em; line-height: 56px;
+  }
+  .brand img { width: 56px; height: 56px; border-radius: 14px; }
+  .brand b { color: #2F855A; font-weight: 800; }
+</style>
+</head>
+<body>
+<!--CARDS-->
+</body>
+</html>

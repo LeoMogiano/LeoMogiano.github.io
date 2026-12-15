@@ -10,16 +10,11 @@
  * Las etiquetas vienen de la URL: el script las pone solo con textContent y
  * las recorta a 80 caracteres sin controles (src/scripts/mimicro-share.mjs).
  * Las coordenadas nunca se muestran.
+ *
+ * El esqueleto (head, tienda, promo, footer) es SharedShell; aquí va el panel Desde/Hasta.
  */
-import { Image } from 'astro:assets';
-import icon from '../../assets/apps/mimicro.webp';
-import '../../styles/mimicro.css';
+import SharedShell from './SharedShell.astro';
 import { UI, sharedPath, type LegalLang } from '../../data/mimicro/i18n';
-import { APP_STORE, PLATFORM_JS } from '../../data/mimicro/landing';
-import Tagline from './Tagline.astro';
-import Shots from './Shots.astro';
-import Badges from './Badges.astro';
-import Footer from './Footer.astro';
 
 interface Props {
   lang: LegalLang;
@@ -33,77 +28,39 @@ const canonical = abs(sharedPath(lang));
 const og = abs('/mimicro/og.jpg');
 ---
 
-<!doctype html>
-<html lang={lang}>
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <script is:inline set:html={PLATFORM_JS}></script>
-    <title>{s.ogTitle}</title>
-    <meta name="description" content={s.ogDescription} />
-    <meta name="robots" content="noindex" />
-    <meta name="apple-itunes-app" content={`app-id=6840201332, app-argument=${canonical}`} />
+<SharedShell
+  lang={lang}
+  title={s.ogTitle}
+  description={s.ogDescription}
+  ogTitle={s.ogTitle}
+  ogDescription={s.ogDescription}
+  canonical={canonical}
+  appArgument={canonical}
+  ogImage={og}
+  caption={s.caption}
+  download={s.download}
+  footer={s.footer}
+  footerDesktop={s.footerDesktop}
+  openLabel={s.open}
+  langPath={sharedPath}
+>
+  <Fragment slot="head">
     {/* Con JS, el Smart App Banner recibe la URL completa de la ruta; las comas van codificadas porque separan atributos. */}
     <script is:inline>
       document.querySelector('meta[name="apple-itunes-app"]').content = 'app-id=6840201332, app-argument=' + location.href.replace(/,/g, '%2C');
     </script>
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content={s.ogTitle} />
-    <meta property="og:description" content={s.ogDescription} />
-    <meta property="og:url" content={canonical} />
-    <meta property="og:site_name" content={t.brand} />
-    <meta property="og:image" content={og} />
-    <meta property="og:image:type" content="image/jpeg" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="color-scheme" content="light dark" />
-    <link rel="preload" href="/fonts/montserrat-var.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="icon" href={icon.src} />
-  </head>
-
-  <body>
-    <a class="skip" href="#main">{t.skip}</a>
-
-    <header class="top">
-      <span class="brand">
-        <Image src={icon} alt="" width={28} height={28} loading="eager" class="share__icon" />
-        <span class="brand__word">{t.brand.slice(0, 2)}<b>Micro</b></span>
-      </span>
-    </header>
-
-    <main id="main" class="share" tabindex="-1">
-      <section class="share__card">
-        <p class="share__caption">{s.caption}</p>
-        <h1 id="route" class="share__route">
-          <span class="share__stop share__stop--from" id="from" hidden><small>{s.from}</small><b id="on"></b></span>
-          <span class="share__stop share__stop--to"><small>{s.toLabel}</small><b id="dn">{s.fallback}</b></span>
-        </h1>
-
-        <a id="get-app" class="share__btn" href={APP_STORE}>{s.download}</a>
-        <p class="share__foot share__foot--app">{s.footer}</p>
-        <p class="share__foot share__foot--desktop">{s.footerDesktop}</p>
-        <a id="open-link" class="share__open" hidden>{s.open}</a>
-      </section>
-
-      <section class="share__promo">
-        <Tagline lang={lang} />
-        <Shots />
-        <Badges lang={lang} />
-      </section>
-    </main>
-
-    <Footer lang={lang} langPath={sharedPath} />
-  </body>
-</html>
+  </Fragment>
+  <h1 id="route" class="share__route">
+    <span class="share__stop share__stop--from" id="from" hidden><small>{s.from}</small><b id="on"></b></span>
+    <span class="share__stop share__stop--to"><small>{s.toLabel}</small><b id="dn">{s.fallback}</b></span>
+  </h1>
+</SharedShell>
 
 <script>
-  import { PLAY_STORE } from '../../data/mimicro/landing';
   import { coord, label } from '../../scripts/mimicro-share.mjs';
 
   const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
   const p = new URLSearchParams(location.search);
-  if (document.documentElement.dataset.platform === 'android') $<HTMLAnchorElement>('get-app').href = PLAY_STORE;
 
   const valid = coord(p.get('d'));
   const dn = label(p.get('dn'));
@@ -129,42 +86,6 @@ const og = abs('/mimicro/og.jpg');
 </script>
 
 <style>
-  .share {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-start;
-    width: 100%;
-    max-width: 520px;
-    margin-inline: auto;
-    padding: 16px 20px max(32px, env(safe-area-inset-bottom));
-  }
-  .share:focus {
-    outline: none;
-  }
-  .share__icon {
-    width: 28px;
-    height: 28px;
-    border-radius: 9px;
-  }
-  .share__card {
-    padding: 24px 20px 20px;
-    border-radius: 22px;
-    background: var(--surface);
-    border: 1px solid var(--line);
-    box-shadow: 0 10px 30px -14px rgb(var(--shadow) / 0.4);
-    text-align: center;
-  }
-  .share__caption {
-    display: inline-block;
-    margin: 0;
-    padding: 6px 14px;
-    border-radius: 99px;
-    background: var(--accent-bg);
-    color: var(--primary-deep);
-    font-size: 14px;
-    font-weight: 600;
-  }
   /* Panel Desde/Hasta como en la app. Las filas se ocultan con el atributo hidden: display:block no debe pisarlo. */
   .share__route {
     margin: 18px 0 24px;
@@ -236,80 +157,7 @@ const og = abs('/mimicro/og.jpg');
   .share__route--plain .share__stop::before {
     display: none;
   }
-  .share__btn {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 56px;
-    border-radius: 18px;
-    background: var(--primary);
-    color: #fff;
-    font-size: 16px;
-    font-weight: 600;
-    text-decoration: none;
-  }
-  /* Sin JS no se sabe la plataforma: quedan las dos badges, no el botón. */
-  html:not([data-platform]) #get-app {
-    display: none;
-  }
-  /* En escritorio no hay una tienda que abrir: el download va directo bajo la tarjeta, con las badges. */
-  html[data-platform='desktop'] #get-app,
-  html[data-platform='desktop'] .share__open,
-  html[data-platform='desktop'] .share__foot--app {
-    display: none;
-  }
-  .share__open[hidden],
-  .share__foot--desktop {
-    display: none;
-  }
-  html[data-platform='desktop'] .share__foot--desktop {
-    display: block;
-  }
   html[data-platform='desktop'] .share__route {
     margin-bottom: 12px;
-  }
-  .share__promo {
-    margin-top: 32px;
-    text-align: center;
-  }
-  html[data-platform='desktop'] .share__promo {
-    display: flex;
-    flex-direction: column;
-    margin-top: 24px;
-  }
-  html[data-platform='desktop'] .share__promo :global(.badges) {
-    order: -1;
-    margin: 0 0 24px;
-  }
-  .share__promo :global(.sub) {
-    font-size: 16px;
-  }
-  .share__promo :global(.chips),
-  .share__promo :global(.badges) {
-    justify-content: center;
-  }
-  /* La promo lleva un solo teléfono: el Duo de la landing no cabe en esta columna. */
-  .share__promo :global(.shots) {
-    justify-content: center;
-    align-items: center;
-    margin-top: 24px;
-  }
-  .share__promo :global(.device--duo) {
-    display: none;
-  }
-  .share__open {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 44px;
-    margin-top: 4px;
-    font-weight: 600;
-    color: var(--primary-deep);
-  }
-  .share__foot {
-    margin: 12px 0 0;
-    font-size: 14px;
-    color: var(--ink-2);
-    text-wrap: balance;
   }
 </style>

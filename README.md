@@ -45,6 +45,17 @@ sirven como un solo archivo; los ejes que el sitio no usa (`opsz`, `wdth`) se
 fijan, pero `wght` se conserva variable. El japonés se subsetea al texto real de
 `src/i18n/ja.ts` (23 MB de Noto → 324 KB) y **solo lo carga `/ja/`**.
 
+## Líneas compartidas (/mimicro/l/)
+
+Cada línea tiene su página y su miniatura. Si la app agrega, renombra o recolorea una línea, corre con el repo de la app al lado (o pasa su ruta):
+
+```bash
+node scripts/mimicro-lines.mjs ../MyMicro/MyMicro-iOS   # -> src/data/mimicro/lines.json
+node scripts/mimicro-lines-og.mjs                       # -> public/mimicro/l/<slug>.jpg (usa Chrome)
+```
+
+Commitea ambas salidas. Las páginas salen solas en el build; el slug y el nombre salen de `lines.json`.
+
 ## Deploy
 
 Push a `main` → GitHub Actions corre `astro build` y publica `dist/`. En

@@ -1,0 +1,26 @@
+---
+/** Pie de la landing de MiMicro: documentos legales, idiomas y autor. Lo usan la landing y /mimicro/r/. */
+import { DOC_KEYS, LANGS, UI, landingPath, legalPath, type LegalLang } from '../../data/mimicro/i18n';
+
+interface Props {
+  lang: LegalLang;
+}
+const { lang } = Astro.props;
+const t = UI[lang];
+---
+
+<footer class="foot">
+      <nav class="legal" aria-label={t.nav}>
+        {DOC_KEYS.map((k) => <a href={legalPath(k, lang)}>{t.title[k]}</a>)}
+      </nav>
+      <nav class="langs" aria-label={t.language}>
+        {
+          LANGS.map((l) => (
+            <a href={landingPath(l)} hreflang={l} lang={l} aria-current={l === lang ? 'page' : undefined}>
+              {UI[l].name}
+            </a>
+          ))
+        }
+      </nav>
+      <p>{t.brand} · Santa Cruz de la Sierra, Bolivia · {t.madeBy} <a href="/">Leo Mogiano</a></p>
+    </footer>

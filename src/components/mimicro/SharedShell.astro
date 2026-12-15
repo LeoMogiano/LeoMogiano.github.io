@@ -215,7 +215,8 @@ const t = UI[lang];
     text-decoration: none;
   }
   /* Sin JS no se sabe la plataforma: queda el texto, no el botón. */
-  html:not([data-platform]) #get-app {
+  html:not([data-platform]) #get-app,
+  html:not([data-platform]) .share__foot--app {
     display: none;
   }
   /* En escritorio no hay una tienda que abrir: la tarjeta lleva una línea y las badges van debajo. */

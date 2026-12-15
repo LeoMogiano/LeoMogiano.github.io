@@ -14,7 +14,7 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'nod
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { chromeShot, toJpeg } from './lib/og-render.mjs';
+import { chromeShot, toJpeg, WHATSAPP_LIMIT } from './lib/og-render.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const VENDOR = join(ROOT, '.vendor-assets/mimicro');
@@ -23,14 +23,13 @@ const OUTDIR = join(ROOT, 'public/mimicro/l');
 const W = 1200;
 const H = 630;
 const BATCH = 10;
-const WHATSAPP_LIMIT = 300 * 1024;
 const TARGET = 60 * 1024;
 
 const lines = JSON.parse(readFileSync(LINES, 'utf8'));
 const template = readFileSync(join(VENDOR, 'line-og.html'), 'utf8');
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const card = (l) =>
-  `<section class="card"><div class="row"><div class="badge" style="background:${l.color};color:${l.ink}">${esc(l.number)}</div>` +
+  `<section class="card og-bg"><div class="row"><div class="badge" style="background:${l.color};color:${l.ink}">${esc(l.number)}</div>` +
   (l.suffix ? `<p class="suffix">${esc(l.suffix)}</p>` : '') +
   `</div><p class="brand"><img src="icon-1024.png" alt=""><span>Mi<b>Micro</b></span></p></section>`;
 

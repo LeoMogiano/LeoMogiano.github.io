@@ -2,19 +2,10 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
+<link rel="stylesheet" href="og-base.css">
 <style>
-  @font-face {
-    font-family: 'Montserrat';
-    src: url('../../public/fonts/montserrat-var.woff2') format('woff2-variations');
-    font-weight: 100 900;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { width: 1200px; height: 630px; overflow: hidden; }
   body {
-    font-family: 'Montserrat', sans-serif;
-    color: #18231D;
-    /* Plano #F6F8F5, con un leve tinte menta solo en los bordes. */
-    background: radial-gradient(circle farthest-corner at 50% 50%, #F6F8F5 0%, #F6F8F5 55%, #E6F2EA 100%);
     display: flex; align-items: center; justify-content: center;
   }
   .group { display: flex; flex-direction: column; align-items: center; }
@@ -29,7 +20,7 @@
   .wordmark .micro { color: #2F855A; }
 </style>
 </head>
-<body>
+<body class="og-bg">
   <div class="group">
     <img class="app-icon" src="icon-1024.png" alt="">
     <div class="wordmark">Mi<span class="micro">Micro</span></div>

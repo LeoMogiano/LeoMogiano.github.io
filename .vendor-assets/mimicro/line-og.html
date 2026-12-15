@@ -2,21 +2,14 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
+<link rel="stylesheet" href="og-base.css">
 <style>
-  @font-face {
-    font-family: 'Montserrat';
-    src: url('../../public/fonts/montserrat-var.woff2') format('woff2-variations');
-    font-weight: 100 900;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { width: 1200px; overflow: hidden; }
-  body { font-family: 'Montserrat', sans-serif; color: #18231D; }
-  /* Mismo fondo que og.html. Una franja de 1200x630 por línea: mimicro-lines-og.mjs las corta. */
+  /* Una franja de 1200x630 por línea: mimicro-lines-og.mjs las corta. */
   .card {
     position: relative; width: 1200px; height: 630px;
     display: flex; flex-direction: column; align-items: center; justify-content: center;
     padding: 0 60px;
-    background: radial-gradient(circle farthest-corner at 50% 50%, #F6F8F5 0%, #F6F8F5 55%, #E6F2EA 100%);
   }
   /* Insignia de la app (ADR 037): color de fondo y tinta vienen de lines.json. El sufijo va al lado; si no cabe, baja a otra línea. */
   .row { display: flex; align-items: center; justify-content: center; gap: 36px; max-width: 1080px; }

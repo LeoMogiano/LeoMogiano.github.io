@@ -17,28 +17,14 @@
  * WhatsApp descarta la miniatura por encima de 300 KB. El script falla si el
  * JPEG se pasa de ese límite, en vez de dejar que el enlace salga sin imagen.
  */
-import { mkdtempSync, rmSync, statSync } from 'node:fs';
-import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { chromeShot, toJpeg } from './lib/og-render.mjs';
+import { renderOg } from './lib/og-render.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const HTML = join(ROOT, '.vendor-assets/mimicro/og.html');
-const OUT = join(ROOT, 'public/mimicro/og.jpg');
-const W = 1200;
-const H = 630;
-const WHATSAPP_LIMIT = 300 * 1024;
 
-/* Chrome escribe el PNG en un directorio temporal propio: no ensucia el repo. */
-const tmp = mkdtempSync(join(tmpdir(), 'mimicro-og-'));
-const png = join(tmp, 'og.png');
-chromeShot(HTML, png, W, H, join(tmp, 'profile'));
-await toJpeg(png, OUT);
-rmSync(tmp, { recursive: true, force: true });
-
-const bytes = statSync(OUT).size;
-console.log(`public/mimicro/og.jpg  ${W}x${H}  ${(bytes / 1024).toFixed(1)} KB`);
-if (bytes >= WHATSAPP_LIMIT) {
-  throw new Error(`og.jpg pesa ${(bytes / 1024).toFixed(1)} KB: WhatsApp corta a 300 KB.`);
-}
+await renderOg({
+  html: join(ROOT, '.vendor-assets/mimicro/og.html'),
+  out: join(ROOT, 'public/mimicro/og.jpg'),
+  label: 'public/mimicro/og.jpg',
+});

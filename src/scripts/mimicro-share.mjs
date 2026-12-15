@@ -4,7 +4,7 @@
  */
 
 /* Controles C0/C1, formato bidi/invisible (U+200B–U+200F, U+202A–U+202E, U+2060–U+2069) y BOM. */
-const STRIP = /[\u0000-\u001f\u007f-\u009f​-‏‪-‮⁠-⁩﻿]/g;
+const STRIP = /[\u0000-\u001f\u007f-\u009f\u00ad\u061c\u200b-\u200f\u202a-\u202e\u2060-\u2069\ufeff]/g;
 const SEG = typeof Intl !== 'undefined' && Intl.Segmenter ? new Intl.Segmenter(undefined, { granularity: 'grapheme' }) : null;
 
 /** Etiqueta sin controles ni espacios sobrantes, de hasta 80 graphemes. Es texto: el llamador usa textContent. */

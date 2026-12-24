@@ -1,5 +1,5 @@
 {
-  "effective": "2026-10-30",
+  "effective": "2026-12-23",
   "intro": "<p>La presente informativa sulla privacy si applica all'app MyMicro per dispositivi mobili, unitamente a qualsiasi servizio correlato gestito da Leonardo Mogiano (collettivamente, l'«Applicazione»). Leonardo Mogiano è di seguito denominato il «Fornitore del Servizio».</p><p></p>",
   "sections": [
     {
@@ -25,7 +25,7 @@
     {
       "id": "location-information",
       "title": "Informazioni sulla posizione",
-      "html": "<p>L'Applicazione raccoglie la posizione del dispositivo per fornire funzionalità basate sulla posizione, migliorare l'Applicazione e supportare i servizi correlati.</p><ul><li>Servizi di geolocalizzazione: il Fornitore del Servizio può utilizzare i dati sulla posizione per fornire funzionalità o contenuti basati sulla posizione.</li><li>Analisi e miglioramenti: i dati aggregati sulla posizione possono aiutare il Fornitore del Servizio a comprendere le modalità di utilizzo e a migliorare le prestazioni.</li><li>Servizi di terze parti: i dati sulla posizione possono essere condivisi con servizi di terze parti utilizzati a supporto delle funzionalità dell'Applicazione, nel rispetto della presente informativa sulla privacy e della legge applicabile.</li></ul><p></p>"
+      "html": "<p>L'Applicazione raccoglie la posizione del dispositivo per fornire funzionalità basate sulla posizione, migliorare l'Applicazione e supportare i servizi correlati.</p><ul><li>Servizi di geolocalizzazione: il Fornitore del Servizio può utilizzare i dati sulla posizione per fornire funzionalità o contenuti basati sulla posizione.</li><li>Analisi e miglioramenti: i dati aggregati sulla posizione possono aiutare il Fornitore del Servizio a comprendere le modalità di utilizzo e a migliorare le prestazioni.</li><li>Servizi di terze parti: i dati sulla posizione possono essere condivisi con servizi di terze parti utilizzati a supporto delle funzionalità dell'Applicazione, nel rispetto della presente informativa sulla privacy e della legge applicabile.</li><li>Nomi delle strade: quando scegli un punto sulla mappa, l'Applicazione invia solo le coordinate di quel punto a Mapbox per mostrare il nome della strada più vicina. La tua identità non viene inviata.</li></ul><p></p>"
     },
     {
       "id": "your-rights",

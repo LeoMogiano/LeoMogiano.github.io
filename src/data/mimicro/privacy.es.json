@@ -1,5 +1,5 @@
 {
-  "effective": "2026-10-30",
+  "effective": "2026-12-23",
   "intro": "<p>Esta política de privacidad se aplica a la aplicación MiMicro para dispositivos móviles, junto con cualquier servicio relacionado operado por Leonardo Mogiano (en conjunto, la \"Aplicación\"). En adelante, Leonardo Mogiano será denominado el \"Proveedor del Servicio\".</p><p></p>",
   "sections": [
     {
@@ -25,7 +25,7 @@
     {
       "id": "location-information",
       "title": "Información de ubicación",
-      "html": "<p>La Aplicación recopila la ubicación de su dispositivo para ofrecer funciones basadas en la ubicación, mejorar la Aplicación y respaldar servicios relacionados.</p><ul><li>Servicios de geolocalización: El Proveedor del Servicio puede utilizar los datos de ubicación para ofrecer funciones o contenidos basados en la ubicación.</li><li>Analítica y mejoras: Los datos de ubicación agregados pueden ayudar al Proveedor del Servicio a comprender los patrones de uso y mejorar el rendimiento.</li><li>Servicios de terceros: Los datos de ubicación pueden compartirse con servicios de terceros utilizados para respaldar la funcionalidad de la Aplicación, con sujeción a esta política de privacidad y a la legislación aplicable.</li></ul><p></p>"
+      "html": "<p>La Aplicación recopila la ubicación de su dispositivo para ofrecer funciones basadas en la ubicación, mejorar la Aplicación y respaldar servicios relacionados.</p><ul><li>Servicios de geolocalización: El Proveedor del Servicio puede utilizar los datos de ubicación para ofrecer funciones o contenidos basados en la ubicación.</li><li>Analítica y mejoras: Los datos de ubicación agregados pueden ayudar al Proveedor del Servicio a comprender los patrones de uso y mejorar el rendimiento.</li><li>Servicios de terceros: Los datos de ubicación pueden compartirse con servicios de terceros utilizados para respaldar la funcionalidad de la Aplicación, con sujeción a esta política de privacidad y a la legislación aplicable.</li><li>Nombre de la calle: cuando usted elige un punto en el mapa, la Aplicación envía solo la coordenada de ese punto a Mapbox para mostrar el nombre de la calle más cercana. No se envía su identidad.</li></ul><p></p>"
     },
     {
       "id": "your-rights",

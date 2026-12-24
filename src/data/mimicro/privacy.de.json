@@ -1,5 +1,5 @@
 {
-  "effective": "2026-10-30",
+  "effective": "2026-12-23",
   "intro": "<p>Diese Datenschutzerklärung gilt für die MyMicro-App für Mobilgeräte sowie für alle damit verbundenen Dienste, die von Leonardo Mogiano betrieben werden (zusammen die „Anwendung“). Leonardo Mogiano wird im Folgenden als „Dienstanbieter“ bezeichnet.</p><p></p>",
   "sections": [
     {
@@ -25,7 +25,7 @@
     {
       "id": "location-information",
       "title": "Standortinformationen",
-      "html": "<p>Die Anwendung erhebt den Standort Ihres Geräts, um standortbezogene Funktionen bereitzustellen, die Anwendung zu verbessern und damit verbundene Dienste zu unterstützen.</p><ul><li>Geolokalisierungsdienste: Der Dienstanbieter kann Standortdaten verwenden, um standortbezogene Funktionen oder Inhalte bereitzustellen.</li><li>Analysen und Verbesserungen: Aggregierte Standortdaten können dem Dienstanbieter helfen, Nutzungsmuster zu verstehen und die Leistung zu verbessern.</li><li>Dienste Dritter: Standortdaten können mit Diensten Dritter geteilt werden, die zur Unterstützung der Funktionen der Anwendung eingesetzt werden, vorbehaltlich dieser Datenschutzerklärung und des geltenden Rechts.</li></ul><p></p>"
+      "html": "<p>Die Anwendung erhebt den Standort Ihres Geräts, um standortbezogene Funktionen bereitzustellen, die Anwendung zu verbessern und damit verbundene Dienste zu unterstützen.</p><ul><li>Geolokalisierungsdienste: Der Dienstanbieter kann Standortdaten verwenden, um standortbezogene Funktionen oder Inhalte bereitzustellen.</li><li>Analysen und Verbesserungen: Aggregierte Standortdaten können dem Dienstanbieter helfen, Nutzungsmuster zu verstehen und die Leistung zu verbessern.</li><li>Dienste Dritter: Standortdaten können mit Diensten Dritter geteilt werden, die zur Unterstützung der Funktionen der Anwendung eingesetzt werden, vorbehaltlich dieser Datenschutzerklärung und des geltenden Rechts.</li><li>Straßennamen: Wenn Sie einen Punkt auf der Karte auswählen, sendet die Anwendung nur die Koordinaten dieses Punkts an Mapbox, um den Namen der nächsten Straße anzuzeigen. Ihre Identität wird nicht übermittelt.</li></ul><p></p>"
     },
     {
       "id": "your-rights",

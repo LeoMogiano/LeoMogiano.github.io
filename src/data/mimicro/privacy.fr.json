@@ -1,5 +1,5 @@
 {
-  "effective": "2026-10-30",
+  "effective": "2026-12-23",
   "intro": "<p>La présente politique de confidentialité s’applique à l’application MyMicro pour appareils mobiles, ainsi qu’à tout service connexe exploité par Leonardo Mogiano (collectivement, l’« Application »). Leonardo Mogiano est ci-après dénommé le « Prestataire de services ».</p><p></p>",
   "sections": [
     {
@@ -25,7 +25,7 @@
     {
       "id": "location-information",
       "title": "Données de localisation",
-      "html": "<p>L’Application collecte la localisation de votre appareil afin de fournir des fonctionnalités fondées sur la localisation, d’améliorer l’Application et de prendre en charge les services connexes.</p><ul><li>Services de géolocalisation : le Prestataire de services peut utiliser les données de localisation pour fournir des fonctionnalités ou du contenu fondés sur la localisation.</li><li>Analyses et améliorations : des données de localisation agrégées peuvent aider le Prestataire de services à comprendre les habitudes d’utilisation et à améliorer les performances.</li><li>Services tiers : les données de localisation peuvent être partagées avec des services tiers utilisés pour assurer le fonctionnement de l’Application, sous réserve de la présente politique de confidentialité et de la loi applicable.</li></ul><p></p>"
+      "html": "<p>L’Application collecte la localisation de votre appareil afin de fournir des fonctionnalités fondées sur la localisation, d’améliorer l’Application et de prendre en charge les services connexes.</p><ul><li>Services de géolocalisation : le Prestataire de services peut utiliser les données de localisation pour fournir des fonctionnalités ou du contenu fondés sur la localisation.</li><li>Analyses et améliorations : des données de localisation agrégées peuvent aider le Prestataire de services à comprendre les habitudes d’utilisation et à améliorer les performances.</li><li>Services tiers : les données de localisation peuvent être partagées avec des services tiers utilisés pour assurer le fonctionnement de l’Application, sous réserve de la présente politique de confidentialité et de la loi applicable.</li><li>Noms de rues : lorsque vous choisissez un point sur la carte, l'Application envoie uniquement les coordonnées de ce point à Mapbox pour afficher le nom de la rue la plus proche. Votre identité n'est pas transmise.</li></ul><p></p>"
     },
     {
       "id": "your-rights",

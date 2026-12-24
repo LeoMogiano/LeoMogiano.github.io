@@ -1,5 +1,5 @@
 {
-  "effective": "2026-10-30",
+  "effective": "2026-12-23",
   "intro": "<p>Esta política de privacidade aplica-se ao aplicativo MyMicro para dispositivos móveis, bem como a quaisquer serviços relacionados operados por Leonardo Mogiano (coletivamente, o \"Aplicativo\"). Leonardo Mogiano é doravante denominado o \"Prestador de Serviços\".</p><p></p>",
   "sections": [
     {
@@ -25,7 +25,7 @@
     {
       "id": "location-information",
       "title": "Informações de Localização",
-      "html": "<p>O Aplicativo coleta a localização do seu dispositivo para oferecer recursos baseados em localização, aprimorar o Aplicativo e dar suporte a serviços relacionados.</p><ul><li>Serviços de Geolocalização: O Prestador de Serviços pode utilizar dados de localização para oferecer recursos ou conteúdos baseados em localização.</li><li>Análises e Melhorias: Dados de localização agregados podem ajudar o Prestador de Serviços a compreender padrões de uso e a melhorar o desempenho.</li><li>Serviços de Terceiros: Os dados de localização podem ser compartilhados com serviços de terceiros utilizados para dar suporte às funcionalidades do Aplicativo, observados esta política de privacidade e a legislação aplicável.</li></ul><p></p>"
+      "html": "<p>O Aplicativo coleta a localização do seu dispositivo para oferecer recursos baseados em localização, aprimorar o Aplicativo e dar suporte a serviços relacionados.</p><ul><li>Serviços de Geolocalização: O Prestador de Serviços pode utilizar dados de localização para oferecer recursos ou conteúdos baseados em localização.</li><li>Análises e Melhorias: Dados de localização agregados podem ajudar o Prestador de Serviços a compreender padrões de uso e a melhorar o desempenho.</li><li>Serviços de Terceiros: Os dados de localização podem ser compartilhados com serviços de terceiros utilizados para dar suporte às funcionalidades do Aplicativo, observados esta política de privacidade e a legislação aplicável.</li><li>Nomes de ruas: quando você escolhe um ponto no mapa, o Aplicativo envia apenas as coordenadas desse ponto ao Mapbox para mostrar o nome da rua mais próxima. Sua identidade não é enviada.</li></ul><p></p>"
     },
     {
       "id": "your-rights",

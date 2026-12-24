@@ -67,3 +67,6 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v5
+        # deploy-pages (última versión) usa punycode internamente; el aviso es de upstream.
+        env:
+          NODE_OPTIONS: --no-deprecation

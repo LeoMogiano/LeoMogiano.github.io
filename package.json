@@ -10,19 +10,19 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "check": "astro check",
+    "check": "astro sync && tsc --noEmit --runExternalCode",
     "assets": "node scripts/extract-assets.mjs && node scripts/prepare-assets.mjs",
     "fonts": "node scripts/subset-fonts.mjs",
     "test": "astro build && node --test 'tests/*.test.mjs'"
   },
   "dependencies": {
-    "astro": "^7.3.5"
+    "astro": "^7.5.3"
   },
   "devDependencies": {
-    "@astrojs/check": "^0.9.4",
-    "@types/node": "^26.6.4",
-    "sharp": "^0.35.5",
-    "subset-font": "^2.9.0",
-    "typescript": "^6.0.3"
+    "@astrojs/ts-content-mapper": "^0.2.1",
+    "@types/node": "^26.6.12",
+    "sharp": "^0.35.6",
+    "subset-font": "^2.10.0",
+    "typescript": "^7.1.2"
   }
 }

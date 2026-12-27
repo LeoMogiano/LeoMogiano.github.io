@@ -1,5 +1,5 @@
 {
-  "effective": "2026-12-23",
+  "effective": "2026-12-26",
   "intro": "<p>Diese Datenschutzerklärung gilt für die MyMicro-App für Mobilgeräte sowie für alle damit verbundenen Dienste, die von Leonardo Mogiano betrieben werden (zusammen die „Anwendung“). Leonardo Mogiano wird im Folgenden als „Dienstanbieter“ bezeichnet.</p><p></p>",
   "sections": [
     {
@@ -25,7 +25,12 @@
     {
       "id": "location-information",
       "title": "Standortinformationen",
-      "html": "<p>Die Anwendung erhebt den Standort Ihres Geräts, um standortbezogene Funktionen bereitzustellen, die Anwendung zu verbessern und damit verbundene Dienste zu unterstützen.</p><ul><li>Geolokalisierungsdienste: Der Dienstanbieter kann Standortdaten verwenden, um standortbezogene Funktionen oder Inhalte bereitzustellen.</li><li>Analysen und Verbesserungen: Aggregierte Standortdaten können dem Dienstanbieter helfen, Nutzungsmuster zu verstehen und die Leistung zu verbessern.</li><li>Dienste Dritter: Standortdaten können mit Diensten Dritter geteilt werden, die zur Unterstützung der Funktionen der Anwendung eingesetzt werden, vorbehaltlich dieser Datenschutzerklärung und des geltenden Rechts.</li><li>Straßennamen: Wenn Sie einen Punkt auf der Karte auswählen, sendet die Anwendung nur die Koordinaten dieses Punkts an Mapbox, um den Namen der nächsten Straße anzuzeigen. Ihre Identität wird nicht übermittelt.</li></ul><p></p>"
+      "html": "<p>Die Anwendung erhebt den Standort Ihres Geräts, um standortbezogene Funktionen bereitzustellen, die Anwendung zu verbessern und damit verbundene Dienste zu unterstützen.</p><ul><li>Geolokalisierungsdienste: Der Dienstanbieter kann Standortdaten verwenden, um standortbezogene Funktionen oder Inhalte bereitzustellen.</li><li>Analysen und Verbesserungen: Aggregierte Standortdaten können dem Dienstanbieter helfen, Nutzungsmuster zu verstehen und die Leistung zu verbessern.</li><li>Dienste Dritter: Standortdaten können mit Diensten Dritter geteilt werden, die zur Unterstützung der Funktionen der Anwendung eingesetzt werden, vorbehaltlich dieser Datenschutzerklärung und des geltenden Rechts.</li><li>Straßennamen: Wenn Sie einen Punkt auf der Karte auswählen, fragt die Anwendung zuerst den Ortsnamen beim Geocodierungsdienst Ihres Geräts ab (Apple auf dem iPhone, Google auf Android). Nur wenn dieser Dienst keinen Namen liefert, sendet die Anwendung ausschließlich die Koordinaten dieses Punkts an Mapbox, um den Namen der nächsten Straße anzuzeigen. Ihre Identität wird nicht übermittelt.</li></ul><p></p>"
+    },
+    {
+      "id": "support-messages",
+      "title": "Support-Nachrichten",
+      "html": "<p>Wenn Sie den Support kontaktieren oder ein Problem melden (zum Beispiel eine Linie oder einen Ort, den Sie nicht finden), öffnet die Anwendung WhatsApp mit einer bereits vorformulierten Nachricht. Diese Nachricht kann Folgendes enthalten: den Grund der Meldung oder den gesuchten Text, die Linie und ihre Fahrtrichtung, die Version der Anwendung und des Betriebssystems sowie – nur wenn Sie die Standortberechtigung erteilt haben – die Koordinaten Ihres letzten bekannten Standorts (ungefähr, wenn Sie nur den ungefähren Standort erlaubt haben) mit einem Kartenlink.</p><p>Sie können die Nachricht vor dem Senden prüfen und bearbeiten; die Anwendung sendet nichts in Ihrem Namen. Die Nachrichten gehen an das WhatsApp-Supportkonto des Dienstanbieters und werden nur verwendet, um Ihre Anfrage zu bearbeiten und die Anwendung zu verbessern. Für WhatsApp gilt dessen eigene Datenschutzrichtlinie.</p>"
     },
     {
       "id": "your-rights",

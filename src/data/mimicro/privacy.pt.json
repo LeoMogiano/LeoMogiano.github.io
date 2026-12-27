@@ -1,5 +1,5 @@
 {
-  "effective": "2026-12-23",
+  "effective": "2026-12-26",
   "intro": "<p>Esta política de privacidade aplica-se ao aplicativo MyMicro para dispositivos móveis, bem como a quaisquer serviços relacionados operados por Leonardo Mogiano (coletivamente, o \"Aplicativo\"). Leonardo Mogiano é doravante denominado o \"Prestador de Serviços\".</p><p></p>",
   "sections": [
     {
@@ -25,7 +25,12 @@
     {
       "id": "location-information",
       "title": "Informações de Localização",
-      "html": "<p>O Aplicativo coleta a localização do seu dispositivo para oferecer recursos baseados em localização, aprimorar o Aplicativo e dar suporte a serviços relacionados.</p><ul><li>Serviços de Geolocalização: O Prestador de Serviços pode utilizar dados de localização para oferecer recursos ou conteúdos baseados em localização.</li><li>Análises e Melhorias: Dados de localização agregados podem ajudar o Prestador de Serviços a compreender padrões de uso e a melhorar o desempenho.</li><li>Serviços de Terceiros: Os dados de localização podem ser compartilhados com serviços de terceiros utilizados para dar suporte às funcionalidades do Aplicativo, observados esta política de privacidade e a legislação aplicável.</li><li>Nomes de ruas: quando você escolhe um ponto no mapa, o Aplicativo envia apenas as coordenadas desse ponto ao Mapbox para mostrar o nome da rua mais próxima. Sua identidade não é enviada.</li></ul><p></p>"
+      "html": "<p>O Aplicativo coleta a localização do seu dispositivo para oferecer recursos baseados em localização, aprimorar o Aplicativo e dar suporte a serviços relacionados.</p><ul><li>Serviços de Geolocalização: O Prestador de Serviços pode utilizar dados de localização para oferecer recursos ou conteúdos baseados em localização.</li><li>Análises e Melhorias: Dados de localização agregados podem ajudar o Prestador de Serviços a compreender padrões de uso e a melhorar o desempenho.</li><li>Serviços de Terceiros: Os dados de localização podem ser compartilhados com serviços de terceiros utilizados para dar suporte às funcionalidades do Aplicativo, observados esta política de privacidade e a legislação aplicável.</li><li>Nomes de ruas: quando você escolhe um ponto no mapa, o Aplicativo primeiro solicita o nome do local ao serviço de geocodificação do seu dispositivo (Apple no iPhone, Google no Android). Somente se esse serviço não fornecer o nome, o Aplicativo envia apenas as coordenadas desse ponto ao Mapbox para mostrar o nome da rua mais próxima. Sua identidade não é enviada.</li></ul><p></p>"
+    },
+    {
+      "id": "support-messages",
+      "title": "Mensagens de suporte",
+      "html": "<p>Se você escolher entrar em contato com o suporte ou relatar um problema (por exemplo, uma linha ou um local que não encontra), o Aplicativo abre o WhatsApp com uma mensagem já escrita. Essa mensagem pode incluir: o motivo do relato ou o texto pesquisado, a linha e seu sentido, a versão do Aplicativo e do sistema operacional e, somente se você tiver concedido a permissão de localização, as coordenadas da sua última localização conhecida (aproximadas, se você tiver permitido apenas a localização aproximada) com um link de mapa.</p><p>Você pode revisar e editar a mensagem antes de enviá-la; o Aplicativo não envia nada por conta própria. As mensagens chegam à conta de WhatsApp de suporte do Prestador de Serviços e são usadas somente para atender sua solicitação e melhorar o Aplicativo. O WhatsApp é regido pela própria política de privacidade.</p>"
     },
     {
       "id": "your-rights",

@@ -1,5 +1,5 @@
 {
-  "effective": "2026-12-23",
+  "effective": "2026-12-26",
   "intro": "<p>La presente informativa sulla privacy si applica all'app MyMicro per dispositivi mobili, unitamente a qualsiasi servizio correlato gestito da Leonardo Mogiano (collettivamente, l'«Applicazione»). Leonardo Mogiano è di seguito denominato il «Fornitore del Servizio».</p><p></p>",
   "sections": [
     {
@@ -25,7 +25,12 @@
     {
       "id": "location-information",
       "title": "Informazioni sulla posizione",
-      "html": "<p>L'Applicazione raccoglie la posizione del dispositivo per fornire funzionalità basate sulla posizione, migliorare l'Applicazione e supportare i servizi correlati.</p><ul><li>Servizi di geolocalizzazione: il Fornitore del Servizio può utilizzare i dati sulla posizione per fornire funzionalità o contenuti basati sulla posizione.</li><li>Analisi e miglioramenti: i dati aggregati sulla posizione possono aiutare il Fornitore del Servizio a comprendere le modalità di utilizzo e a migliorare le prestazioni.</li><li>Servizi di terze parti: i dati sulla posizione possono essere condivisi con servizi di terze parti utilizzati a supporto delle funzionalità dell'Applicazione, nel rispetto della presente informativa sulla privacy e della legge applicabile.</li><li>Nomi delle strade: quando scegli un punto sulla mappa, l'Applicazione invia solo le coordinate di quel punto a Mapbox per mostrare il nome della strada più vicina. La tua identità non viene inviata.</li></ul><p></p>"
+      "html": "<p>L'Applicazione raccoglie la posizione del dispositivo per fornire funzionalità basate sulla posizione, migliorare l'Applicazione e supportare i servizi correlati.</p><ul><li>Servizi di geolocalizzazione: il Fornitore del Servizio può utilizzare i dati sulla posizione per fornire funzionalità o contenuti basati sulla posizione.</li><li>Analisi e miglioramenti: i dati aggregati sulla posizione possono aiutare il Fornitore del Servizio a comprendere le modalità di utilizzo e a migliorare le prestazioni.</li><li>Servizi di terze parti: i dati sulla posizione possono essere condivisi con servizi di terze parti utilizzati a supporto delle funzionalità dell'Applicazione, nel rispetto della presente informativa sulla privacy e della legge applicabile.</li><li>Nomi delle strade: quando scegli un punto sulla mappa, l'Applicazione chiede prima il nome del luogo al servizio di geocodifica del tuo dispositivo (Apple su iPhone, Google su Android). Solo se quel servizio non lo fornisce, l'Applicazione invia soltanto le coordinate di quel punto a Mapbox per mostrare il nome della strada più vicina. La tua identità non viene inviata.</li></ul><p></p>"
+    },
+    {
+      "id": "support-messages",
+      "title": "Messaggi di supporto",
+      "html": "<p>Se scegli di contattare l'assistenza o di segnalare un problema (ad esempio una linea o un luogo che non riesci a trovare), l'Applicazione apre WhatsApp con un messaggio già scritto. Il messaggio può includere: il motivo della segnalazione o il testo che hai cercato, la linea e il suo senso di marcia, la versione dell'Applicazione e del sistema operativo e, solo se hai concesso l'autorizzazione alla posizione, le coordinate dell'ultima posizione nota (approssimative se hai autorizzato solo la posizione approssimativa) con un link alla mappa.</p><p>Puoi rivedere e modificare il messaggio prima di inviarlo; l'Applicazione non invia nulla per tuo conto. I messaggi arrivano all'account WhatsApp di assistenza del Fornitore del Servizio e vengono usati solo per gestire la tua richiesta e migliorare l'Applicazione. WhatsApp è regolato dalla propria informativa sulla privacy.</p>"
     },
     {
       "id": "your-rights",

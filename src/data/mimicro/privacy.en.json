@@ -1,5 +1,5 @@
 {
-  "effective": "2026-12-23",
+  "effective": "2026-12-26",
   "intro": "<p>This privacy policy applies to the MyMicro app for mobile devices, together with any related services operated by Leonardo Mogiano (collectively, the \"Application\"). Leonardo Mogiano is hereby referred to as the \"Service Provider\".</p><p></p>",
   "sections": [
     {
@@ -25,7 +25,12 @@
     {
       "id": "location-information",
       "title": "Location Information",
-      "html": "<p>The Application collects your device's location to provide location-based features, improve the Application, and support related services.</p><ul><li>Geolocation Services: The Service Provider may use location data to provide location-based features or content.</li><li>Analytics and Improvements: Aggregated location data may help the Service Provider understand usage patterns and improve performance.</li><li>Third-Party Services: Location data may be shared with third-party services used to support Application functionality, subject to this privacy policy and applicable law.</li><li>Street names: when you pick a point on the map, the Application sends only that point's coordinates to Mapbox to show the nearest street name. Your identity is not sent.</li></ul><p></p>"
+      "html": "<p>The Application collects your device's location to provide location-based features, improve the Application, and support related services.</p><ul><li>Geolocation Services: The Service Provider may use location data to provide location-based features or content.</li><li>Analytics and Improvements: Aggregated location data may help the Service Provider understand usage patterns and improve performance.</li><li>Third-Party Services: Location data may be shared with third-party services used to support Application functionality, subject to this privacy policy and applicable law.</li><li>Street names: when you pick a point on the map, the Application first requests the place name from your device's geocoding service (Apple on iPhone, Google on Android). Only if that service cannot provide it does the Application send just that point's coordinates to Mapbox to show the nearest street name. Your identity is not sent.</li></ul><p></p>"
+    },
+    {
+      "id": "support-messages",
+      "title": "Support messages",
+      "html": "<p>If you choose to contact support or report a problem (for example, a line or a place you cannot find), the Application opens WhatsApp with a pre-written message. That message may include: the reason for the report or the text you searched for, the line and its direction, the version of the Application and of the operating system and, only if you granted location permission, the coordinates of your last known location (approximate if you only allowed approximate location) with a map link.</p><p>You can review and edit the message before sending it; the Application does not send anything on your behalf. Messages go to the Service Provider's support WhatsApp account and are used only to handle your request and improve the Application. WhatsApp is governed by its own privacy policy.</p>"
     },
     {
       "id": "your-rights",

@@ -1,5 +1,5 @@
 {
-  "effective": "2026-12-26",
+  "effective": "2026-12-29",
   "intro": "<p>La presente informativa sulla privacy si applica all'app MyMicro per dispositivi mobili, unitamente a qualsiasi servizio correlato gestito da Leonardo Mogiano (collettivamente, l'«Applicazione»). Leonardo Mogiano è di seguito denominato il «Fornitore del Servizio».</p><p></p>",
   "sections": [
     {
@@ -30,7 +30,7 @@
     {
       "id": "support-messages",
       "title": "Messaggi di supporto",
-      "html": "<p>Se scegli di contattare l'assistenza o di segnalare un problema (ad esempio una linea o un luogo che non riesci a trovare), l'Applicazione apre WhatsApp con un messaggio già scritto. Il messaggio può includere: il motivo della segnalazione o il testo che hai cercato, la linea e il suo senso di marcia, la versione dell'Applicazione e del sistema operativo e, solo se hai concesso l'autorizzazione alla posizione, le coordinate dell'ultima posizione nota (approssimative se hai autorizzato solo la posizione approssimativa) con un link alla mappa.</p><p>Puoi rivedere e modificare il messaggio prima di inviarlo; l'Applicazione non invia nulla per tuo conto. I messaggi arrivano all'account WhatsApp di assistenza del Fornitore del Servizio e vengono usati solo per gestire la tua richiesta e migliorare l'Applicazione. WhatsApp è regolato dalla propria informativa sulla privacy.</p>"
+      "html": "<p>Se scegli di contattare l'assistenza o di segnalare un problema (ad esempio una linea o un luogo che non riesci a trovare), l'Applicazione apre WhatsApp con un messaggio già scritto. Il messaggio può includere: il motivo della segnalazione o il testo che hai cercato, la linea e il suo senso di marcia, la versione dell'Applicazione e del sistema operativo e, solo se hai concesso l'autorizzazione alla posizione, le coordinate dell'ultima posizione nota (approssimative se hai autorizzato solo la posizione approssimativa) con un link alla mappa.</p><p>Puoi rivedere e modificare il messaggio prima di inviarlo; l'Applicazione non invia nulla per tuo conto. I messaggi arrivano all'account WhatsApp di assistenza del Fornitore del Servizio e vengono usati solo per gestire la tua richiesta e migliorare l'Applicazione. WhatsApp è regolato dalla propria informativa sulla privacy.</p><p>Se presenti un reclamo su un autobus, il messaggio si apre per un numero WhatsApp del Consiglio comunale, non del Fornitore del Servizio. Include la linea e il suo senso di marcia e non include la tua posizione.</p>"
     },
     {
       "id": "your-rights",

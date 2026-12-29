@@ -1,5 +1,5 @@
 {
-  "effective": "2026-12-26",
+  "effective": "2026-12-29",
   "intro": "<p>Esta política de privacidad se aplica a la aplicación MiMicro para dispositivos móviles, junto con cualquier servicio relacionado operado por Leonardo Mogiano (en conjunto, la \"Aplicación\"). En adelante, Leonardo Mogiano será denominado el \"Proveedor del Servicio\".</p><p></p>",
   "sections": [
     {
@@ -30,7 +30,7 @@
     {
       "id": "support-messages",
       "title": "Mensajes de soporte",
-      "html": "<p>Si usted elige contactar al soporte o reportar un problema (por ejemplo, una línea o un lugar que no encuentra), la Aplicación abre WhatsApp con un mensaje ya escrito. Ese mensaje puede incluir: el motivo del reporte o el texto que buscó, la línea y su sentido, la versión de la Aplicación y del sistema operativo y, solo si usted concedió el permiso de ubicación, las coordenadas de su última ubicación conocida (aproximadas si solo permitió la ubicación aproximada) con un enlace de mapa.</p><p>Usted puede revisar y editar el mensaje antes de enviarlo; la Aplicación no envía nada por su cuenta. Los mensajes llegan a la cuenta de WhatsApp de soporte del Proveedor del Servicio y se usan solo para atender su consulta y mejorar la Aplicación. WhatsApp se rige por su propia política de privacidad.</p>"
+      "html": "<p>Si usted elige contactar al soporte o reportar un problema (por ejemplo, una línea o un lugar que no encuentra), la Aplicación abre WhatsApp con un mensaje ya escrito. Ese mensaje puede incluir: el motivo del reporte o el texto que buscó, la línea y su sentido, la versión de la Aplicación y del sistema operativo y, solo si usted concedió el permiso de ubicación, las coordenadas de su última ubicación conocida (aproximadas si solo permitió la ubicación aproximada) con un enlace de mapa.</p><p>Usted puede revisar y editar el mensaje antes de enviarlo; la Aplicación no envía nada por su cuenta. Los mensajes llegan a la cuenta de WhatsApp de soporte del Proveedor del Servicio y se usan solo para atender su consulta y mejorar la Aplicación. WhatsApp se rige por su propia política de privacidad.</p><p>Si usted denuncia un micro, el mensaje se abre para un número de WhatsApp del Concejo Municipal, no del Proveedor del Servicio. Incluye la línea y su sentido, y no incluye su ubicación.</p>"
     },
     {
       "id": "your-rights",

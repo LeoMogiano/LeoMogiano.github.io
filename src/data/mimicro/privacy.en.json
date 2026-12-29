@@ -1,5 +1,5 @@
 {
-  "effective": "2026-12-26",
+  "effective": "2026-12-29",
   "intro": "<p>This privacy policy applies to the MyMicro app for mobile devices, together with any related services operated by Leonardo Mogiano (collectively, the \"Application\"). Leonardo Mogiano is hereby referred to as the \"Service Provider\".</p><p></p>",
   "sections": [
     {
@@ -30,7 +30,7 @@
     {
       "id": "support-messages",
       "title": "Support messages",
-      "html": "<p>If you choose to contact support or report a problem (for example, a line or a place you cannot find), the Application opens WhatsApp with a pre-written message. That message may include: the reason for the report or the text you searched for, the line and its direction, the version of the Application and of the operating system and, only if you granted location permission, the coordinates of your last known location (approximate if you only allowed approximate location) with a map link.</p><p>You can review and edit the message before sending it; the Application does not send anything on your behalf. Messages go to the Service Provider's support WhatsApp account and are used only to handle your request and improve the Application. WhatsApp is governed by its own privacy policy.</p>"
+      "html": "<p>If you choose to contact support or report a problem (for example, a line or a place you cannot find), the Application opens WhatsApp with a pre-written message. That message may include: the reason for the report or the text you searched for, the line and its direction, the version of the Application and of the operating system and, only if you granted location permission, the coordinates of your last known location (approximate if you only allowed approximate location) with a map link.</p><p>You can review and edit the message before sending it; the Application does not send anything on your behalf. Messages go to the Service Provider's support WhatsApp account and are used only to handle your request and improve the Application. WhatsApp is governed by its own privacy policy.</p><p>If you file a complaint about a bus, the message opens for a WhatsApp number of the City Council, not of the Service Provider. It includes the line and its direction, and it does not include your location.</p>"
     },
     {
       "id": "your-rights",

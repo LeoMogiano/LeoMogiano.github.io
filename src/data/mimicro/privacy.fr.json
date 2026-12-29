@@ -1,5 +1,5 @@
 {
-  "effective": "2026-12-26",
+  "effective": "2026-12-29",
   "intro": "<p>La présente politique de confidentialité s’applique à l’application MyMicro pour appareils mobiles, ainsi qu’à tout service connexe exploité par Leonardo Mogiano (collectivement, l’« Application »). Leonardo Mogiano est ci-après dénommé le « Prestataire de services ».</p><p></p>",
   "sections": [
     {
@@ -30,7 +30,7 @@
     {
       "id": "support-messages",
       "title": "Messages d'assistance",
-      "html": "<p>Si vous choisissez de contacter l'assistance ou de signaler un problème (par exemple, une ligne ou un lieu introuvable), l'Application ouvre WhatsApp avec un message déjà rédigé. Ce message peut inclure : le motif du signalement ou le texte que vous avez recherché, la ligne et son sens de circulation, la version de l'Application et du système d'exploitation et, uniquement si vous avez accordé l'autorisation de localisation, les coordonnées de votre dernière position connue (approximatives si vous n'avez autorisé que la localisation approximative) accompagnées d'un lien vers une carte.</p><p>Vous pouvez relire et modifier le message avant de l'envoyer ; l'Application n'envoie rien à votre place. Les messages arrivent sur le compte WhatsApp d'assistance du Prestataire de services et ne sont utilisés que pour traiter votre demande et améliorer l'Application. WhatsApp est régi par sa propre politique de confidentialité.</p>"
+      "html": "<p>Si vous choisissez de contacter l'assistance ou de signaler un problème (par exemple, une ligne ou un lieu introuvable), l'Application ouvre WhatsApp avec un message déjà rédigé. Ce message peut inclure : le motif du signalement ou le texte que vous avez recherché, la ligne et son sens de circulation, la version de l'Application et du système d'exploitation et, uniquement si vous avez accordé l'autorisation de localisation, les coordonnées de votre dernière position connue (approximatives si vous n'avez autorisé que la localisation approximative) accompagnées d'un lien vers une carte.</p><p>Vous pouvez relire et modifier le message avant de l'envoyer ; l'Application n'envoie rien à votre place. Les messages arrivent sur le compte WhatsApp d'assistance du Prestataire de services et ne sont utilisés que pour traiter votre demande et améliorer l'Application. WhatsApp est régi par sa propre politique de confidentialité.</p><p>Si vous déposez une plainte concernant un bus, le message s'ouvre pour un numéro WhatsApp du Conseil municipal, et non du Prestataire de services. Il inclut la ligne et son sens de circulation, et n'inclut pas votre position.</p>"
     },
     {
       "id": "your-rights",

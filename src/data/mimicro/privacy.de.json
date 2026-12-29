@@ -1,5 +1,5 @@
 {
-  "effective": "2026-12-26",
+  "effective": "2026-12-29",
   "intro": "<p>Diese Datenschutzerklärung gilt für die MyMicro-App für Mobilgeräte sowie für alle damit verbundenen Dienste, die von Leonardo Mogiano betrieben werden (zusammen die „Anwendung“). Leonardo Mogiano wird im Folgenden als „Dienstanbieter“ bezeichnet.</p><p></p>",
   "sections": [
     {
@@ -30,7 +30,7 @@
     {
       "id": "support-messages",
       "title": "Support-Nachrichten",
-      "html": "<p>Wenn Sie den Support kontaktieren oder ein Problem melden (zum Beispiel eine Linie oder einen Ort, den Sie nicht finden), öffnet die Anwendung WhatsApp mit einer bereits vorformulierten Nachricht. Diese Nachricht kann Folgendes enthalten: den Grund der Meldung oder den gesuchten Text, die Linie und ihre Fahrtrichtung, die Version der Anwendung und des Betriebssystems sowie – nur wenn Sie die Standortberechtigung erteilt haben – die Koordinaten Ihres letzten bekannten Standorts (ungefähr, wenn Sie nur den ungefähren Standort erlaubt haben) mit einem Kartenlink.</p><p>Sie können die Nachricht vor dem Senden prüfen und bearbeiten; die Anwendung sendet nichts in Ihrem Namen. Die Nachrichten gehen an das WhatsApp-Supportkonto des Dienstanbieters und werden nur verwendet, um Ihre Anfrage zu bearbeiten und die Anwendung zu verbessern. Für WhatsApp gilt dessen eigene Datenschutzrichtlinie.</p>"
+      "html": "<p>Wenn Sie den Support kontaktieren oder ein Problem melden (zum Beispiel eine Linie oder einen Ort, den Sie nicht finden), öffnet die Anwendung WhatsApp mit einer bereits vorformulierten Nachricht. Diese Nachricht kann Folgendes enthalten: den Grund der Meldung oder den gesuchten Text, die Linie und ihre Fahrtrichtung, die Version der Anwendung und des Betriebssystems sowie – nur wenn Sie die Standortberechtigung erteilt haben – die Koordinaten Ihres letzten bekannten Standorts (ungefähr, wenn Sie nur den ungefähren Standort erlaubt haben) mit einem Kartenlink.</p><p>Sie können die Nachricht vor dem Senden prüfen und bearbeiten; die Anwendung sendet nichts in Ihrem Namen. Die Nachrichten gehen an das WhatsApp-Supportkonto des Dienstanbieters und werden nur verwendet, um Ihre Anfrage zu bearbeiten und die Anwendung zu verbessern. Für WhatsApp gilt dessen eigene Datenschutzrichtlinie.</p><p>Wenn Sie eine Beschwerde über einen Bus einreichen, öffnet sich die Nachricht für eine WhatsApp-Nummer des Stadtrats, nicht des Dienstanbieters. Sie enthält die Linie und ihre Fahrtrichtung, aber nicht Ihren Standort.</p>"
     },
     {
       "id": "your-rights",
